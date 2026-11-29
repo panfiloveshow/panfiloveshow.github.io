@@ -28,11 +28,10 @@ export function buildAuthorizationServerMetadata(origin = 'https://sellico.ru') 
     response_types_supported: ['code'],
     grant_types_supported: [
       'authorization_code',
-      'client_credentials',
       'urn:ietf:params:oauth:grant-type:jwt-bearer',
       'urn:workos:agent-auth:grant-type:claim',
     ],
-    token_endpoint_auth_methods_supported: ['none', 'client_secret_post'],
+    token_endpoint_auth_methods_supported: ['none'],
     code_challenge_methods_supported: ['S256'],
     subject_types_supported: ['public'],
     id_token_signing_alg_values_supported: ['ES256'],

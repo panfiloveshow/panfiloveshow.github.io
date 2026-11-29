@@ -60,9 +60,18 @@ function hasAnalyticsConsent(): boolean {
   return readAnalyticsConsent() === 'accepted';
 }
 
+function safeReferrerHost(rawReferrer: string): string {
+  if (!rawReferrer) return '';
+  try {
+    return new URL(rawReferrer).hostname.toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
 function detectAiReferral(): { source: string; referrerHost: string } | null {
   const utmSource = new URLSearchParams(window.location.search).get('utm_source')?.toLowerCase() ?? '';
-  const referrerHost = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : '';
+  const referrerHost = safeReferrerHost(document.referrer);
   const candidate = `${utmSource} ${referrerHost}`;
 
   const sources: [RegExp, string][] = [

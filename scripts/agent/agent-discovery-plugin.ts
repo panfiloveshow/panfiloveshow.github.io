@@ -69,9 +69,17 @@ export function agentDiscoveryPlugin(directory = resolve('dist')): Plugin {
       res.end('Not found. Run pnpm build to generate agent resources.');
     }
   }
+  const handle = (req: IncomingMessage, res: ServerResponse, next: () => void) => {
+    middleware(req, res, next).catch(() => {
+      if (!res.headersSent && !res.writableEnded) {
+        res.statusCode = 500;
+        res.end('Internal server error');
+      }
+    });
+  };
   return {
     name: 'sellico-agent-discovery',
-    configureServer(server) { server.middlewares.use((req, res, next) => { void middleware(req, res, next); }); },
-    configurePreviewServer(server) { server.middlewares.use((req, res, next) => { void middleware(req, res, next); }); },
+    configureServer(server) { server.middlewares.use(handle); },
+    configurePreviewServer(server) { server.middlewares.use(handle); },
   };
 }

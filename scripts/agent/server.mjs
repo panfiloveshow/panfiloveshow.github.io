@@ -3,11 +3,13 @@ import { createServer } from 'node:http';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { buildA2aAgentCard, buildMcpServerCard } from './cards.mjs';
-import { MAX_BODY_BYTES, readRequestBody, sendJson, setCorsHeaders } from './http.mjs';
+import { checkRateLimit, getClientIp, MAX_BODY_BYTES, readRequestBody, sendJson, setCorsHeaders } from './http.mjs';
 import { extractBearerPayload, handleOAuthAndAgentRequest, wwwAuthenticateHeader } from './oauth.mjs';
 import { executeTool, MCP_PROTOCOL_VERSION, MCP_TOOLS } from './tools.mjs';
 
 const SUPPORTED_PROTOCOL_VERSIONS = new Set(['2025-06-18', '2025-03-26', '2024-11-05']);
+const MAX_BATCH_SIZE = 20;
+const RPC_RATE_LIMIT_PER_MIN = 120;
 
 async function handleJsonRpcMessage(message, context) {
   if (!message || typeof message !== 'object' || Array.isArray(message) || message.jsonrpc !== '2.0') {
@@ -138,16 +140,31 @@ export async function handleMcpEndpoint(req, res, { distDir = resolve('dist'), o
     return;
   }
 
+  if (!checkRateLimit(`mcp:${getClientIp(req)}`, RPC_RATE_LIMIT_PER_MIN)) {
+    sendJson(
+      res,
+      429,
+      { jsonrpc: '2.0', id: null, error: { code: -32000, message: 'Too Many Requests: rate limit exceeded' } },
+      { 'Retry-After': '60' },
+    );
+    return;
+  }
+
   let rawBody = '';
   try {
     rawBody = await readRequestBody(req, MAX_BODY_BYTES);
   } catch (error) {
     const statusCode = error && typeof error === 'object' && 'statusCode' in error ? error.statusCode : 400;
-    sendJson(res, statusCode, {
-      jsonrpc: '2.0',
-      id: null,
-      error: { code: -32700, message: statusCode === 413 ? 'Payload Too Large' : 'Failed to read request body' },
-    });
+    sendJson(
+      res,
+      statusCode,
+      {
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32700, message: statusCode === 413 ? 'Payload Too Large' : 'Failed to read request body' },
+      },
+      statusCode === 413 ? { Connection: 'close' } : {},
+    );
     return;
   }
 
@@ -170,6 +187,14 @@ export async function handleMcpEndpoint(req, res, { distDir = resolve('dist'), o
         jsonrpc: '2.0',
         id: null,
         error: { code: -32600, message: 'Invalid Request: empty JSON-RPC batch' },
+      });
+      return;
+    }
+    if (parsed.length > MAX_BATCH_SIZE) {
+      sendJson(res, 400, {
+        jsonrpc: '2.0',
+        id: null,
+        error: { code: -32600, message: `Invalid Request: JSON-RPC batch exceeds maximum size of ${MAX_BATCH_SIZE}` },
       });
       return;
     }
@@ -224,12 +249,28 @@ export async function handleA2aEndpoint(req, res, { distDir = resolve('dist'), o
     return;
   }
 
+  if (!checkRateLimit(`a2a:${getClientIp(req)}`, RPC_RATE_LIMIT_PER_MIN)) {
+    sendJson(
+      res,
+      429,
+      { jsonrpc: '2.0', id: null, error: { code: -32000, message: 'Too Many Requests: rate limit exceeded' } },
+      { 'Retry-After': '60' },
+    );
+    return;
+  }
+
   let parsed;
   try {
     const raw = await readRequestBody(req, MAX_BODY_BYTES);
     parsed = JSON.parse(raw);
-  } catch {
-    sendJson(res, 400, { jsonrpc: '2.0', id: null, error: { code: -32700, message: 'Parse error' } });
+  } catch (error) {
+    const statusCode = error && typeof error === 'object' && 'statusCode' in error && error.statusCode === 413 ? 413 : 400;
+    sendJson(
+      res,
+      statusCode,
+      { jsonrpc: '2.0', id: null, error: { code: -32700, message: statusCode === 413 ? 'Payload Too Large' : 'Parse error' } },
+      statusCode === 413 ? { Connection: 'close' } : {},
+    );
     return;
   }
 
@@ -306,7 +347,16 @@ export async function handleA2aEndpoint(req, res, { distDir = resolve('dist'), o
 
 export function createMcpHttpServer({ distDir = resolve('dist'), origin = 'https://sellico.ru' } = {}) {
   const cardPayload = Buffer.from(`${JSON.stringify(buildMcpServerCard(origin), null, 2)}\n`, 'utf8');
-  return createServer((req, res) => {
+  const onHandlerError = (res) => (error) => {
+    console.error('[sellico-mcp] unhandled request error:', error);
+    if (!res.headersSent && !res.writableEnded) {
+      setCorsHeaders(res);
+      sendJson(res, 500, { error: 'internal_server_error' });
+    } else if (!res.writableEnded) {
+      res.destroy();
+    }
+  };
+  const server = createServer((req, res) => {
     const pathname = (req.url || '/').split('?')[0];
     if (pathname === '/healthz' && (req.method === 'GET' || req.method === 'HEAD')) {
       setCorsHeaders(res);
@@ -340,20 +390,26 @@ export function createMcpHttpServer({ distDir = resolve('dist'), origin = 'https
       return;
     }
     if (pathname === '/mcp') {
-      void handleMcpEndpoint(req, res, { distDir, origin });
+      handleMcpEndpoint(req, res, { distDir, origin }).catch(onHandlerError(res));
       return;
     }
     if (pathname === '/a2a') {
-      void handleA2aEndpoint(req, res, { distDir, origin });
+      handleA2aEndpoint(req, res, { distDir, origin }).catch(onHandlerError(res));
       return;
     }
-    void handleOAuthAndAgentRequest(req, res, { origin }).then((handled) => {
-      if (!handled) {
-        setCorsHeaders(res);
-        sendJson(res, 404, { error: 'Not Found' });
-      }
-    });
+    handleOAuthAndAgentRequest(req, res, { origin })
+      .then((handled) => {
+        if (!handled) {
+          setCorsHeaders(res);
+          sendJson(res, 404, { error: 'Not Found' });
+        }
+      })
+      .catch(onHandlerError(res));
   });
+  server.headersTimeout = 15_000;
+  server.requestTimeout = 30_000;
+  server.keepAliveTimeout = 5_000;
+  return server;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

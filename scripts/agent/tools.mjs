@@ -1,9 +1,27 @@
 import { readFileSync } from 'node:fs';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { resolve, sep } from 'node:path';
 import { calcMargin, calcUnitEconomics } from '../../src/lib/calculators/economics.mjs';
 
 export const MCP_PROTOCOL_VERSION = '2025-06-18';
+const MAX_FILE_CACHE_ENTRIES = 200;
+const pagesIndexCache = new Map();
+const markdownFileCache = new Map();
+
+async function readCachedText(filePath) {
+  const info = await stat(filePath);
+  const cached = markdownFileCache.get(filePath);
+  if (cached && cached.mtimeMs === info.mtimeMs && cached.size === info.size) {
+    return cached.content;
+  }
+  const content = await readFile(filePath, 'utf8');
+  if (markdownFileCache.size >= MAX_FILE_CACHE_ENTRIES) {
+    const oldest = markdownFileCache.keys().next().value;
+    if (oldest !== undefined) markdownFileCache.delete(oldest);
+  }
+  markdownFileCache.set(filePath, { mtimeMs: info.mtimeMs, size: info.size, content });
+  return content;
+}
 
 const PRICING_CATALOG = JSON.parse(
   readFileSync(new URL('../../src/content/pricing.json', import.meta.url), 'utf8'),
@@ -161,9 +179,20 @@ function normalizePagePath(rawPath, origin) {
 }
 
 async function loadPagesIndex(distDir) {
-  const body = await readFile(resolve(distDir, 'agent-pages.json'), 'utf8');
+  const indexPath = resolve(distDir, 'agent-pages.json');
+  const info = await stat(indexPath);
+  const cached = pagesIndexCache.get(indexPath);
+  if (cached && cached.mtimeMs === info.mtimeMs && cached.size === info.size) {
+    return cached.pages;
+  }
+  const body = await readFile(indexPath, 'utf8');
   const parsed = JSON.parse(body);
   if (!Array.isArray(parsed.pages)) throw new Error('Индекс публичных страниц недоступен.');
+  if (pagesIndexCache.size >= 16) {
+    const oldest = pagesIndexCache.keys().next().value;
+    if (oldest !== undefined) pagesIndexCache.delete(oldest);
+  }
+  pagesIndexCache.set(indexPath, { mtimeMs: info.mtimeMs, size: info.size, pages: parsed.pages });
   return parsed.pages;
 }
 
@@ -221,7 +250,7 @@ export async function executeTool(name, args, { distDir, origin }) {
       if (!markdownFile.startsWith(`${resolvedRoot}${sep}`)) {
         throw new Error('Недопустимый путь к Markdown-ресурсу.');
       }
-      const markdown = await readFile(markdownFile, 'utf8');
+      const markdown = await readCachedText(markdownFile);
       return {
         path: entry.path,
         url: entry.url,
@@ -241,7 +270,7 @@ export async function executeTool(name, args, { distDir, origin }) {
       }
       let markdown = '';
       try {
-        markdown = await readFile(resolve(distDir, 'pricing.md'), 'utf8');
+        markdown = await readCachedText(resolve(distDir, 'pricing.md'));
       } catch {
         markdown = '';
       }

@@ -399,6 +399,23 @@ try {
   });
   assert.equal(revokedMe.status, 401);
 
+  // 14b. Hardening regressions: client_credentials disabled, batch size cap, payload limit
+  const unauthClientCreds = await fetch(`${baseUrl}/oauth2/token`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'client_credentials' }),
+  });
+  assert.equal(unauthClientCreds.status, 400);
+  assert.equal(((await unauthClientCreds.json()) as { error: string }).error, 'unsupported_grant_type');
+
+  const hugeBatch = Array.from({ length: 21 }, (_, idx) => ({ jsonrpc: '2.0', id: idx + 1, method: 'ping' }));
+  const hugeBatchRes = await rpc(hugeBatch);
+  assert.equal(hugeBatchRes.status, 400);
+  assert.equal(((await hugeBatchRes.json()) as { error: { code: number } }).error.code, -32600);
+
+  const oversizedRes = await rpc('x'.repeat(70 * 1024));
+  assert.equal(oversizedRes.status, 413);
+
   // 15. A2A Agent Card (/.well-known/agent-card.json) + real JSON-RPC A2A POST /a2a
   const a2aCardRes = await fetch(`${baseUrl}/.well-known/agent-card.json`);
   assert.equal(a2aCardRes.status, 200);

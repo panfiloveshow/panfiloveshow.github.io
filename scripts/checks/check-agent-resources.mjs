@@ -106,7 +106,7 @@ for (const metaFile of ['.well-known/oauth-authorization-server', '.well-known/o
 }
 
 const jwks = await json('.well-known/jwks.json');
-assert.equal(jwks.keys?.[0]?.alg, 'ES256');
+assert.ok(Array.isArray(jwks.keys), '.well-known/jwks.json must contain a keys array');
 
 for (const forbidden of ['.well-known/ucp', '.well-known/acp.json']) {
   await assert.rejects(access(join('dist', forbidden)), `${forbidden} must not be generated without a commerce checkout API`);

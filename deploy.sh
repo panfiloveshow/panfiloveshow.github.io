@@ -25,9 +25,11 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REMOTE="${DEPLOY_REMOTE:-crm_admin@sellico.ru}"
 REMOTE_DIST_PATH="${DEPLOY_DIST_PATH:-/var/www/html/landing/dist}"
 REMOTE_BACKUP_DIR="${DEPLOY_BACKUP_DIR:-/home/crm_admin/archive}"
-SSH_OPTS="${DEPLOY_SSH_OPTS:--o StrictHostKeyChecking=no}"
+SSH_OPTS="${DEPLOY_SSH_OPTS:--o StrictHostKeyChecking=accept-new}"
 BUILD_CMD="${DEPLOY_BUILD_CMD:-pnpm build}"
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
+read -r -a SSH_OPTS_ARR <<< "$SSH_OPTS"
+read -r -a BUILD_ARGS <<< "$BUILD_CMD"
 
 if ! command -v ssh >/dev/null 2>&1; then
   echo "ssh не найден"
@@ -41,7 +43,7 @@ fi
 cd "$ROOT_DIR"
 
 echo "==> Building landing"
-eval "$BUILD_CMD"
+"${BUILD_ARGS[@]}"
 
 if [ ! -d "$ROOT_DIR/dist" ]; then
   echo "Папка dist не найдена после сборки"
@@ -66,7 +68,7 @@ find "$STAGED_DIST" -type d -exec chmod 755 {} +
 find "$STAGED_DIST" -type f -exec chmod 644 {} +
 
 echo "==> Backing up remote dist to $REMOTE_BACKUP_DIR/landing-dist-$TIMESTAMP"
-"${SSH_BASE[@]}" $SSH_OPTS "$REMOTE" \
+"${SSH_BASE[@]}" "${SSH_OPTS_ARR[@]}" "$REMOTE" \
   "mkdir -p '$REMOTE_BACKUP_DIR' && if [ -d '$REMOTE_DIST_PATH' ]; then cp -a '$REMOTE_DIST_PATH' '$REMOTE_BACKUP_DIR/landing-dist-$TIMESTAMP'; fi"
 
 # Снимок sitemap до выкладки: по нему IndexNow получит только новые и изменившиеся URL.

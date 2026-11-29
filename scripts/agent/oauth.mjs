@@ -5,10 +5,12 @@ import {
   buildAuthorizationServerMetadata,
   buildProtectedResourceMetadata,
 } from './cards.mjs';
-import { MAX_BODY_BYTES, parseBodyParams, readRequestBody, sendJson, setCorsHeaders } from './http.mjs';
+import { checkRateLimit, getClientIp, MAX_BODY_BYTES, parseBodyParams, readRequestBody, sendJson, setCorsHeaders } from './http.mjs';
 
 const AGENT_SCOPE_STRING = AGENT_SCOPES.join(' ');
 const TOKEN_TTL_SECONDS = 3600;
+const CLOCK_SKEW_SECONDS = 60;
+const MAX_REVOKED_TOKENS = 50_000;
 
 // Ephemeral in-memory ES256 signing keypair for agent tokens (zero private keys on disk or in git)
 const SIGNING_KEYPAIR = generateKeyPairSync('ec', { namedCurve: 'P-256' });
@@ -18,29 +20,40 @@ const SIGNING_KID = createHash('sha256')
   .digest('base64url')
   .slice(0, 16);
 
-const revokedTokenIds = new Set();
-const rateLimitBuckets = new Map();
+// jti -> exp (unix seconds); pruned by expiration so live revocations are not evicted early
+const revokedTokenIds = new Map();
 
-function rememberRevocation(id) {
-  if (!id) return;
-  if (revokedTokenIds.size >= 10_000) {
-    const oldest = revokedTokenIds.values().next().value;
-    if (oldest) revokedTokenIds.delete(oldest);
+function pruneRevocations(now = Math.floor(Date.now() / 1000)) {
+  for (const [jti, exp] of revokedTokenIds) {
+    if (exp <= now) revokedTokenIds.delete(jti);
   }
-  revokedTokenIds.add(id);
 }
 
-function checkRateLimit(ip, limitPerMinute = 60) {
-  const now = Date.now();
-  if (rateLimitBuckets.size > 2000) rateLimitBuckets.clear();
-  const key = ip || 'local';
-  const entry = rateLimitBuckets.get(key);
-  if (!entry || now - entry.windowStart > 60_000) {
-    rateLimitBuckets.set(key, { windowStart: now, count: 1 });
-    return true;
+function rememberRevocation(id, exp) {
+  if (!id) return;
+  const now = Math.floor(Date.now() / 1000);
+  const expiresAt = typeof exp === 'number' && Number.isFinite(exp) ? exp : now + TOKEN_TTL_SECONDS;
+  if (expiresAt <= now) return;
+  if (revokedTokenIds.size >= MAX_REVOKED_TOKENS) {
+    pruneRevocations(now);
   }
-  entry.count += 1;
-  return entry.count <= limitPerMinute;
+  while (revokedTokenIds.size >= MAX_REVOKED_TOKENS) {
+    const oldest = revokedTokenIds.keys().next().value;
+    if (oldest === undefined) break;
+    revokedTokenIds.delete(oldest);
+  }
+  revokedTokenIds.set(id, expiresAt);
+}
+
+function isRevoked(jti, now) {
+  if (!jti) return false;
+  const exp = revokedTokenIds.get(jti);
+  if (exp === undefined) return false;
+  if (exp <= now) {
+    revokedTokenIds.delete(jti);
+    return false;
+  }
+  return true;
 }
 
 function signEs256Jwt(payload) {
@@ -67,7 +80,16 @@ function verifyEs256Jwt(token, expectedIssuer) {
   } catch {
     return null;
   }
-  if (!header || header.alg !== 'ES256' || !payload || typeof payload !== 'object') return null;
+  if (
+    !header ||
+    header.alg !== 'ES256' ||
+    header.typ !== 'JWT' ||
+    header.kid !== SIGNING_KID ||
+    !payload ||
+    typeof payload !== 'object'
+  ) {
+    return null;
+  }
   const validSig = cryptoVerify(
     'sha256',
     Buffer.from(`${headerSeg}.${payloadSeg}`),
@@ -77,8 +99,16 @@ function verifyEs256Jwt(token, expectedIssuer) {
   if (!validSig) return null;
   const now = Math.floor(Date.now() / 1000);
   if (payload.iss !== expectedIssuer) return null;
+  const audMatches =
+    payload.aud === expectedIssuer ||
+    (Array.isArray(payload.aud) && payload.aud.includes(expectedIssuer));
+  if (!audMatches) return null;
   if (typeof payload.exp !== 'number' || payload.exp <= now) return null;
-  if (payload.jti && revokedTokenIds.has(payload.jti)) return null;
+  if (typeof payload.iat !== 'number' || payload.iat > now + CLOCK_SKEW_SECONDS) return null;
+  if (payload.nbf !== undefined && (typeof payload.nbf !== 'number' || payload.nbf > now + CLOCK_SKEW_SECONDS)) {
+    return null;
+  }
+  if (isRevoked(payload.jti, now)) return null;
   return payload;
 }
 
@@ -222,9 +252,9 @@ export async function handleOAuthAndAgentRequest(req, res, { origin = 'https://s
     return true;
   }
 
-  const clientIp = String(req.headers['x-real-ip'] || req.socket?.remoteAddress || 'local');
-  if (!checkRateLimit(clientIp)) {
-    sendJson(res, 429, { error: 'slow_down', error_description: 'Rate limit exceeded' });
+  const clientIp = getClientIp(req);
+  if (!checkRateLimit(`oauth:${clientIp}`, 60)) {
+    sendJson(res, 429, { error: 'slow_down', error_description: 'Rate limit exceeded' }, { 'Retry-After': '60' });
     return true;
   }
 
@@ -232,8 +262,17 @@ export async function handleOAuthAndAgentRequest(req, res, { origin = 'https://s
   try {
     const raw = await readRequestBody(req, MAX_BODY_BYTES);
     bodyObj = parseBodyParams(raw, String(req.headers['content-type'] || ''));
-  } catch {
-    sendJson(res, 400, { error: 'invalid_request', error_description: 'Malformed request body' });
+  } catch (error) {
+    const statusCode = error && typeof error === 'object' && 'statusCode' in error && error.statusCode === 413 ? 413 : 400;
+    sendJson(
+      res,
+      statusCode,
+      {
+        error: statusCode === 413 ? 'payload_too_large' : 'invalid_request',
+        error_description: statusCode === 413 ? 'Request body exceeds 64 KiB limit' : 'Malformed request body',
+      },
+      statusCode === 413 ? { Connection: 'close' } : {},
+    );
     return true;
   }
 
@@ -308,26 +347,6 @@ export async function handleOAuthAndAgentRequest(req, res, { origin = 'https://s
       return true;
     }
 
-    if (grantType === 'client_credentials') {
-      const accessToken = signEs256Jwt({
-        iss: cleanOrigin,
-        sub: `agent_client_${randomUUID()}`,
-        aud: cleanOrigin,
-        jti: randomUUID(),
-        typ: 'access_token',
-        scope: AGENT_SCOPE_STRING,
-        iat: now,
-        exp: now + TOKEN_TTL_SECONDS,
-      });
-      sendJson(res, 200, {
-        access_token: accessToken,
-        token_type: 'Bearer',
-        expires_in: TOKEN_TTL_SECONDS,
-        scope: AGENT_SCOPE_STRING,
-      });
-      return true;
-    }
-
     if (grantType === 'urn:workos:agent-auth:grant-type:claim') {
       sendJson(res, 400, {
         error: 'authorization_pending',
@@ -343,7 +362,7 @@ export async function handleOAuthAndAgentRequest(req, res, { origin = 'https://s
   if (pathname === '/oauth2/revoke') {
     const token = String(bodyObj?.token || '');
     const verified = verifyEs256Jwt(token, cleanOrigin);
-    if (verified?.jti) rememberRevocation(verified.jti);
+    if (verified?.jti) rememberRevocation(verified.jti, verified.exp);
     sendJson(res, 200, { revoked: true });
     return true;
   }

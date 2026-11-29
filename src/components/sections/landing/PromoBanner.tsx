@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
 import { cn } from '@/lib/cn';
+import { bannerUrl } from '@/lib/hero-banners';
 import { reveal } from './data';
 
 type RemotePromoBanner = {
@@ -84,14 +85,44 @@ export function PromoBanner() {
   const [banners, setBanners] = useState<RemotePromoBanner[] | null>(null);
 
   useEffect(() => {
-    fetch('/api/public/promo-banners')
+    let cancelled = false;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+    fetch('/api/public/promo-banners', { signal: controller.signal })
       .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
       .then((data) => {
-        const list: RemotePromoBanner[] = Array.isArray(data) ? data : data?.data;
-        const valid = Array.isArray(list) && list.every((b) => typeof b?.image === 'string') ? list : [];
+        if (cancelled) return;
+        const list: unknown = Array.isArray(data) ? data : data?.data;
+        if (!Array.isArray(list)) {
+          setBanners([]);
+          return;
+        }
+        const valid: RemotePromoBanner[] = list.flatMap((raw) => {
+          if (!raw || typeof raw !== 'object') return [];
+          const item = raw as Record<string, unknown>;
+          const safeImage = bannerUrl(item.image);
+          if (!safeImage || typeof item.id !== 'number' || !Number.isSafeInteger(item.id)) return [];
+          return [
+            {
+              id: item.id,
+              image: safeImage,
+              image_mobile: bannerUrl(item.image_mobile),
+              link: bannerUrl(item.link),
+              alt: typeof item.alt === 'string' ? item.alt : null,
+            },
+          ];
+        });
         setBanners(valid);
       })
-      .catch(() => setBanners([]));
+      .catch(() => {
+        if (!cancelled) setBanners([]);
+      })
+      .finally(() => window.clearTimeout(timeoutId));
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeoutId);
+      controller.abort();
+    };
   }, []);
 
   // Автопрокрутка; зависимость от slide перезапускает таймер после ручного переключения

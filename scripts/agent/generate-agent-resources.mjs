@@ -10,7 +10,6 @@ import {
   buildMcpServerCard,
   buildProtectedResourceMetadata,
 } from './cards.mjs';
-import { buildJwks } from './oauth.mjs';
 import { routes } from '../build/site-routes.mjs';
 
 const origin = 'https://sellico.ru';
@@ -82,7 +81,9 @@ const oauthServerMeta = buildAuthorizationServerMetadata(origin);
 await write('.well-known/oauth-protected-resource', buildProtectedResourceMetadata(origin));
 await write('.well-known/oauth-authorization-server', oauthServerMeta);
 await write('.well-known/openid-configuration', oauthServerMeta);
-await write('.well-known/jwks.json', buildJwks());
+// Live ES256 signing keys are ephemeral per sellico-mcp.service process and served dynamically via Nginx proxy.
+// Static builds emit an empty JWK Set rather than a dead build-time public key.
+await write('.well-known/jwks.json', { keys: [] });
 
 await write('.well-known/api-catalog', {
   linkset: [

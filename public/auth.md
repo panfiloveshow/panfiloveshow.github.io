@@ -42,7 +42,7 @@ Response (`200 OK`):
 
 ## Step 3 — Exchange Assertion for an OAuth 2.0 Access Token
 
-Exchange `identity_assertion` at the token endpoint using RFC 7523 JWT-bearer grant (or `grant_type=client_credentials` for ephemeral read-only tokens):
+Exchange `identity_assertion` at the token endpoint using RFC 7523 JWT-bearer grant:
 
 ```http
 POST https://sellico.ru/oauth2/token
