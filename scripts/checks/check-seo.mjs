@@ -4,6 +4,15 @@ import { join } from 'node:path';
 import { routes } from '../build/site-routes.mjs';
 
 const failures = [];
+
+// Keep the public offer aligned with the read-only supply plan archive.
+for (const file of ['dist/pricing.md', 'dist/pricing/index.html', 'src/content/pricing.json']) {
+  const text = await readFile(file, 'utf8');
+  if (/autoPlannedSupplies|автопланирование\s*[—–-]\s*\d+|\d+\s+автоплан(?:а|ов)?\s+постав/iu.test(text)) {
+    failures.push(file + ' содержит устаревшую квоту на автопланирование поставок');
+  }
+}
+
 const titles = new Map();
 const descriptions = new Map();
 

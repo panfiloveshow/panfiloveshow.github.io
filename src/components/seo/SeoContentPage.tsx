@@ -71,7 +71,7 @@ const PAGE_META: Record<string, { title: string; description: string; canonical:
   pricing: {
     title: 'Тарифы Sellico — цены и лимиты для продавцов маркетплейсов',
     description:
-      'Тарифы Sellico от 3 000 ₽ в месяц. Сравните лимиты магазинов, пользователей, товаров, SEO, отзывов и автопланирования поставок.',
+      'Тарифы Sellico от 3 000 ₽ в месяц. Сравните лимиты магазинов, пользователей, товаров, SEO и отзывов.',
     canonical: 'https://sellico.ru/pricing/',
     lastmod: '2026-11-16',
   },

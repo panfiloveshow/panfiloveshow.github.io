@@ -15,7 +15,7 @@
   },
   "analytics-marketplaces": {
     "kind": "feature",
-    "lastmod": "2026-11-25",
+    "lastmod": "2026-12-13",
     "eyebrow": "Аналитика маркетплейсов",
     "title": "Аналитика маркетплейсов — Wildberries, Ozon и Яндекс Маркет",
     "description": "Аналитика Wildberries, Ozon и Яндекс Маркета в Sellico: продажи, расходы, прибыль по SKU, остатки, реклама и задачи команды."
@@ -47,7 +47,7 @@
   },
   "articles/wildberries-supply": {
     "kind": "article",
-    "lastmod": "2026-11-25",
+    "lastmod": "2026-12-13",
     "created": "2026-09-28",
     "eyebrow": "Расчёт поставки на Wildberries",
     "title": "Как рассчитать поставку на Wildberries — формула и пример",
@@ -150,14 +150,14 @@
   },
   "compare": {
     "kind": "compare-hub",
-    "lastmod": "2026-11-25",
+    "lastmod": "2026-12-13",
     "eyebrow": "Сравнения",
     "title": "Сравнение Sellico с таблицами и сервисами аналитики",
     "description": "Сравнение Sellico с Excel, внешними парсерами ниш и личными кабинетами WB, Ozon и Яндекс Маркета: таблицы и критерии выбора."
   },
   "compare/cabinets": {
     "kind": "comparison",
-    "lastmod": "2026-11-25",
+    "lastmod": "2026-12-13",
     "eyebrow": "Sellico или кабинеты площадок",
     "title": "Sellico или кабинеты WB, Ozon и Маркета отдельно",
     "description": "Зачем Sellico поверх кабинетов WB, Ozon и Яндекс Маркета: общая финансовая сводка, себестоимость по SKU, остатки и роли команды."
@@ -171,7 +171,7 @@
   },
   "compare/external-analytics": {
     "kind": "comparison",
-    "lastmod": "2026-11-25",
+    "lastmod": "2026-12-13",
     "eyebrow": "Внутренняя и внешняя аналитика",
     "title": "Sellico и внешние парсеры ниш — в чём разница",
     "description": "Отличия операционной системы Sellico от парсеров ниш для WB и Ozon: источники данных, точность прибыли по SKU и рабочие задачи."
@@ -297,7 +297,7 @@
   },
   "ozon": {
     "kind": "marketplace",
-    "lastmod": "2026-11-25",
+    "lastmod": "2026-12-13",
     "eyebrow": "Ozon",
     "title": "Sellico для Ozon — аналитика продаж, запас и карточки",
     "description": "Сервис для продавцов Ozon: юнит-экономика по SKU, остатки и план запаса FBO/FBS, SEO карточек, отзывы и задачи в одном кабинете."
@@ -318,10 +318,10 @@
   },
   "supply-planning": {
     "kind": "feature",
-    "lastmod": "2026-11-25",
+    "lastmod": "2026-12-13",
     "eyebrow": "Остатки и поставки",
     "title": "Остатки и планирование поставок на маркетплейсы — Sellico",
-    "description": "Контроль остатков и планирование поставок для WB, Ozon и Яндекс Маркета: единый учёт запаса, сигналы дефицита и автопланы."
+    "description": "Контроль остатков и планирование поставок для WB, Ozon и Яндекс Маркета: единый учёт запаса, сигналы дефицита и планы поставок."
   },
   "team": {
     "kind": "feature",
@@ -339,7 +339,7 @@
   },
   "wildberries": {
     "kind": "marketplace",
-    "lastmod": "2026-11-25",
+    "lastmod": "2026-12-13",
     "eyebrow": "Wildberries",
     "title": "Sellico для Wildberries — юнит-экономика и остатки",
     "description": "Сервис для продавцов Wildberries: юнит-экономика по SKU, остатки и планы поставок, SEO карточек, отзывы и задачи команды."

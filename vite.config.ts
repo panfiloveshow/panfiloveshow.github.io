@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import path from 'node:path';
-import { agentDiscoveryPlugin } from './scripts/agent/agent-discovery-plugin';
+import { fileURLToPath } from 'node:url';
+import { agentDiscoveryPlugin } from './scripts/agent/agent-discovery-plugin.ts';
 import { synchronizeHomeStructuredData } from './scripts/build/structured-data.mjs';
 
 export default defineConfig({
@@ -11,7 +11,7 @@ export default defineConfig({
   }],
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
   build: {

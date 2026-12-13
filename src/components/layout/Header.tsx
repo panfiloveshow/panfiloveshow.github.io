@@ -24,7 +24,7 @@ import { useDialogFocus } from '@/hooks/useDialogFocus';
 // Каждый пункт ведёт на свою страницу: раньше все восемь скроллили в одну секцию лендинга.
 const PRODUCT_ITEMS = [
   { icon: ChartColumn, title: 'Юнит-экономика', desc: 'Прибыль и маржинальность по SKU', href: '/unit-economics/' },
-  { icon: Truck, title: 'Остатки и поставки', desc: 'Автопланы и контроль запаса', href: '/supply-planning/' },
+  { icon: Truck, title: 'Остатки и поставки', desc: 'Планы поставок и контроль запаса', href: '/supply-planning/' },
   { icon: Search, title: 'SEO карточек', desc: 'Аудит и AI-генерация описаний', href: '/seo-cards/' },
   { icon: Megaphone, title: 'Реклама и цены', desc: 'Кампании в связке с экономикой', href: '/advertising/' },
   { icon: MessageSquare, title: 'Отзывы и заявки', desc: 'Очереди, статусы и ответственные', href: '/reviews/' },
