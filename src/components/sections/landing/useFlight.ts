@@ -79,13 +79,19 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     }
 
     function renderFlight() {
+      if (still) return;
       shots.forEach((shot, i) => {
         if (isFar(lastY / step - i)) return;
         // Hidden scenes release their CSS animations. Rebind on re-entry.
-        const clock = manual[i] ??= {
-          animations: shot.getAnimations({ subtree: true }).filter(a => a.playState === 'paused'),
-          time: -1,
-        };
+        let clock = manual[i];
+        if (!clock) {
+          const animations = shot.getAnimations({ subtree: true }).filter(a => a.playState === 'paused');
+          // WebKit can mount the scene before its stylesheet is applied.
+          // Leave the slot empty so the next layout can bind the animations.
+          if (!animations.length) return;
+          clock = { animations, time: -1 };
+          manual[i] = clock;
+        }
         const time = clamp((flightY / step - i + 1) / 2) * 1000;
         if (time === clock.time) return;
         clock.time = time;
