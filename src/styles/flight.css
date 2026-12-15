@@ -23,64 +23,20 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
 .flight [aria-hidden="true"].flight-art,
 .flight-frame { pointer-events: none; user-select: none; }
 .flight-shot {
-  --d: 0;
-  --copy: 0;
   --h: max(320px, 100svh);
   position: relative;
   height: var(--h);
 }
-.flight-track[data-running] .flight-shot { --hit: none; }
-.flight-track:not([data-running]) .cover, .flight > .cover, .finale, .still .flight-shot { --copy: 1; }
-.still .flight-track[data-running] .flight-shot { --hit: auto; }
 .flight-frame, .flight-world { position: absolute; inset: 0; overflow: hidden; }
-.flight-track { isolation: isolate; }
-.flight-track .flight-frame { position: fixed; bottom: auto; height: max(var(--h), 100dvh); background: #d9eeff; }
-/* The extra 16dvh is the fixed, transparent leading edge of the incoming sky. */
-.flight-track .flight-frame.revealing {
-  top: -16dvh;
-  height: calc(max(var(--h), 100dvh) + 16dvh);
-  mask-image: linear-gradient(transparent, black 16dvh);
-}
-.revealing .flight-world { top: calc(50% + 8dvh); }
-.flight-world {
-  width: 100%;
-  height: max(var(--h), 100dvh);
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  overflow: visible;
-  --dx: calc(1px * var(--mx));
-  --dy: calc(1px * var(--my));
-}
-.flight-art {
-  display: block;
-  position: absolute;
-  height: auto;
-  max-width: none;
-  transform: translate3d(calc(var(--dx, 0px) * var(--depth, 10)), calc(var(--dy, 0px) * var(--depth, 10) - var(--d) * var(--speed, 10svh)), 0);
-}
+.flight-track { isolation: isolate; overflow: clip; background: #e0effc; }
+.flight-world { overflow: visible; translate: calc(18px * var(--mx)) calc(12px * var(--my)); }
+.flight-art { display: block; position: absolute; height: auto; max-width: none; }
 .landscape {
   width: 100%;
   height: 100%;
   object-fit: cover;
   scale: 1.09;
-  --speed: 5svh;
-  --depth: -6;
-}
-/* Idle motion uses individual transforms. The scroll transform remains in
-   control during a swipe, with no touch handlers or JS animation loop. */
-@media (prefers-reduced-motion: no-preference) {
-  .flight-track[data-running=""] .art-plane {
-    animation: plane-cruise 5.8s ease-in-out -.8s infinite alternate;
-  }
-  .flight-track[data-running=""] :is(.art-ozon, .art-wb, .art-market) {
-    animation: canopy-drift 4.8s ease-in-out infinite alternate;
-    transform-origin: 50% 12%;
-  }
-  .flight-track[data-running=""] .art-wb { animation-delay: -2.6s; animation-duration: 5.5s; }
-  .flight-track[data-running=""] .art-market { animation-delay: -4s; animation-duration: 6.2s; }
-  .flight-track[data-running=""] .art-assistant { animation: hover-flight 3.6s ease-in-out infinite alternate; }
-  .flight.still .flight-track .flight-art { animation: none; }
+  transform-origin: center bottom;
 }
 @keyframes plane-cruise {
   0% { translate: 0 0; rotate: 0deg; }
@@ -119,44 +75,39 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
   line-height: 1;
   letter-spacing: -.061em;
   padding-right: .08em;
-  opacity: var(--title, 1);
-  transform: translate3d(calc(-50% - var(--dx) * 5), calc(-16svh * var(--d) - var(--dy) * 5), 0);
+  transform: translateX(-50%);
 }
 .art-plane {
   width: min(72vw, 119svh);
   top: calc(50% - 17.2svh);
   left: 50%;
   transform-origin: 50% 30%;
-  transform: translate3d(calc(-50% + var(--dx) * 25 - var(--d) * 18vw), calc(var(--dy) * 16 - var(--d) * 30svh), 0)
-    rotate(calc(-1deg - var(--d) * 12deg)) scale(calc(1 + var(--d) * .85));
+  transform: translateX(-50%) rotate(-1deg);
 }
 .cover .art-wb {
   width: min(11vw, 18svh);
   top: calc(50% - 17svh);
   right: calc(50% + 36.5vw);
-  --speed: 25svh;
-  --depth: 30;
 }
 .cover .art-ozon {
   width: min(9.5vw, 16svh);
   top: calc(50% - 37svh);
   left: calc(50% + 36vw);
-  --speed: 17svh;
-  --depth: 17;
+}
+.cover .art-uzum {
+  width: min(7.5vw, 9.4svh);
+  left: 13.6vw;
+  top: 54%;
 }
 .cover .art-market {
   width: min(4.6vw, 7svh);
   top: calc(50% + 3svh);
   left: calc(50% + 32vw);
-  --speed: 9svh;
-  --depth: 5;
 }
 .flight-copy {
   position: absolute;
   z-index: 2;
-  opacity: var(--copy);
   pointer-events: var(--hit, auto);
-  translate: 0 calc(var(--d) * 85svh);
 }
 .cover-copy {
   top: 69%;
@@ -208,15 +159,6 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
 .flight-button:active { translate: 0 1px; }
 .cover-foot { gap: .2em; margin-top: 1.35svh; font-size: clamp(14px, min(1.25vw, 2.1svh), 28px); font-weight: 500; }
 .cover-foot a { font-weight: 700; text-decoration: underline; text-underline-offset: .24em; padding: .85em .82em; }
-.cloud-edge, .flight-passage { background: var(--cloud) center / 100% 100% no-repeat; }
-.flight-passage {
-  position: fixed;
-  top: 0;
-  z-index: 4;
-  left: 50%;
-  width: max(110vw, 115svh);
-  height: 46svh;
-}
 .chapter-copy {
   left: var(--edge);
   width: 44vw;
@@ -241,43 +183,26 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
   text-wrap: pretty;
 }
 .chapter-copy .flight-button, .finale .flight-button, .product-inner > div > .flight-button { margin-top: 1.75em; }
-.subject { --depth: 26; --speed: 20svh; }
 .art-profit {
   width: min(45vw, 75svh);
   left: calc(50% + 1vw);
   top: calc(50% + 4svh);
   translate: 0 -50%;
-  rotate: calc(var(--d) * -7deg);
 }
 .scene-profit .art-ozon {
   width: min(8vw, 12svh);
   left: calc(50% - 4vw);
   top: calc(50% - 41svh);
-  --speed: 12svh;
-  --depth: 9;
-}
-.cloud-edge {
-  aspect-ratio: 1920 / 537;
-  width: max(105vw, 145svh);
-  top: calc(50% + 34svh);
-  left: 50%;
-  translate: -50% 0;
-  --speed: 33svh;
-  --depth: 32;
 }
 .art-van {
   width: min(53vw, 93svh);
   right: calc(50% - 1vw);
   bottom: calc(50% - 42svh);
-  --speed: 8svh;
-  --depth: 12;
 }
 .scene-van .art-market {
   width: min(6.6vw, 10svh);
   top: calc(50% - 42svh);
   right: calc(50% + 12vw);
-  --speed: 27svh;
-  --depth: 24;
 }
 .scene-van .chapter-copy { left: 54%; top: 36%; width: 42vw; }
 .scene-van .chapter-copy h2 { font-size: clamp(34px, min(4.85vw, 7.9svh), 130px); }
@@ -287,9 +212,7 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
   left: 50%;
   top: calc(50% + 1svh);
   translate: 0 -50%;
-  rotate: calc(var(--d) * 10deg);
 }
-.scene-assistant .cloud-edge { translate: -50% 0; top: calc(50% + 39svh); }
 /* The apron, hangar and shadows share a single stationary ground plane. */
 .finale {
   overflow: hidden;
@@ -320,7 +243,7 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
 }
 .finale .flight-copy { top: 39%; left: 41%; width: 56vw; text-align: center; transform: translate(-50%, -50%); }
 .finale h2 { font-size: clamp(44px, min(6.4vw, 10svh), 164px); }
-.art-departure { width: min(18vw, 28svh); left: 74%; top: 20%; --dx: calc(1px * var(--mx)); --dy: calc(1px * var(--my)); }
+.art-departure { width: min(18vw, 28svh); left: 74%; top: 20%; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .flight:not(.still) .art-departure {
@@ -334,137 +257,179 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
   from { translate: -55% 12vh; }
   to { translate: 34% -8vh; }
 }
-.still .flight-track .flight-frame { height: 100%; position: absolute; }
-.still :is(.flight-frame, .flight-world, .flight-art, .cover-title, .flight-copy) { transition-property: none; }
 .still .flight-shot { overflow: hidden; }
-.still .flight-passage { display: none; }
-
-/* The document is the only scroll container for the chapter timelines.
-   overflow-x: hidden on a wrapper would create a second scrolling box. */
 body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: clip; }
 
-/* The anchor still takes exactly one screen in document flow. Each window
-   reveals its own scene from below. Both scenes are held by the browser,
-   so the cloud and the clipping edge travel together through momentum scroll. */
-.flight-window, .flight-rail, .flight-layer { display: contents; }
-.flight:not(.still) [data-flow] .flight-window {
-  display: block;
+/* Each anchor spans one screen. Its rails can travel one screen in either
+   direction. Only the edges of the whole story clip the foreground. */
+.flight-rail {
   position: absolute;
   inset: 0;
-  overflow: clip;
+  pointer-events: none;
 }
-.flight:not(.still) [data-flow] .flight-rail {
-  display: block;
-  position: absolute;
-  inset: -100% 0;
-}
+.flight-layer { position: relative; height: var(--h); }
+.flight-rail.foreground { z-index: 2; }
+.flight-camera, .sky-reveal, .flight-view { position: absolute; inset: 0; }
+.flight-camera { overflow: hidden; height: max(var(--h), 100lvh); }
+.flight:not(.still) [data-flow] .flight-rail { inset: -100% 0; }
 .flight:not(.still) [data-flow] .flight-rail::before {
   content: "";
   display: block;
   height: var(--h);
 }
 .flight:not(.still) [data-flow] .flight-layer {
-  display: block;
   position: sticky;
   top: 0;
   bottom: calc(100lvh - 100svh);
-  height: var(--h);
 }
-/* The last scene scrolls out with the start of the interactive demo. */
 .flight:not(.still) [data-flow] .scene-assistant .flight-rail { bottom: 0; }
-.flight-track[data-flow] .flight-shot { --hit: auto; --copy: 1; }
-.flight-track[data-flow] .flight-frame,
-.flight-track[data-flow] .flight-world {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  transform: none;
-}
-.flight-track[data-flow] .flight-copy { translate: none; }
-.flight-track[data-flow] :is(.flight-passage, .cloud-edge) { display: none; }
-.flight-track[data-flow] .flight-shot + .flight-shot::before {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  inset: -10.5% 0 auto;
-  height: 21%;
-  background:
-    var(--cloud) center / max(110%, 80svh) 100% no-repeat,
-    linear-gradient(transparent, #edf6ff 48% 52%, transparent);
-  pointer-events: none;
-}
-.flight-nav:has(~ .flight-track[data-flow])::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -80px -10vw -22px;
-  background: linear-gradient(#f5fbff 55%, #f5fbfff2 78%, transparent);
-  pointer-events: none;
-}
-.flight-track[data-flow] .flight-art { transform: none; }
-.flight-track[data-flow] .art-plane { transform: translateX(-50%) rotate(-1deg); }
-.flight-track[data-flow] .cover-title { transform: translateX(-50%); }
-
+.flight:not(.still) [data-far] :is(.flight-camera, .flight-frame) { visibility: hidden; }
+.flight:not(.still) [data-far] .flight-copy { opacity: 0; }
 .flight:not(.still) [data-flow] .flight-shot:not([data-reading]) { --hit: none; }
-.flight-track[data-flow] .art-plane { --out: translate3d(-85%, -24svh, 0) rotate(-15deg) scale(1.4); }
-.flight-track[data-flow] .art-profit {
-  --in: translate3d(9%, 27%, 0) rotate(16deg) scale(.76);
-  --out: translate3d(-8%, -22%, 0) rotate(-12deg) scale(1.1);
-}
-.flight-track[data-flow] .art-van {
-  --in: translate3d(-66%, 0, 0);
-  --out: translate3d(36%, 0, 0);
-}
-.flight-track[data-flow] .art-assistant {
-  --in: translate3d(28%, 30%, 0) rotate(12deg) scale(.72);
-  --out: translate3d(-17%, -8%, 0) rotate(-8deg);
-}
 
-/* The same keyframes serve both paths. The halfway point is when the
-   section's top edge is at the top of the screen. Only small elements
-   change transform or opacity. The backgrounds never need resampling. */
+/* A soft, oblique boundary travels through the open sky behind the subjects.
+   The plate moves only a fraction of that distance. Keep both transforms on
+   the same curve, and end the feather completely outside the visible area. */
 .flight:not(.still) [data-flow] .flight-shot {
   view-timeline: --chapter block;
   --cue: auto linear both;
   --clock: --chapter;
+  --ease: cubic-bezier(.35, 0, .32, 1);
 }
 .flight:not(.still) [data-flow="manual"] .flight-shot {
   --cue: 1s linear both paused;
   --clock: auto;
 }
-.flight:not(.still) [data-flow] .subject { --effect: subject-pass; }
-.flight:not(.still) [data-flow] .art-plane { --effect: plane-lift; }
-.flight:not(.still) [data-flow] .chapter-copy { --effect: chapter-caption; }
-.flight:not(.still) [data-flow] :is(.cover-copy, .cover-title) { --effect: cover-caption; }
-.flight:not(.still) [data-flow] :is(.subject, .art-plane, .flight-copy, .cover-title) {
-  animation: var(--effect) var(--cue);
-  animation-timeline: var(--clock);
-  animation-range: exit-crossing -100% exit-crossing 100%;
+.flight:not(.still) [data-flow] .flight-shot:not(.cover) .sky-reveal {
+  top: -100%;
+  mask-image: linear-gradient(var(--angle, 174deg), transparent 14%, #09183b24 21%, #09183be0 29%, #09183b 36%);
+  --effect: sky-pass;
 }
-.flight:not(.still) [data-flow][data-running=""] .art-plane { --idle: plane-cruise 5.8s ease-in-out -.8s infinite alternate; }
-.flight:not(.still) [data-flow][data-running=""] .art-assistant { --idle: hover-flight 3.6s ease-in-out infinite alternate; }
-.flight:not(.still) [data-flow][data-running=""] :is(.art-plane, .art-assistant) {
-  animation: var(--idle), var(--effect) var(--cue);
+.flight:not(.still) [data-flow] .flight-shot:not(.cover) .flight-view {
+  top: 50%;
+  --effect: approach;
+}
+.scene-van { --angle: 187deg; --start: -64vw; --finish: 158vw; }
+.scene-assistant { --angle: 6deg; }
+.flight:not(.still) [data-flow] .flight-shot.scene-assistant .sky-reveal {
+  inset: 0 0 -100%;
+  --effect: climb;
+}
+.flight:not(.still) [data-flow] .flight-shot.scene-assistant .flight-view {
+  inset: 0 0 50%;
+  --effect: sunset;
+}
+@keyframes climb {
+  0%, 9% { transform: translate3d(0, -100%, 0); animation-timing-function: var(--ease); }
+  42%, 100% { transform: none; }
+}
+@keyframes sunset {
+  0%, 9% { transform: translate3d(0, 202%, 0); animation-timing-function: var(--ease); }
+  42%, 100% { transform: none; }
+}
+@keyframes sky-pass {
+  0%, 7% { transform: translate3d(0, 100%, 0); animation-timing-function: var(--ease); }
+  43%, 100% { transform: none; }
+}
+@keyframes approach {
+  0%, 7% { transform: translate3d(0, -187%, 0); animation-timing-function: var(--ease); }
+  43%, 100% { transform: none; }
+}
+@keyframes horizon {
+  0% { transform: scale(1.19); }
+  48%, 55% { transform: none; animation-timing-function: ease-in; }
+  82%, 100% { transform: scale(1.32); }
+}
+@keyframes valley-floor {
+  0%, 12% { transform: translate3d(0, 36%, 0) scale(1.36); animation-timing-function: var(--ease); }
+  25%, 53% { transform: none; animation-timing-function: ease-in; }
+  80%, 100% { transform: translate3d(-3%, 0, 0) scale(1.15); }
+}
+
+/* 50% is the reading position. Give approaching objects a quieter landing
+   and accelerate them past the camera on their way out of the frame. */
+@keyframes bank {
+  0%, 50% { transform: translateX(-50%) rotate(-1deg); animation-timing-function: cubic-bezier(.37,0,.72,.4); }
+  62% { transform: translate3d(-74%, -4svh, 0) rotate(4deg) scale(1.82); animation-timing-function: cubic-bezier(.4,.15,.68,.56); }
+  81%, 100% { transform: translate3d(calc(-203% - 64vw), -33svh, 0) rotate(-18deg) scale(3); }
+}
+@keyframes wordmark-away {
+  0%, 52% { opacity: 1; transform: translateX(-50%); }
+  65%, 100% { opacity: 0; transform: translate(-50%, -13svh) scale(.84); }
+}
+@keyframes cover-away {
+  0%, 56% { opacity: 1; translate: 0; }
+  63%, 100% { opacity: 0; translate: 0 4svh; }
+}
+@keyframes caption {
+  0%, 25% { opacity: 0; translate: 0 6svh; }
+  33%, 60% { opacity: 1; translate: 0; }
+  67%, 100% { opacity: 0; translate: 0 -5svh; }
+}
+@keyframes calculator {
+  0%, 6% { transform: translate3d(43vw, 112svh, 0) rotate(24deg) scale(1.64); animation-timing-function: cubic-bezier(.23,.43,.18,1); }
+  47%, 57% { transform: none; animation-timing-function: cubic-bezier(.47,0,.72,.57); }
+  80%, 100% { transform: translate3d(132vw, -58svh, 0) rotate(-22deg) scale(2.32); }
+}
+@keyframes delivery {
+  0%, 17% { transform: translate3d(var(--start), 0, 0) scale(.76); animation-timing-function: cubic-bezier(.22,.4,.18,1); }
+  47%, 57% { transform: none; animation-timing-function: cubic-bezier(.43,0,.7,.38); }
+  66% { transform: translate3d(11vw, 2svh, 0) scale(1.32); animation-timing-function: cubic-bezier(.37,.07,.68,.53); }
+  81%, 100% { transform: translate3d(var(--finish), 8svh, 0) scale(2.22); }
+}
+@keyframes arrival {
+  0%, 16% { transform: translate3d(-38vw, var(--launch-y, 165svh), 0) rotate(-20deg) scale(.72); animation-timing-function: cubic-bezier(.21,.47,.18,1); }
+  47%, 52% { transform: none; animation-timing-function: cubic-bezier(.4,0,.65,.46); }
+  77%, 100% { transform: translate3d(-29vw, -61svh, 0) rotate(20deg) scale(3.15); }
+}
+@keyframes parcels {
+  0%, 54% { transform: none; animation-timing-function: ease-in; }
+  80%, 100% { transform: translate3d(var(--wind), -87svh, 0) scale(1.75); }
+}
+@keyframes package-arrival {
+  0%, 24% { transform: translate3d(var(--drift, -4vw), var(--drop, -40svh), 0) scale(.65); animation-timing-function: ease-out; }
+  49%, 56% { transform: none; animation-timing-function: ease-in; }
+  79%, 100% { transform: translate3d(var(--drift, -4vw), var(--drop, -40svh), 0); }
+}
+@media (max-aspect-ratio: 6/5) {
+  .scene-assistant { --launch-y: 78svh; }
+  .scene-van { --start: -105vw; --finish: 180vw; }
+  .scene-van .art-market { --drift: 27vw; --drop: -4svh; }
+  .scene-profit .art-ozon { --drift: -31vw; --drop: -5svh; }
+}
+.flight-track .landscape { --effect: horizon; }
+.flight-track .art-valley { --effect: valley-floor; }
+.cover-title { --effect: wordmark-away; }
+.cover-copy { --effect: cover-away; }
+.chapter-copy { --effect: caption; }
+.scene-assistant .chapter-copy { --effect: last-caption; }
+@keyframes last-caption {
+  0%, 25% { opacity: 0; translate: 0 5svh; }
+  33%, 51% { opacity: 1; translate: 0; }
+  57%, 100% { opacity: 0; translate: 0 -2svh; }
+}
+.art-plane { --effect: bank; --idle: plane-cruise 5.8s ease-in-out -.8s infinite alternate; }
+.art-profit { --effect: calculator; }
+.art-van { --effect: delivery; transform-origin: 45% 93%; }
+.art-assistant { --effect: arrival; --idle: hover-flight 3.6s ease-in-out infinite alternate; }
+.art-wb { --wind: -48vw; --idle: canopy-drift 5.5s ease-in-out -2.6s infinite alternate; }
+.art-ozon { --wind: 37vw; --idle: canopy-drift 4.8s ease-in-out infinite alternate; }
+.art-uzum { --wind: -25vw; --idle: canopy-drift 5.1s ease-in-out -1.4s infinite alternate; }
+.art-market { --wind: 18vw; --idle: canopy-drift 6.2s ease-in-out -4s infinite alternate; }
+.flight-track :is(.art-ozon, .art-wb, .art-uzum, .art-market) {
+  transform-origin: 50% 12%;
+  --effect: package-arrival;
+}
+.cover :is(.art-ozon, .art-wb, .art-uzum, .art-market) { --effect: parcels; }
+
+/* One timeline per anchor. For older WebKit useFlight seeks these same
+   keyframes on a paused one-second clock. No tween follows the finger. */
+.flight:not(.still) [data-flow] :is(.sky-reveal, .flight-view, .flight-art, .flight-copy, .cover-title) {
+  animation: var(--idle, none), var(--effect, none) var(--cue);
   animation-timeline: auto, var(--clock);
   animation-range: normal, exit-crossing -100% exit-crossing 100%;
 }
-@keyframes plane-lift {
-  0%, 50% { transform: translateX(-50%) rotate(-1deg); }
-  84%, 100% { transform: var(--out); }
-}
-@keyframes subject-pass {
-  0% { transform: var(--in); }
-  45%, 54% { transform: none; }
-  100% { transform: var(--out); }
-}
-@keyframes cover-caption {
-  0%, 52% { opacity: 1; }
-  58%, 100% { opacity: 0; }
-}
-@keyframes chapter-caption {
-  0%, 43%, 75%, 100% { opacity: 0; }
-  48%, 67% { opacity: 1; }
-}
+.flight [data-running="screenshot"] .flight-art { --idle: none; }
 
 /* Transparent corner controls and native dialogs */
 .flight-nav {
@@ -564,6 +529,7 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
   .art-plane { width: 94vw; top: calc(50% - 21svh); }
   .cover .art-wb { right: calc(50% + 26vw); top: calc(50% + 2svh); width: min(17vw, 13svh); }
   .cover .art-ozon { left: calc(50% + 30vw); top: calc(50% - 4svh); width: min(14vw, 11svh); }
+  .cover .art-uzum { left: 31vw; top: 48%; width: 8svh; }
   .cover .art-market { left: calc(50% + 14vw); top: calc(50% + 6svh); width: 6vw; }
   .cover-copy { top: 66%; }
   .cover-copy h1 { font-size: min(5.2vw, 5.6svh); max-width: 16em; margin: auto; }
@@ -584,7 +550,6 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
   .scene-van .art-market { top: calc(50% + 6svh); width: 11vw; right: calc(50% - 45vw); }
   .art-van { width: min(96vw, 66svh); right: 50%; bottom: calc(50% - 44svh); translate: 50% 0; }
   .art-valley { object-position: 14% center; width: 100vw; left: 50%; translate: -50% 0; }
-  .cloud-edge { top: calc(50% + 40svh); translate: -52% 0; }
   .finale .flight-copy { width: 92vw; left: 50%; top: 45%; }
   .finale h2 { font-size: min(10vw, 8svh); }
   .art-airfield { height: min(100%, 130vw); object-position: 99% bottom; }
@@ -595,6 +560,7 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
   .art-plane { top: calc(50% - 24svh); }
   .cover .art-wb { top: calc(50% - 7svh); right: calc(50% + 23vw); width: min(19vw, 11.5svh); }
   .cover .art-ozon { top: calc(50% - 9svh); width: min(15vw, 11svh); left: calc(50% + 26vw); }
+  .cover .art-uzum { left: 33vw; top: 42%; width: min(15vw, 7.8svh); }
   .cover .art-market { top: calc(50% - 3svh); width: 9vw; left: calc(50% + 4vw); }
   .cover-copy { top: 58%; }
   .cover-copy h1 { font-size: min(7.2vw, 5svh); max-width: 94vw; }
@@ -728,8 +694,6 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
   margin-left: -11px;
   font-size: clamp(26px, 2.2vw, 38px);
 }
-.still .flight-world { min-height: 100%; }
-.still .flight-shot { --d: 0; }
 @media (max-width: 360px) {
   .flight-nav { inset-inline: 12px; gap: 5px; }
   .flight-nav .flight-button { padding: .8em .85em; }
@@ -784,9 +748,13 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
 @media (max-width: 1100px) and (min-aspect-ratio: 6/5) {
   .cover-copy { top: 66%; }
 }
+@media (aspect-ratio > 6/5) and ((max-width: 1100px) or (max-height: 650px)) {
+  .cover .art-uzum { left: 14.5vw; width: 8svh; top: 51.5%; }
+}
 @media (max-height: 550px) and (min-aspect-ratio: 6/5) {
   .cover-title { bottom: calc(50% + 16svh - var(--word) * .108); }
   .cover .art-plane { top: calc(50% - 21svh); width: 104svh; }
+  .cover .art-uzum { left: 15vw; top: 43%; width: 8.5svh; }
   .cover-copy { top: 56%; }
   .flight-actions { margin-top: 2svh; }
   .cover-foot { margin-top: .5svh; }
@@ -794,7 +762,7 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
 }
 @media (max-height: 740px) and (max-aspect-ratio: 3/4) {
   .cover-copy { top: 54%; }
-  .cover .art-wb { top: calc(50% - 10svh); }
+  .cover .art-wb { top: calc(50% - 10svh); width: min(18vw, 10svh); }
   .cover .art-market { top: calc(50% - 5svh); width: min(9vw, 5.2svh); }
   .cover .art-ozon { top: calc(50% - 12svh); }
   .flight-actions { margin-top: 2svh; }
@@ -804,6 +772,8 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
 
 @media (3/4 < aspect-ratio <= 6/5) {
   .cover-copy { top: 62%; }
+  .cover .art-plane { width: min(94vw, 87svh); top: 26%; }
+  .cover .art-uzum { top: 50%; }
   .cover .art-wb { top: calc(50% - 3svh); right: calc(50% + 30vw); width: 10svh; }
   .cover .art-market { top: calc(50% + 1svh); width: min(6vw, 5.5svh); }
   .cover .art-ozon { top: calc(50% - 8svh); }
@@ -829,6 +799,8 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
   .flight-actions { gap: 6px; margin-top: 1.6svh; }
   .flight-actions .flight-button { min-height: 42px; font-size: 14px; padding: .76em .8em; }
   .cover-foot a, .cover-foot span { padding-block: .4em; }
+  .cover .art-plane { top: 23%; width: 83vw; }
+  .cover .art-uzum { top: 40%; width: 7.5svh; }
   .cover .art-market { top: 40%; }
   .cover .art-wb { top: 37%; }
   .cover .art-ozon { top: 36%; }
@@ -843,11 +815,13 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
   .cover-title { bottom: calc(50% + 22svh - var(--word) * .108); }
   .cover .art-wb { top: 43%; width: 9.5svh; }
   .cover .art-ozon { top: 42%; width: 9.5svh; }
+  .cover .art-uzum { top: 44%; }
   .cover .art-market { top: 48%; }
 }
 @media (max-height: 350px) and (min-aspect-ratio: 6/5) {
   .cover-copy { top: 51%; }
   .cover .art-plane { width: 88svh; top: calc(50% - 24svh); }
+  .cover .art-uzum { top: 36%; left: 16vw; }
   .cover .art-market { top: calc(50% - 4svh); left: calc(50% + 39vw); }
   .finale .flight-copy { top: 48%; }
   .finale h2 { font-size: 34px; }

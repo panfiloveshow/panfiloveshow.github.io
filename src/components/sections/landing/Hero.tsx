@@ -5,14 +5,14 @@ import { FlightArt, FlightShot } from './FlightArt';
 
 export function Hero({ onOverview }: { onOverview?: () => void }) {
   return (
-    <FlightShot id={SECTION_IDS.hero} className="cover">
+    <FlightShot id={SECTION_IDS.hero} className="cover" scenery="sky">
       <div className="flight-frame">
         <div className="flight-world">
-          <FlightArt name="sky" sizes="100vw" className="landscape" priority />
           <div className="cover-title" aria-hidden="true">
             <img src="/logo.svg" alt="" aria-hidden="true" width={256} height={256} />Sellico
           </div>
           <FlightArt name="market" sizes="(max-width: 700px) 10vw, 5vw" />
+          <FlightArt name="uzum" sizes="(max-aspect-ratio: 3/4) 15vw, 8vw" />
           <FlightArt name="ozon" sizes="(max-width: 700px) 16vw, 10vw" />
           <FlightArt name="wb" sizes="(max-width: 700px) 20vw, 11vw" />
           <FlightArt name="plane" sizes="(max-aspect-ratio: 1/1) 96vw, 72vw" priority />

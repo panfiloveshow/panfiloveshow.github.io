@@ -22,8 +22,6 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     const track = ref.current!;
     const page = track.closest('main')!;
     const shots = Array.from(track.querySelectorAll<HTMLElement>('.flight-shot'));
-    const frames = shots.map(shot => shot.querySelector<HTMLElement>('.flight-frame')!);
-    const passage = track.querySelector<HTMLElement>('.flight-passage')!;
     const header = page.querySelector<HTMLElement>('.flight-nav')!;
     const last = document.getElementById('cta')!;
     const params = new URLSearchParams(location.search);
@@ -31,11 +29,9 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const fine = matchMedia('(pointer: fine) and (hover: hover)');
     const flow = matchMedia('(max-width: 1024px), (pointer: coarse) and (hover: none)');
-    const copy = shots.map(shot => shot.querySelector<HTMLElement>('.flight-copy')!);
-    const worlds = frames.map(frame => frame.querySelector<HTMLElement>('.flight-world')!);
     const timelines = CSS.supports('animation-timeline: view()') &&
       CSS.supports('animation-range: exit-crossing -100% exit-crossing 100%');
-    let manual: Animation[][] = [];
+    let manual: { animations: Animation[]; time: number }[] = [];
     let still = false;
     let native = false;
     let layoutWidth = 0;
@@ -44,7 +40,6 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     let disposed = false;
     let raf = 0;
     let step = 1;
-    let extra = 0;
     let lastY = -1;
     let layoutChanged = true;
     let mouseX = 0;
@@ -56,8 +51,6 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       footerStart = finaleStart + height * .2;
     }
 
-    // The first few pixels on a very short phone scroll the extra content into
-    // reach before the transition starts. The anchors keep their real positions.
     function paint() {
       raf = 0;
       const y = Math.max(0, window.scrollY);
@@ -65,63 +58,26 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       layoutChanged = false;
       lastY = y;
       // No layout reads or frame-by-frame inline styles during a touch swipe.
-      const hideNav = y < (native ? step * .34 : 16);
+      const hideNav = y < (native ? step * .27 : 16);
       if (header.hidden !== hideNav) header.hidden = hideNav;
       header.classList.toggle('on-content', y >= (shots.length - .05) * step && y < finaleStart - 2);
       header.classList.toggle('at-footer', y > footerStart);
-      header.classList.toggle('on-sky', !native && y < step * .6);
+      header.classList.toggle('on-sky', y < step * .62);
       if (still) return;
-      if (native) {
-        const at = y / step;
-        shots.forEach((shot, i) => {
-          const d = at - i;
-          shot.toggleAttribute('data-reading', d >= -.1 && d < (i === 0 ? .1 : .42));
-          // Older WebKit has no scroll timeline. Seek the same paused CSS
-          // animations directly without easing or a second animation loop.
-          if (manual[i] && Math.abs(d) <= 1) {
-            const time = (d + 1) * 500;
-            for (const animation of manual[i]) animation.currentTime = time;
-          }
-        });
-        return;
-      }
-
-      const current = Math.floor(y / step);
-      const offset = y - current * step;
-      const progress = Math.max(0, offset - extra) / (step - extra);
-      const position = current + progress;
-      const seam = 1.3 - clamp((progress - 0.14) / 0.72) * 1.6;
-      const edge = seam * 100;
-      const inFlight = position < shots.length;
-      const crossing = current < shots.length - 1 && edge < 125 && edge > -25;
-      if (passage.hidden === crossing) passage.hidden = !crossing;
-      if (crossing) passage.style.transform = `translate3d(-50%, calc(${edge}dvh - 50%), 0)`;
-      if (!inFlight && frames.every(frame => frame.hidden)) return;
+      const at = y / step;
       shots.forEach((shot, i) => {
-        const frame = frames[i];
-        const d = position - i;
-        const outgoing = i === current;
-        const visible = inFlight && (outgoing && (edge > -8 || i === shots.length - 1) || i === current + 1 && edge < 108);
-        if (frame.hidden !== !visible) frame.hidden = !visible;
-        if (!visible) {
-          if (shot.style.length) {
-            shot.removeAttribute('style');
-            copy[i].removeAttribute('style');
-          }
-          return;
-        }
-        // Slide a fixed feathered edge behind the cloud. Counter-translate the
-        // scene inside it so the landscape stays put while it's revealed.
-        const wipe = !outgoing && edge > -8 ? edge + 8 : 0;
-        frame.classList.toggle('revealing', wipe > 0);
-        frame.style.transform = wipe ? `translate3d(0,${wipe}dvh,0)` :
-          extra && outgoing ? `translate3d(0,-${Math.min(offset, extra)}px,0)` : '';
-        worlds[i].style.translate = wipe ? `0 -${wipe}dvh` : '';
-        shot.style.setProperty('--d', d.toFixed(5));
-        const opacity = clamp((0.33 - Math.abs(d)) / 0.11);
-        copy[i].style.opacity = String(opacity);
-        copy[i].style.pointerEvents = opacity > 0.6 ? 'auto' : 'none';
-        if (i === 0) shot.style.setProperty('--title', String(clamp(1 - d * 3)));
+        const d = at - i;
+        const exit = i === 0 ? .21 : i === shots.length - 1 ? .09 : .28;
+        shot.toggleAttribute('data-reading', d >= -.4 && d <= exit);
+        // Only retire the pictures once a neighbouring landscape has covered
+        // the entire frame. Links remain in the document's tab order.
+        shot.toggleAttribute('data-far', Math.abs(d) > .97);
+        const clock = manual[i];
+        if (!clock) return;
+        const time = clamp((d + 1) / 2) * 1000;
+        if (time === clock.time) return;
+        clock.time = time;
+        for (const animation of clock.animations) animation.currentTime = time;
       });
     }
 
@@ -129,15 +85,22 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       if (!raf) raf = requestAnimationFrame(paint);
     }
 
+    function scroll() {
+      // A second frame request here would put the WebKit fallback one frame
+      // behind the scroll event. The native timeline needs only UI updates.
+      if (timelines || still) return schedule();
+      if (raf) cancelAnimationFrame(raf);
+      paint();
+    }
+
     function resize() {
       const width = window.innerWidth;
       const nextNative = flow.matches;
       const nextStill = reduced.matches || params.get('reducedMotion') === '1';
-      const modeChanged = nextStill !== still || nextNative !== native;
+      const modeChanged = !track.hasAttribute('data-flow') || nextStill !== still;
       native = nextNative;
       still = nextStill;
-      if (native) track.dataset.flow = timelines ? 'scroll' : 'manual';
-      else delete track.dataset.flow;
+      if (modeChanged) track.dataset.flow = timelines ? 'scroll' : 'manual';
       page.classList.toggle('still', still);
       // Only restore the old chapter on a real change of width. On phones
       // the address bar resizes the viewport throughout a momentum scroll.
@@ -152,23 +115,14 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
         if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: 'instant' });
       }
       step = nextStep;
-      extra = Math.max(0, step - Math.max(innerHeight, 1));
       layoutChanged = true;
       resetPointer();
-      if ((native || still) && modeChanged) {
-        shots.forEach((shot, i) => {
-          shot.removeAttribute('style');
-          copy[i].removeAttribute('style');
-          frames[i].hidden = false;
-          frames[i].classList.remove('revealing');
-          frames[i].style.transform = '';
-          worlds[i].style.translate = '';
-        });
-        passage.hidden = true;
-      }
       if (modeChanged) {
-        manual = native && !still && !timelines
-          ? shots.map(shot => shot.getAnimations({ subtree: true }).filter(a => a.playState === 'paused'))
+        manual = !still && !timelines
+          ? shots.map(shot => ({
+              animations: shot.getAnimations({ subtree: true }).filter(a => a.playState === 'paused'),
+              time: -1,
+            }))
           : [];
       }
       schedule();
@@ -235,7 +189,7 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     layout.observe(page);
     flow.addEventListener('change', resize);
     window.addEventListener('resize', checkWidth);
-    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('scroll', scroll, { passive: true });
     window.addEventListener('pointermove', pointer, { passive: true });
     document.documentElement.addEventListener('pointerleave', resetPointer);
     track.addEventListener('focusin', focus);
@@ -286,7 +240,7 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       cancelAnimationFrame(raf);
       preload.disconnect();
       resetPointer();
-      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('scroll', scroll);
       window.removeEventListener('pointermove', pointer);
       document.documentElement.removeEventListener('pointerleave', resetPointer);
       track.removeEventListener('focusin', focus);

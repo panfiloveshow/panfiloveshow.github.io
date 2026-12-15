@@ -5,22 +5,37 @@ const subject = [640, 1440];
 const parachute = [192, 480];
 const layers = {
   sky: landscape, alps: landscape, valley: landscape, dawn: landscape, airfield: landscape,
-  plane: [800, 1440, 2400], wb: parachute, ozon: parachute, market: parachute,
+  plane: [800, 1440, 2400], wb: parachute, uzum: parachute, ozon: parachute, market: parachute,
   profit: subject, van: subject, assistant: subject,
   departure: [320, 640],
 };
 
 type Layer = keyof typeof layers;
 
-// The section owns its anchor in normal document flow. On touch screens
-// the window clips a sticky layer shared by the artwork and its controls.
-export function FlightShot({ id, className, children }: { id: string; className: string; children: ReactNode }) {
+// Separate the camera from the props so a change of landscape never cuts
+// across the plane, the truck or the lettering. The section remains an anchor.
+export function FlightShot({ id, className, scenery, children }: {
+  id: string;
+  className: string;
+  scenery: 'sky' | 'alps' | 'valley' | 'dawn';
+  children: ReactNode;
+}) {
+  const cover = scenery === 'sky';
   return (
     <section id={id} className={`flight-shot ${className}`} aria-labelledby={id + '-heading'}>
-      <div className="flight-window">
-        <div className="flight-rail">
-          <div className="flight-layer">{children}</div>
+      <div className="flight-rail scenery" aria-hidden="true">
+        <div className="flight-layer">
+          <div className="flight-camera">
+            <div className="sky-reveal">
+              <div className="flight-view">
+                <FlightArt name={scenery} className="landscape" sizes="100vw" priority={cover} lazy={!cover} />
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
+      <div className="flight-rail foreground">
+        <div className="flight-layer">{children}</div>
       </div>
     </section>
   );

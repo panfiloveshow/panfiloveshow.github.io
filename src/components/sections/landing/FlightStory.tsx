@@ -35,17 +35,14 @@ export function FlightStory({ onOverview }: { onOverview: () => void }) {
     <div ref={trackRef} className="flight-track">
       <Hero onOverview={onOverview} />
       {chapters.map(({ id, subject, backdrop, title, text, action, link }) => (
-        <FlightShot key={id} id={id} className={`scene-${subject}`}>
+        <FlightShot key={id} id={id} scenery={backdrop} className={`scene-${subject}`}>
           <div className="flight-frame" aria-hidden="true">
             <div className="flight-world">
-              <FlightArt name={backdrop} className="landscape" sizes="100vw" lazy />
               {subject === 'profit' && <FlightArt name="ozon" sizes="9vw" lazy />}
               <FlightArt name={subject} className="subject"
                 sizes={subject === 'van' ? '(max-aspect-ratio: 6/5) min(96vw, 66svh), min(53vw, 93svh)' :
                   '(max-aspect-ratio: 6/5) min(80vw, 48svh), min(46vw, 80svh)'} lazy />
-              {subject === 'van'
-                ? <FlightArt name="market" sizes="8vw" lazy />
-                : <div className="flight-art cloud-edge" />}
+              {subject === 'van' && <FlightArt name="market" sizes="8vw" lazy />}
             </div>
           </div>
           <div className="flight-copy chapter-copy">
@@ -57,7 +54,6 @@ export function FlightStory({ onOverview }: { onOverview: () => void }) {
           </div>
         </FlightShot>
       ))}
-      <div className="flight-art flight-passage" aria-hidden="true" />
     </div>
   );
 }
