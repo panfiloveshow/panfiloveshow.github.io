@@ -6,17 +6,11 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
   --ink: #09183b;
   --fir: #00613f;
   --paper: #fdfefe;
-  --cloud: url('/assets/flight/cloud-1920.webp');
   --edge: clamp(22px, 5.6vw, 140px);
-  --mx: 0;
-  --my: 0;
   color: var(--ink);
   background: var(--paper);
   font-family: 'Inter Variable', Arial, sans-serif;
   letter-spacing: -.025em;
-}
-@media (max-width: 1024px), (pointer: coarse) {
-  .flight { --cloud: url('/assets/flight/cloud-960.webp'); }
 }
 .flight [id] { scroll-margin-top: 0; }
 .flight [hidden] { display: none; }
@@ -28,8 +22,10 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
   height: var(--h);
 }
 .flight-frame, .flight-world { position: absolute; inset: 0; overflow: hidden; }
-.flight-track { isolation: isolate; overflow: clip; background: #e0effc; }
-.flight-world { overflow: visible; translate: calc(18px * var(--mx)) calc(12px * var(--my)); }
+/* Keep the sticky artwork in front of the scrolling document so the
+   browser doesn't promote the product sections to one tall overlay. */
+.flight-track { position: relative; z-index: 1; overflow: clip; background: #e0effc; }
+.flight-world { overflow: visible; }
 .flight-art { display: block; position: absolute; height: auto; max-width: none; }
 .landscape {
   width: 100%;
@@ -214,8 +210,9 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
   translate: 0 -50%;
 }
 /* The apron, hangar and shadows share a single stationary ground plane. */
+.finale .flight-frame { overflow: clip; }
 .finale {
-  overflow: hidden;
+  overflow: clip;
   background: linear-gradient(#f8fbff, #c8e2fd 40%, #abd1fc 72%);
 }
 .art-airfield {
@@ -247,7 +244,7 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .flight:not(.still) .art-departure {
-      animation: departing linear both;
+      animation: departing linear;
       animation-timeline: view();
       animation-range: entry 0% exit 100%;
     }
@@ -258,6 +255,13 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
   to { translate: 34% -8vh; }
 }
 .still .flight-shot { overflow: hidden; }
+/* A global 0.01ms transition still keeps the sticky offsets for one frame
+   when the spacer disappears. Switch the whole track in the same paint. */
+@media (prefers-reduced-motion: reduce) {
+  .flight-track, .flight-track *, .flight-track *::before, .flight-track *::after {
+    transition: none !important;
+  }
+}
 body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: clip; }
 
 /* Each anchor spans one screen. Its rails can travel one screen in either
@@ -269,8 +273,7 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
 }
 .flight-layer { position: relative; height: var(--h); }
 .flight-rail.foreground { z-index: 2; }
-.flight-camera, .sky-reveal, .flight-view { position: absolute; inset: 0; }
-.flight-camera { overflow: hidden; height: max(var(--h), 100lvh); }
+.flight-camera { position: absolute; inset: 0; overflow: clip; height: max(var(--h), 100lvh); }
 .flight:not(.still) [data-flow] .flight-rail { inset: -100% 0; }
 .flight:not(.still) [data-flow] .flight-rail::before {
   content: "";
@@ -283,67 +286,49 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
   bottom: calc(100lvh - 100svh);
 }
 .flight:not(.still) [data-flow] .scene-assistant .flight-rail { bottom: 0; }
-.flight:not(.still) [data-far] :is(.flight-camera, .flight-frame) { visibility: hidden; }
+/* Native timelines resume at the current scroll offset. Older WebKit
+   keeps paused animation handles, so keep those nodes in the render tree. */
+.flight:not(.still) [data-flow="scroll"] [data-far] :is(.flight-camera, .flight-frame) { display: none; }
+.flight:not(.still) [data-flow="manual"] [data-far] :is(.flight-camera, .flight-frame) { visibility: hidden; }
 .flight:not(.still) [data-far] .flight-copy { opacity: 0; }
 .flight:not(.still) [data-flow] .flight-shot:not([data-reading]) { --hit: none; }
 
-/* A soft, oblique boundary travels through the open sky behind the subjects.
-   The plate moves only a fraction of that distance. Keep both transforms on
-   the same curve, and end the feather completely outside the visible area. */
+/* The landscape itself moves and fades. A single image per scene keeps
+   both horizons independent of the foreground without an offscreen mask. */
 .flight:not(.still) [data-flow] .flight-shot {
   view-timeline: --chapter block;
   --cue: auto linear both;
   --clock: --chapter;
-  --ease: cubic-bezier(.35, 0, .32, 1);
 }
 .flight:not(.still) [data-flow="manual"] .flight-shot {
   --cue: 1s linear both paused;
   --clock: auto;
 }
-.flight:not(.still) [data-flow] .flight-shot:not(.cover) .sky-reveal {
-  top: -100%;
-  mask-image: linear-gradient(var(--angle, 174deg), transparent 14%, #09183b24 21%, #09183be0 29%, #09183b 36%);
-  --effect: sky-pass;
+.scene-van { --start: -64vw; --finish: 158vw; }
+.art-sky { --effect: takeoff; }
+.art-alps { --effect: mountain-pass; }
+.art-valley { --effect: valley-floor; }
+.art-dawn { --effect: sunrise; }
+@keyframes takeoff {
+  0%, 53% { transform: none; animation-timing-function: ease-in; }
+  80%, 100% { transform: scale(1.18); }
 }
-.flight:not(.still) [data-flow] .flight-shot:not(.cover) .flight-view {
-  top: 50%;
-  --effect: approach;
-}
-.scene-van { --angle: 187deg; --start: -64vw; --finish: 158vw; }
-.scene-assistant { --angle: 6deg; }
-.flight:not(.still) [data-flow] .flight-shot.scene-assistant .sky-reveal {
-  inset: 0 0 -100%;
-  --effect: climb;
-}
-.flight:not(.still) [data-flow] .flight-shot.scene-assistant .flight-view {
-  inset: 0 0 50%;
-  --effect: sunset;
-}
-@keyframes climb {
-  0%, 9% { transform: translate3d(0, -100%, 0); animation-timing-function: var(--ease); }
-  42%, 100% { transform: none; }
-}
-@keyframes sunset {
-  0%, 9% { transform: translate3d(0, 202%, 0); animation-timing-function: var(--ease); }
-  42%, 100% { transform: none; }
-}
-@keyframes sky-pass {
-  0%, 7% { transform: translate3d(0, 100%, 0); animation-timing-function: var(--ease); }
-  43%, 100% { transform: none; }
-}
-@keyframes approach {
-  0%, 7% { transform: translate3d(0, -187%, 0); animation-timing-function: var(--ease); }
-  43%, 100% { transform: none; }
-}
-@keyframes horizon {
-  0% { transform: scale(1.19); }
-  48%, 55% { transform: none; animation-timing-function: ease-in; }
-  82%, 100% { transform: scale(1.32); }
+@keyframes mountain-pass {
+  0%, 12% { opacity: 0; transform: scale(1.19); animation-timing-function: ease-in-out; }
+  30% { opacity: 1; }
+  46%, 55% { transform: none; animation-timing-function: ease-in; }
+  75%, 100% { transform: scale(1.15); }
 }
 @keyframes valley-floor {
-  0%, 12% { transform: translate3d(0, 36%, 0) scale(1.36); animation-timing-function: var(--ease); }
-  25%, 53% { transform: none; animation-timing-function: ease-in; }
-  80%, 100% { transform: translate3d(-3%, 0, 0) scale(1.15); }
+  0%, 14% { opacity: 0; transform: translateY(23%) scale(1.25); animation-timing-function: ease-in-out; }
+  23% { opacity: 1; }
+  29%, 54% { transform: none; animation-timing-function: ease-in; }
+  84%, 100% { transform: translateX(-3%) scale(1.11); }
+}
+@keyframes sunrise {
+  0%, 20% { opacity: 0; transform: scale(1.16); animation-timing-function: ease-in-out; }
+  34% { opacity: 1; }
+  48%, 100% { transform: none; }
 }
 
 /* 50% is the reading position. Give approaching objects a quieter landing
@@ -397,8 +382,6 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
   .scene-van .art-market { --drift: 27vw; --drop: -4svh; }
   .scene-profit .art-ozon { --drift: -31vw; --drop: -5svh; }
 }
-.flight-track .landscape { --effect: horizon; }
-.flight-track .art-valley { --effect: valley-floor; }
 .cover-title { --effect: wordmark-away; }
 .cover-copy { --effect: cover-away; }
 .chapter-copy { --effect: caption; }
@@ -424,12 +407,13 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
 
 /* One timeline per anchor. For older WebKit useFlight seeks these same
    keyframes on a paused one-second clock. No tween follows the finger. */
-.flight:not(.still) [data-flow] :is(.sky-reveal, .flight-view, .flight-art, .flight-copy, .cover-title) {
+.flight:not(.still) :is([data-flow="scroll"] .flight-shot:not([data-far]), [data-flow="manual"])
+  :is(.flight-art, .flight-copy, .cover-title) {
   animation: var(--idle, none), var(--effect, none) var(--cue);
   animation-timeline: auto, var(--clock);
   animation-range: normal, exit-crossing -100% exit-crossing 100%;
 }
-.flight [data-running="screenshot"] .flight-art { --idle: none; }
+.flight :is([data-running="screenshot"], [data-far]) .flight-art { --idle: none; }
 
 /* Transparent corner controls and native dialogs */
 .flight-nav {
@@ -605,19 +589,22 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
   position: relative;
   background: linear-gradient(#eaf6ff, #f8fbff min(90svh, 900px));
 }
-.flight-content::before {
-  content: "";
+.flight-content::before, .flight-clouds {
   position: absolute;
   bottom: calc(100% - 1px);
   width: 100%;
   height: 18svh;
-  background:
-    linear-gradient(transparent 20%, #eaf6ff 89%),
-    var(--cloud) center top / 100% 130% no-repeat;
   pointer-events: none;
 }
+.flight-content::before {
+  content: "";
+  background: linear-gradient(transparent 20%, #eaf6ff 89%);
+  z-index: 3;
+}
+.flight-clouds { z-index: 2; object-fit: fill; }
 @media (max-aspect-ratio: 3/4) {
-  .flight-content::before { height: 13svh; background-size: 100% 100%, cover; }
+  .flight-content::before, .flight-clouds { height: 13svh; }
+  .flight-clouds { object-fit: cover; }
 }
 .product-section { padding: clamp(76px, 8vw, 148px) var(--edge); }
 .product-inner { width: min(100%, 1560px); margin-inline: auto; }

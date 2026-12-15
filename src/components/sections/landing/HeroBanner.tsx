@@ -73,7 +73,23 @@ export function HeroBanner() {
     const timeout = window.setTimeout(() => controller.abort(), 8000);
     fetch('/api/public/promo-banners?format=hero', { signal: controller.signal, cache: 'no-cache' })
       .then(response => response.ok ? response.json() : Promise.reject(new Error('Banner request failed')))
-      .then(payload => setRemote(parseHeroBanners(payload)))
+      .then(async payload => {
+        // Keep the local banner and its link until the CMS artwork can paint.
+        const banners = parseHeroBanners(payload);
+        for (const [index, item] of banners.entries()) {
+          if (controller.signal.aborted) return;
+          const first = new Image();
+          first.decoding = 'async';
+          first.src = item.image_mobile && matchMedia('(max-width: 639px)').matches ? item.image_mobile : item.image;
+          try {
+            await first.decode();
+          } catch {
+            continue;
+          }
+          if (!controller.signal.aborted) setRemote(banners.slice(index));
+          return;
+        }
+      })
       .catch(() => { /* The local banners stay visible if the API is unavailable. */ })
       .finally(() => window.clearTimeout(timeout));
     return () => { controller.abort(); window.clearTimeout(timeout); };
@@ -102,7 +118,7 @@ export function HeroBanner() {
   const localSrcSet = banner.image.startsWith('/assets/hero/2026-10-19/') && banner.image.endsWith('.webp')
     ? `${banner.image.replace(/\.webp$/, '-640.webp')} 640w, ${banner.image.replace(/\.webp$/, '-960.webp')} 960w, ${banner.image} 1254w`
     : undefined;
-  const picture = <picture key={banner.id}>
+  const picture = <picture>
     {banner.image_mobile && <source media="(max-width: 639px)" srcSet={banner.image_mobile} />}
     <img src={banner.image} srcSet={localSrcSet} sizes={localSrcSet ? '(max-width: 1023px) calc(100vw - 48px), 46vw' : undefined} alt={banner.alt} width={1254} height={1254} fetchPriority="low" decoding="async" className="absolute inset-0 h-full w-full max-w-full object-contain" onError={() => { if (banner.id !== fallback.id) setFailed(values => [...values, banner.id]); }} />
   </picture>;

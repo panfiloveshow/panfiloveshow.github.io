@@ -26,11 +26,7 @@ export function FlightShot({ id, className, scenery, children }: {
       <div className="flight-rail scenery" aria-hidden="true">
         <div className="flight-layer">
           <div className="flight-camera">
-            <div className="sky-reveal">
-              <div className="flight-view">
-                <FlightArt name={scenery} className="landscape" sizes="100vw" priority={cover} lazy={!cover} />
-              </div>
-            </div>
+            <FlightArt name={scenery} className="landscape" sizes="100vw" priority={cover} lazy={!cover} />
           </div>
         </div>
       </div>
@@ -50,15 +46,19 @@ export function FlightArt({ name, sizes, className = '', priority = false, lazy 
 }) {
   const widths = layers[name];
   const file = (w: number) => `/assets/flight/${name}-${w}.webp`;
+  // The static cover starts fetching immediately. During the client render,
+  // wait until <picture> is attached so WebKit does not fetch a desktop
+  // fallback first. useFlight arms the cover before the first paint.
+  const loading = lazy || typeof window !== 'undefined' ? 'lazy' : 'eager';
   const image = (
     <img
       alt="" aria-hidden="true" draggable="false"
       className={`flight-art art-${name} ${className}`}
-      src={file(widths[0])}
-      srcSet={widths.map(w => `${file(w)} ${w}w`).join(', ')}
-      sizes={sizes}
+      loading={loading}
       fetchPriority={priority ? 'high' : 'low'}
-      loading={lazy ? 'lazy' : 'eager'}
+      sizes={sizes}
+      srcSet={widths.map(w => `${file(w)} ${w}w`).join(', ')}
+      src={file(widths[0])}
     />
   );
   // High-density phones otherwise decode a 1440px texture even for a
@@ -74,7 +74,7 @@ export function FlightArt({ name, sizes, className = '', priority = false, lazy 
   if (widths !== landscape && name !== 'plane') return image;
   return (
     <picture>
-      {(name === 'sky' || name === 'valley') && (
+      {(widths === landscape && name !== 'airfield') && (
         <source media="(max-aspect-ratio: 3/4)" srcSet={`/assets/flight/${name}-portrait.webp`} />
       )}
       <source media="(max-height: 540px) and (pointer: coarse)" srcSet={file(widths[1])} />

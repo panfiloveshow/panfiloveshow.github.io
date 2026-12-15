@@ -1,5 +1,5 @@
 import { lazy, startTransition, Suspense, useEffect, useRef, useState } from 'react';
-import { useInView } from 'framer-motion';
+import { useNearViewport } from '@/hooks/useNearViewport';
 import { Play } from 'lucide-react';
 import { SECTION_IDS } from '@/lib/anchors';
 
@@ -12,17 +12,13 @@ const OperationalWorkspaceDemo = lazy(() =>
 export function DemoSection({ onOverview }: { onOverview: () => void }) {
   const demo = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const near = useInView(demo, { once: visible, margin: '800px 0px' });
+  const near = useNearViewport(demo, visible);
 
   // The first render builds a dashboard with charts and a table. Wait for
   // a pause in a swipe before mounting it; the canvas already reserves space.
   useEffect(() => {
     if (!near || visible) return;
     const show = () => startTransition(() => setVisible(true));
-    if (window.matchMedia('(min-width: 1025px) and (pointer: fine)').matches) {
-      show();
-      return;
-    }
     let timer: number;
     const defer = () => {
       window.clearTimeout(timer);

@@ -1,7 +1,8 @@
-import { useRef } from 'react';
-import { useInView } from 'framer-motion';
+import { lazy, Suspense, useRef } from 'react';
+import { useNearViewport } from '@/hooks/useNearViewport';
 import homeAnswer from '@/content/home-answer.json';
-import { HeroBanner } from './HeroBanner';
+
+const HeroBanner = lazy(() => import('./HeroBanner').then(module => ({ default: module.HeroBanner })));
 
 const marketplaces = [
   { name: 'Wildberries', slug: 'wildberries' },
@@ -11,7 +12,7 @@ const marketplaces = [
 
 export function HomeDirectAnswer() {
   const banner = useRef<HTMLDivElement>(null);
-  const near = useInView(banner, { once: true, margin: '800px 0px' });
+  const near = useNearViewport(banner);
   return (
     <section data-direct-answer="" aria-labelledby="home-direct-answer-title" className="product-section">
       <div className="product-inner overview-layout">
@@ -28,7 +29,7 @@ export function HomeDirectAnswer() {
           </nav>
         </div>
         <div className="promo-slot" ref={banner}>
-          {near && <HeroBanner />}
+          {near && <Suspense fallback={null}><HeroBanner /></Suspense>}
         </div>
       </div>
     </section>

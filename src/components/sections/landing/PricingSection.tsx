@@ -71,6 +71,7 @@ export function PricingSection() {
 
         <article id="fare-details" className="fare-ticket" data-plan={selected.id} aria-labelledby="fare-title" aria-live="polite" aria-atomic="true">
           <div className="ticket-sky">
+            <img className="ticket-background" src="/assets/flight/alps-960.webp" loading="lazy" alt="" />
             <img className="ticket-aircraft" key={selected.id} alt="" aria-hidden="true" loading="lazy"
               src={selected.id === 'business' ? '/assets/flight/plane-800.webp' : `/assets/flight/fare-${selected.id}-600.webp`} />
             <h3 id="fare-title">{selected.name}</h3>

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { CookieBanner } from '@/components/shared/CookieBanner';
+import { CompactCookieBanner } from '@/components/shared/CompactCookieBanner';
 import { CasesSection } from './landing/CasesSection';
 import { DemoSection } from './landing/DemoSection';
 import { FlightNav } from './landing/FlightNav';
@@ -36,6 +36,10 @@ export function XwayInspiredLanding() {
       <FlightNav />
       <FlightStory onOverview={openOverview} />
       <div className="flight-content">
+        <picture>
+          <source media="(max-width: 1024px), (pointer: coarse)" srcSet="/assets/flight/cloud-960.webp" />
+          <img className="flight-clouds" src="/assets/flight/cloud-1920.webp" loading="lazy" alt="" />
+        </picture>
         <DemoSection onOverview={openOverview} />
         <HomeDirectAnswer />
         <CasesSection />
@@ -43,7 +47,7 @@ export function XwayInspiredLanding() {
         <HelpAndStartSection />
       </div>
       <VideoSection dialogRef={overview} />
-      <CookieBanner compact />
+      <CompactCookieBanner />
     </main>
   );
 }

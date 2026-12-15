@@ -1,42 +1,10 @@
-import { useLayoutEffect, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
-import {
-  bootstrapAnalytics,
-  saveAnalyticsConsent,
-  subscribeAnalyticsConsentSettings,
-} from '@/lib/analytics';
+import { useCookieConsent } from '@/hooks/useCookieConsent';
 
-export function CookieBanner({ compact = false }: { compact?: boolean }) {
-  const [visible, setVisible] = useState(false);
+export function CookieBanner() {
+  const { visible, saveChoice } = useCookieConsent(800);
   const reducedMotion = useReducedMotion();
-
-  useLayoutEffect(() => {
-    const t = setTimeout(() => {
-      if (bootstrapAnalytics()) setVisible(true);
-    }, compact ? 0 : 800);
-    const unsubscribe = subscribeAnalyticsConsentSettings(() => setVisible(true));
-
-    return () => {
-      clearTimeout(t);
-      unsubscribe();
-    };
-  }, [compact]);
-
-  const saveChoice = (choice: 'accepted' | 'declined') => {
-    setVisible(false);
-    saveAnalyticsConsent(choice);
-  };
-
-  if (compact) {
-    return visible ? (
-      <div className="flight-consent" role="region" aria-label="Согласие на использование cookie">
-        <a href="/privacy/" aria-label="Политика использования cookie и аналитики">Cookie и аналитика</a>
-        <button type="button" onClick={() => saveChoice('accepted')}>Разрешить</button>
-        <button type="button" onClick={() => saveChoice('declined')}>Отказать</button>
-      </div>
-    ) : null;
-  }
 
   return (
     <AnimatePresence>

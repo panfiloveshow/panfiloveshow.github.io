@@ -1,5 +1,4 @@
 import { useRef, useState, type FormEvent } from 'react';
-import { motion } from 'framer-motion';
 import {
   ArrowRight,
   Building2,
@@ -102,16 +101,13 @@ export function EnterpriseImplementationForm({ onClose }: { onClose: () => void 
         if (event.currentTarget === event.target) onClose();
       }}
     >
-      <motion.div
+      <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="enterprise-form-title"
         aria-describedby="enterprise-form-description"
-        initial={{ opacity: 0, y: 20, scale: 0.985 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-        className="relative my-auto grid max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl overflow-y-auto rounded-[28px] bg-white shadow-[0_40px_120px_-35px_rgba(0,25,16,.75)] sm:max-h-[calc(100dvh-3rem)] lg:grid-cols-[0.78fr_1.22fr] lg:overflow-hidden"
+        className="enterprise-dialog relative my-auto grid max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl overflow-y-auto rounded-[28px] bg-white shadow-[0_40px_120px_-35px_rgba(0,25,16,.75)] sm:max-h-[calc(100dvh-3rem)] lg:grid-cols-[0.78fr_1.22fr] lg:overflow-hidden"
       >
         <button
           type="button"
@@ -340,7 +336,7 @@ export function EnterpriseImplementationForm({ onClose }: { onClose: () => void 
           </fieldset>
         </form>
         )}
-      </motion.div>
+      </div>
     </div>
   );
 }

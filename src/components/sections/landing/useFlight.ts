@@ -22,6 +22,7 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     const track = ref.current!;
     const page = track.closest('main')!;
     const shots = Array.from(track.querySelectorAll<HTMLElement>('.flight-shot'));
+    const worlds = shots.map(shot => shot.querySelector<HTMLElement>('.flight-world')!);
     const header = page.querySelector<HTMLElement>('.flight-nav')!;
     const last = document.getElementById('cta')!;
     const params = new URLSearchParams(location.search);
@@ -33,17 +34,16 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       CSS.supports('animation-range: exit-crossing -100% exit-crossing 100%');
     let manual: { animations: Animation[]; time: number }[] = [];
     let still = false;
-    let native = false;
+    let compact = false;
     let layoutWidth = 0;
     let finaleStart = Infinity;
     let footerStart = Infinity;
     let disposed = false;
-    let raf = 0;
     let step = 1;
     let lastY = -1;
     let layoutChanged = true;
-    let mouseX = 0;
-    let mouseY = 0;
+    let pointerOffset = '';
+    let pointerFrame = 0;
 
     function measureFinale() {
       const { top, height } = last.getBoundingClientRect();
@@ -52,18 +52,20 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     }
 
     function paint() {
-      raf = 0;
       const y = Math.max(0, window.scrollY);
       if (lastY === y && !layoutChanged) return;
+      const previous = lastY;
+      const changed = layoutChanged;
       layoutChanged = false;
       lastY = y;
-      // No layout reads or frame-by-frame inline styles during a touch swipe.
-      const hideNav = y < (native ? step * .27 : 16);
+      // Update visibility before the timeline is sampled on reverse swipes.
+      // Use cached geometry so a scroll never needs to measure a section.
+      const hideNav = y < (compact ? step * .27 : 16);
       if (header.hidden !== hideNav) header.hidden = hideNav;
       header.classList.toggle('on-content', y >= (shots.length - .05) * step && y < finaleStart - 2);
       header.classList.toggle('at-footer', y > footerStart);
-      header.classList.toggle('on-sky', y < step * .62);
-      if (still) return;
+      header.classList.toggle('on-sky', y < step * .45);
+      if (still || (!changed && Math.min(previous, y) >= step * shots.length)) return;
       const at = y / step;
       shots.forEach((shot, i) => {
         const d = at - i;
@@ -81,24 +83,12 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       });
     }
 
-    function schedule() {
-      if (!raf) raf = requestAnimationFrame(paint);
-    }
-
-    function scroll() {
-      // A second frame request here would put the WebKit fallback one frame
-      // behind the scroll event. The native timeline needs only UI updates.
-      if (timelines || still) return schedule();
-      if (raf) cancelAnimationFrame(raf);
-      paint();
-    }
-
     function resize() {
       const width = window.innerWidth;
-      const nextNative = flow.matches;
+      const nextCompact = flow.matches;
       const nextStill = reduced.matches || params.get('reducedMotion') === '1';
       const modeChanged = !track.hasAttribute('data-flow') || nextStill !== still;
-      native = nextNative;
+      compact = nextCompact;
       still = nextStill;
       if (modeChanged) track.dataset.flow = timelines ? 'scroll' : 'manual';
       page.classList.toggle('still', still);
@@ -110,7 +100,7 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       const nextStep = Math.max(1, track.getBoundingClientRect().height / shots.length);
       // WebKit keeps the old pixel offset on rotation. Preserve the chapter
       // and progress instead, without moving the reader in the product sections.
-      if ((!native || rotated) && lastY > 0 && lastY < shots.length * step && Math.abs(nextStep - step) > 1) {
+      if ((!compact || rotated) && lastY > 0 && lastY < shots.length * step && Math.abs(nextStep - step) > 1) {
         const top = lastY / step * nextStep;
         if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: 'instant' });
       }
@@ -125,7 +115,7 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
             }))
           : [];
       }
-      schedule();
+      paint();
     }
 
     // Chromium may already have anchored the page at the new scroll offset
@@ -134,24 +124,32 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       if (window.innerWidth !== layoutWidth) resize();
     }
 
-    let pointerFrame = 0;
+    // Touch never needs a cursor listener. Write to the small foreground
+    // groups directly, without invalidating inherited styles across the track.
     function pointer(event: PointerEvent) {
-      if (native || still || !fine.matches || screenshot || event.pointerType === 'touch' || lastY >= step * shots.length) return;
-      mouseX = event.clientX / innerWidth - 0.5;
-      mouseY = event.clientY / innerHeight - 0.5;
+      if (compact || still || screenshot || event.pointerType === 'touch' || lastY >= step * shots.length) return;
+      const x = 18 * (event.clientX / innerWidth - .5);
+      const y = 12 * (event.clientY / innerHeight - .5);
+      pointerOffset = `${x.toFixed(2)}px ${y.toFixed(2)}px`;
       if (pointerFrame) return;
       pointerFrame = requestAnimationFrame(() => {
         pointerFrame = 0;
-        track.style.setProperty('--mx', mouseX.toFixed(4));
-        track.style.setProperty('--my', mouseY.toFixed(4));
+        for (const world of worlds) world.style.translate = pointerOffset;
       });
     }
 
     function resetPointer() {
       cancelAnimationFrame(pointerFrame);
       pointerFrame = 0;
-      track.style.removeProperty('--mx');
-      track.style.removeProperty('--my');
+      if (!pointerOffset) return;
+      pointerOffset = '';
+      for (const world of worlds) world.style.removeProperty('translate');
+    }
+
+    function bindPointer() {
+      resetPointer();
+      if (fine.matches) window.addEventListener('pointermove', pointer, { passive: true });
+      else window.removeEventListener('pointermove', pointer);
     }
 
     function focus(event: FocusEvent) {
@@ -175,7 +173,6 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       window.scrollTo({ top, behavior: 'instant' });
     }
     seek();
-    cancelAnimationFrame(raf);
     paint();
     // Measure width and height together. Safari can deliver a resize event
     // and a ResizeObserver notification in either order on device rotation.
@@ -183,14 +180,15 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       if (entries.some(entry => entry.target === track)) resize();
       measureFinale();
       layoutChanged = true;
-      schedule();
+      paint();
     });
     layout.observe(track);
     layout.observe(page);
     flow.addEventListener('change', resize);
     window.addEventListener('resize', checkWidth);
-    window.addEventListener('scroll', scroll, { passive: true });
-    window.addEventListener('pointermove', pointer, { passive: true });
+    window.addEventListener('scroll', paint, { passive: true });
+    bindPointer();
+    fine.addEventListener('change', bindPointer);
     document.documentElement.addEventListener('pointerleave', resetPointer);
     track.addEventListener('focusin', focus);
     reduced.addEventListener('change', resize);
@@ -203,6 +201,7 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
         void img.decode().catch(() => {});
       });
     }
+    warm(shots[0]);
     const preload = new IntersectionObserver(entries => {
       for (const { isIntersecting, target } of entries) {
         if (!isIntersecting) continue;
@@ -211,11 +210,6 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       }
     }, { rootMargin: `${Math.round(step * .8)}px 0px` });
     shots.slice(1).forEach(shot => preload.observe(shot));
-    if (native && !screenshot) {
-      void Promise.all(Array.from(shots[0].querySelectorAll('img'), waitForImage)).then(() => {
-        if (!disposed && native) shots.slice(1).forEach(warm);
-      });
-    }
 
     async function prepareScreenshot() {
       await document.fonts.ready;
@@ -237,10 +231,10 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       layout.disconnect();
       flow.removeEventListener('change', resize);
       window.removeEventListener('resize', checkWidth);
-      cancelAnimationFrame(raf);
       preload.disconnect();
       resetPointer();
-      window.removeEventListener('scroll', scroll);
+      window.removeEventListener('scroll', paint);
+      fine.removeEventListener('change', bindPointer);
       window.removeEventListener('pointermove', pointer);
       document.documentElement.removeEventListener('pointerleave', resetPointer);
       track.removeEventListener('focusin', focus);
