@@ -1,0 +1,274 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "sellico-public-mcp",
+    "title": "Sellico Public MCP Server",
+    "version": "1.0.0",
+    "description": "Публичный read-only MCP-сервер российской операционной системы Sellico (sellico.ru) для продавцов на Wildberries, Ozon и Яндекс Маркете: поиск и чтение канонических страниц, тарифы и расчёт маржи и юнит-экономики.",
+    "websiteUrl": "https://sellico.ru/"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://sellico.ru/mcp"
+  },
+  "endpoints": {
+    "streamableHttp": "https://sellico.ru/mcp"
+  },
+  "authentication": {
+    "required": false,
+    "schemes": [
+      "bearer"
+    ]
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "sellico_search_pages",
+      "title": "Поиск публичных страниц Sellico",
+      "description": "Ищет канонические публичные страницы Sellico (sellico.ru): функции, маркетплейсы (Wildberries, Ozon, Яндекс Маркет), тарифы, сравнения, статьи, глоссарий и онлайн-калькуляторы.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "description": "Поисковый запрос на русском или английском языке (например, «юнит-экономика», «тарифы», «сравнение Excel»)."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 8,
+            "description": "Максимальное число результатов (от 1 до 20, по умолчанию 8)."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "annotations": {
+        "title": "Поиск публичных страниц Sellico",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "sellico_read_page",
+      "title": "Чтение Markdown публичной страницы Sellico",
+      "description": "Возвращает очищенный Markdown и канонический URL публичной страницы Sellico по пути из sellico_search_pages (например, \"/\", \"/pricing/\", \"/compare/external-analytics/\").",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300,
+            "description": "Канонический путь страницы (например, \"/unit-economics/\") или полный URL на sellico.ru."
+          }
+        },
+        "required": [
+          "path"
+        ]
+      },
+      "annotations": {
+        "title": "Чтение Markdown страницы Sellico",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "sellico_get_pricing",
+      "title": "Тарифы и лимиты Sellico",
+      "description": "Возвращает актуальные публичные тарифы Sellico в рублях (Старт, Про, Бизнес, Enterprise), лимиты магазинов, SKU и пользователей, а также условия 3-дневного пробного периода без карты.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "type": "string",
+            "enum": [
+              "start",
+              "pro",
+              "business",
+              "enterprise"
+            ],
+            "description": "Необязательный фильтр по конкретному тарифу."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Тарифы и лимиты Sellico",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "sellico_calculate_margin",
+      "title": "Калькулятор маржинальности и наценки",
+      "description": "Рассчитывает чистую прибыль с единицы в рублях, валовую и чистую маржинальность, наценку к себестоимости, цену безубыточности и розничную цену под целевую маржинальность.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "price": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "Цена продажи за единицу, ₽"
+          },
+          "cost": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "Полная себестоимость единицы, ₽"
+          },
+          "feesPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Суммарные процентные удержания (комиссия + эквайринг + налог), % от цены"
+          },
+          "extra": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "default": 0,
+            "description": "Фиксированные расходы на продажу (логистика, хранение, упаковка), ₽"
+          },
+          "targetPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 99.99,
+            "default": 20,
+            "description": "Целевая чистая маржинальность, %"
+          }
+        },
+        "required": [
+          "price",
+          "cost",
+          "feesPct"
+        ]
+      },
+      "annotations": {
+        "title": "Калькулятор маржинальности и наценки",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "sellico_calculate_unit_economics",
+      "title": "Калькулятор юнит-экономики маркетплейса",
+      "description": "Рассчитывает юнит-экономику товара для Wildberries, Ozon и Яндекс Маркета: комиссию, логистику на одну выкупленную штуку с учётом процента выкупа и возвратов, рекламу, налог, чистую прибыль, маржинальность и наценку.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "price": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "Розничная цена продажи до СПП, ₽"
+          },
+          "cost": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "Полная себестоимость единицы товара, ₽"
+          },
+          "commissionPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Комиссия маркетплейса с эквайрингом, % от цены"
+          },
+          "logistics": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "description": "Стоимость прямой доставки одной единицы до покупателя, ₽"
+          },
+          "returnLogistics": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "default": 0,
+            "description": "Стоимость обратной доставки при отказе/возврате, ₽ (по умолчанию 0)"
+          },
+          "buyoutPct": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 85,
+            "description": "Процент выкупа товара, % (от 1 до 100)"
+          },
+          "storage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "default": 0,
+            "description": "Хранение в расчёте на одну проданную единицу, ₽"
+          },
+          "ads": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "default": 0,
+            "description": "Рекламные расходы в рублях на единицу, ₽"
+          },
+          "adsPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "default": 0,
+            "description": "ДРР (доля рекламных расходов от цены), %"
+          },
+          "taxPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "default": 6,
+            "description": "Налог от выручки, % (например, 6% на УСН «Доходы»)"
+          },
+          "other": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000000,
+            "default": 0,
+            "description": "Прочие переменные расходы на единицу, ₽"
+          }
+        },
+        "required": [
+          "price",
+          "cost",
+          "commissionPct",
+          "logistics"
+        ]
+      },
+      "annotations": {
+        "title": "Калькулятор юнит-экономики маркетплейса",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "documentationUrl": "https://sellico.ru/agents.md"
+}

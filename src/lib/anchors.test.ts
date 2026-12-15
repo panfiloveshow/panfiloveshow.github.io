@@ -46,9 +46,17 @@ top = 200;
 timers[0]();
 assert.equal(top, 200, 'User scrolling must cancel automatic alignment');
 
+const firstAlignment = timers.length;
 const stop = scrollToHashOnReady();
 nextFrame!();
 assert.equal(top, 176);
+// A second link can open in the same tab before the first section has settled.
+window.location.hash = '#cta';
+listeners.get('hashchange')?.();
+top = -1950;
+timers[firstAlignment]();
+assert.equal(top, -1950, 'A new fragment must cancel alignment to the previous section');
+assert.equal(listeners.has('hashchange'), false);
 stop();
 scrollToSection('missing');
 assert.equal(window.location.href, '/#missing');

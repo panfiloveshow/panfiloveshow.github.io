@@ -1,0 +1,389 @@
+{
+  "pages": [
+    {
+      "path": "/",
+      "url": "https://sellico.ru/",
+      "markdown": "/index.md",
+      "title": "Sellico — система управления бизнесом на маркетплейсах",
+      "description": "Sellico для продавцов маркетплейсов"
+    },
+    {
+      "path": "/features/",
+      "url": "https://sellico.ru/features/",
+      "markdown": "/features/index.md",
+      "title": "Вся операционная работа продавца — в одном пространстве",
+      "description": "Возможности Sellico для селлеров: финансы, юнит-экономика, остатки, поставки, реклама, SEO, отзывы, заявки и задачи команды."
+    },
+    {
+      "path": "/pricing/",
+      "url": "https://sellico.ru/pricing/",
+      "markdown": "/pricing/index.md",
+      "title": "Прозрачные тарифы для магазина, команды и агентства",
+      "description": "Тарифы Sellico от 3 000 ₽ в месяц. Сравните лимиты магазинов, пользователей, товаров, SEO и отзывов."
+    },
+    {
+      "path": "/marketplaces/",
+      "url": "https://sellico.ru/marketplaces/",
+      "markdown": "/marketplaces/index.md",
+      "title": "Wildberries, Ozon и Яндекс Маркет — в одном кабинете",
+      "description": "Единое рабочее пространство Sellico для магазинов на Wildberries, Ozon и Яндекс Маркете: финансы, остатки, реклама, SEO и команда."
+    },
+    {
+      "path": "/about/",
+      "url": "https://sellico.ru/about/",
+      "markdown": "/about/index.md",
+      "title": "Sellico: продукт, компания и редакция",
+      "description": "Сведения о Sellico: назначение продукта, маркетплейсы WB, Ozon и Яндекс Маркет, реквизиты оператора, контакты и методология."
+    },
+    {
+      "path": "/advertising/",
+      "url": "https://sellico.ru/advertising/",
+      "markdown": "/advertising/index.md",
+      "title": "Реклама и цены: оценка кампаний по прибыли, а не по обороту",
+      "description": "Реклама и цены рядом с юнит-экономикой SKU: оценка кампаний по прибыли, а не только по обороту, для WB, Ozon и Яндекс Маркета."
+    },
+    {
+      "path": "/analytics-marketplaces/",
+      "url": "https://sellico.ru/analytics-marketplaces/",
+      "markdown": "/analytics-marketplaces/index.md",
+      "title": "Аналитика маркетплейсов в едином рабочем контуре",
+      "description": "Аналитика Wildberries, Ozon и Яндекс Маркета в Sellico: продажи, расходы, прибыль по SKU, остатки, реклама и задачи команды."
+    },
+    {
+      "path": "/articles/",
+      "url": "https://sellico.ru/articles/",
+      "markdown": "/articles/index.md",
+      "title": "Статьи для продавцов маркетплейсов",
+      "description": "Статьи для селлеров WB и Ozon: юнит-экономика, расчёт поставки, снижение ДРР и 289-ФЗ о маркетплейсах — с формулами и примерами."
+    },
+    {
+      "path": "/articles/platform-economy-law/",
+      "url": "https://sellico.ru/articles/platform-economy-law/",
+      "markdown": "/articles/platform-economy-law/index.md",
+      "title": "Закон о платформенной экономике: что меняется для продавцов с 1 октября 2026 года",
+      "description": "289-ФЗ с 1 октября 2026: скидки за счёт продавца только с согласия, уведомления об изменениях за 45 или 15 дней, споры и штрафы."
+    },
+    {
+      "path": "/articles/reduce-drr/",
+      "url": "https://sellico.ru/articles/reduce-drr/",
+      "markdown": "/articles/reduce-drr/index.md",
+      "title": "Как снизить ДРР на маркетплейсе и не потерять продажи",
+      "description": "Как снизить ДРР на маркетплейсе: предел ДРР от маржи, поправка на выкуп, связь с CPC и конверсией, чистка запросов и ставок."
+    },
+    {
+      "path": "/articles/wildberries-supply/",
+      "url": "https://sellico.ru/articles/wildberries-supply/",
+      "markdown": "/articles/wildberries-supply/index.md",
+      "title": "Как рассчитать поставку на Wildberries",
+      "description": "Сколько товара везти на Wildberries и когда: спрос без дней дефицита, срок приёмки, страховой запас, точка заказа и объём партии."
+    },
+    {
+      "path": "/articles/wildberries-unit-economics/",
+      "url": "https://sellico.ru/articles/wildberries-unit-economics/",
+      "markdown": "/articles/wildberries-unit-economics/index.md",
+      "title": "Как посчитать юнит-экономику товара на Wildberries",
+      "description": "Юнит-экономика товара на WB по шагам: себестоимость, комиссия, логистика с выкупом, хранение, реклама и налог — пример расчёта."
+    },
+    {
+      "path": "/authors/danil-zubarev/",
+      "url": "https://sellico.ru/authors/danil-zubarev/",
+      "markdown": "/authors/danil-zubarev/index.md",
+      "title": "Данил Зубарев — разработчик Sellico",
+      "description": "Данил Зубарев — разработчик и правообладатель программы Sellico (Роспатент № 2026686895), более 12 лет в e-commerce и статьи."
+    },
+    {
+      "path": "/calculators/",
+      "url": "https://sellico.ru/calculators/",
+      "markdown": "/calculators/index.md",
+      "title": "Калькуляторы для продавцов маркетплейсов",
+      "description": "Калькуляторы для селлеров WB и Ozon: юнит-экономика, логистика, маржа, себестоимость, ROI, ABC/XYZ, оборачиваемость и ДРР."
+    },
+    {
+      "path": "/calculators/abc-xyz/",
+      "url": "https://sellico.ru/calculators/abc-xyz/",
+      "markdown": "/calculators/abc-xyz/index.md",
+      "title": "ABC- и XYZ-анализ ассортимента онлайн",
+      "description": "Бесплатный ABC- и XYZ-анализ онлайн: вставьте продажи по месяцам из таблицы и получите группы ассортимента и матрицу ABC-XYZ."
+    },
+    {
+      "path": "/calculators/break-even/",
+      "url": "https://sellico.ru/calculators/break-even/",
+      "markdown": "/calculators/break-even/index.md",
+      "title": "Калькулятор точки безубыточности",
+      "description": "Бесплатный калькулятор точки безубыточности: сколько единиц товара нужно продать, чтобы прибыль покрыла постоянные расходы месяца."
+    },
+    {
+      "path": "/calculators/cost-price/",
+      "url": "https://sellico.ru/calculators/cost-price/",
+      "markdown": "/calculators/cost-price/index.md",
+      "title": "Калькулятор себестоимости товара",
+      "description": "Калькулятор себестоимости товара для WB и Ozon: закупка, доставка, упаковка, маркировка и брак — точная цена единицы партии."
+    },
+    {
+      "path": "/calculators/drr/",
+      "url": "https://sellico.ru/calculators/drr/",
+      "markdown": "/calculators/drr/index.md",
+      "title": "Калькулятор ДРР по рекламной кампании",
+      "description": "Бесплатный калькулятор ДРР для маркетплейсов: считает долю рекламных расходов и показывает остаток маржи после продвижения."
+    },
+    {
+      "path": "/calculators/margin/",
+      "url": "https://sellico.ru/calculators/margin/",
+      "markdown": "/calculators/margin/index.md",
+      "title": "Калькулятор маржинальности и наценки",
+      "description": "Калькулятор маржинальности и наценки: прибыль с единицы после удержаний площадки, валовая и чистая маржа, расчёт нужной цены."
+    },
+    {
+      "path": "/calculators/roi/",
+      "url": "https://sellico.ru/calculators/roi/",
+      "markdown": "/calculators/roi/index.md",
+      "title": "Калькулятор ROI вложений в товар",
+      "description": "Калькулятор ROI для маркетплейсов: возврат вложений в партию или рекламу с учётом налога, срока оборота и пересчёта на 30 дней."
+    },
+    {
+      "path": "/calculators/turnover/",
+      "url": "https://sellico.ru/calculators/turnover/",
+      "markdown": "/calculators/turnover/index.md",
+      "title": "Калькулятор оборачиваемости запаса",
+      "description": "Калькулятор оборачиваемости запаса: считает, за сколько дней продастся средний остаток и хватит ли товара до новой поставки."
+    },
+    {
+      "path": "/calculators/unit-economics/",
+      "url": "https://sellico.ru/calculators/unit-economics/",
+      "markdown": "/calculators/unit-economics/index.md",
+      "title": "Калькулятор юнит-экономики товара на маркетплейсе",
+      "description": "Бесплатный калькулятор юнит-экономики: комиссия, логистика с учётом выкупа, налог, себестоимость, чистая прибыль и маржа SKU."
+    },
+    {
+      "path": "/calculators/wildberries-logistics/",
+      "url": "https://sellico.ru/calculators/wildberries-logistics/",
+      "markdown": "/calculators/wildberries-logistics/index.md",
+      "title": "Калькулятор логистики Wildberries",
+      "description": "Калькулятор логистики WB по тарифам сентября 2026: объём упаковки, коэффициент склада, обратная доставка и цена на продажу."
+    },
+    {
+      "path": "/cases/",
+      "url": "https://sellico.ru/cases/",
+      "markdown": "/cases/index.md",
+      "title": "От задачи магазина до понятных действий",
+      "description": "Как использовать Sellico для остатков, прибыли по SKU и работы команды: практические сценарии и показатели для контроля."
+    },
+    {
+      "path": "/compare/",
+      "url": "https://sellico.ru/compare/",
+      "markdown": "/compare/index.md",
+      "title": "Чем Sellico отличается от таблиц, парсеров ниш и кабинетов площадок",
+      "description": "Сравнение Sellico с Excel, внешними парсерами ниш и личными кабинетами WB, Ozon и Яндекс Маркета: таблицы и критерии выбора."
+    },
+    {
+      "path": "/compare/cabinets/",
+      "url": "https://sellico.ru/compare/cabinets/",
+      "markdown": "/compare/cabinets/index.md",
+      "title": "Sellico или личные кабинеты Wildberries, Ozon и Яндекс Маркета отдельно",
+      "description": "Зачем Sellico поверх кабинетов WB, Ozon и Яндекс Маркета: общая финансовая сводка, себестоимость по SKU, остатки и роли команды."
+    },
+    {
+      "path": "/compare/excel/",
+      "url": "https://sellico.ru/compare/excel/",
+      "markdown": "/compare/excel/index.md",
+      "title": "Sellico или Excel и Google Таблицы: чем заменить ручной учёт",
+      "description": "Когда продавцу WB и Ozon хватает Excel и Google Таблиц, а когда нужен автоматический учёт прибыли, остатков и задач по API."
+    },
+    {
+      "path": "/compare/external-analytics/",
+      "url": "https://sellico.ru/compare/external-analytics/",
+      "markdown": "/compare/external-analytics/index.md",
+      "title": "Внутренняя аналитика Sellico и внешние парсеры ниш: что выбрать",
+      "description": "Отличия операционной системы Sellico от парсеров ниш для WB и Ozon: источники данных, точность прибыли по SKU и рабочие задачи."
+    },
+    {
+      "path": "/contacts/",
+      "url": "https://sellico.ru/contacts/",
+      "markdown": "/contacts/index.md",
+      "title": "Контакты Sellico",
+      "description": "Как связаться с Sellico: почта поддержки, Telegram, реквизиты ИП и порядок обращений по персональным данным и договорным вопросам."
+    },
+    {
+      "path": "/glossary/",
+      "url": "https://sellico.ru/glossary/",
+      "markdown": "/glossary/index.md",
+      "title": "Глоссарий продавца маркетплейса",
+      "description": "Глоссарий продавца маркетплейсов с формулами и примерами: ДРР, оборачиваемость, страховой запас, маржа, ABC/XYZ, FBO и FBS."
+    },
+    {
+      "path": "/glossary/abc-analysis/",
+      "url": "https://sellico.ru/glossary/abc-analysis/",
+      "markdown": "/glossary/abc-analysis/index.md",
+      "title": "ABC-анализ ассортимента",
+      "description": "ABC-анализ ассортимента на маркетплейсе: принцип Парето, границы групп A, B и C, расчёт и ошибки анализа по выручке без прибыли."
+    },
+    {
+      "path": "/glossary/break-even/",
+      "url": "https://sellico.ru/glossary/break-even/",
+      "markdown": "/glossary/break-even/index.md",
+      "title": "Точка безубыточности",
+      "description": "Точка безубыточности на маркетплейсе: формулы в штуках и рублях, маржинальный доход, запас финансовой прочности и пример расчёта."
+    },
+    {
+      "path": "/glossary/buyout-rate/",
+      "url": "https://sellico.ru/glossary/buyout-rate/",
+      "markdown": "/glossary/buyout-rate/index.md",
+      "title": "Процент выкупа",
+      "description": "Процент выкупа на маркетплейсе: формула расчёта, как возвраты удорожают логистику на проданную единицу и влияют на прибыль SKU."
+    },
+    {
+      "path": "/glossary/conversion/",
+      "url": "https://sellico.ru/glossary/conversion/",
+      "markdown": "/glossary/conversion/index.md",
+      "title": "Конверсия карточки товара",
+      "description": "Конверсия карточки на маркетплейсе: формулы CTR и конверсии в заказ, пример расчёта воронки и что влияет на каждый этап."
+    },
+    {
+      "path": "/glossary/cost-price/",
+      "url": "https://sellico.ru/glossary/cost-price/",
+      "markdown": "/glossary/cost-price/index.md",
+      "title": "Себестоимость товара",
+      "description": "Себестоимость товара для продавца маркетплейса: что входит в расчёт помимо закупки, пример и типичные забытые статьи расходов."
+    },
+    {
+      "path": "/glossary/cpm-cpc-cpo/",
+      "url": "https://sellico.ru/glossary/cpm-cpc-cpo/",
+      "markdown": "/glossary/cpm-cpc-cpo/index.md",
+      "title": "CPM, CPC и CPO",
+      "description": "CPM, CPC и CPO на маркетплейсе: формулы, связь с CTR и конверсией, допустимый CPO товара и сравнение рекламных моделей оплаты."
+    },
+    {
+      "path": "/glossary/drr/",
+      "url": "https://sellico.ru/glossary/drr/",
+      "markdown": "/glossary/drr/index.md",
+      "title": "ДРР: доля рекламных расходов",
+      "description": "ДРР (доля рекламных расходов): что это простыми словами, формула расчёта, отличие от ROI и ACoS и ориентиры для WB и Ozon."
+    },
+    {
+      "path": "/glossary/fbo-fbs/",
+      "url": "https://sellico.ru/glossary/fbo-fbs/",
+      "markdown": "/glossary/fbo-fbs/index.md",
+      "title": "FBO, FBS и DBS: схемы работы",
+      "description": "FBO, FBS и DBS на Wildberries, Ozon и Яндекс Маркете: отличия схем хранения и доставки и их влияние на логистику и маржу товара."
+    },
+    {
+      "path": "/glossary/lost-sales/",
+      "url": "https://sellico.ru/glossary/lost-sales/",
+      "markdown": "/glossary/lost-sales/index.md",
+      "title": "Упущенная выручка",
+      "description": "Упущенная выручка на маркетплейсе: как посчитать потери из-за обнуления остатка, почему берут дни с наличием и как снизить дефицит."
+    },
+    {
+      "path": "/glossary/margin/",
+      "url": "https://sellico.ru/glossary/margin/",
+      "markdown": "/glossary/margin/index.md",
+      "title": "Маржинальность и наценка",
+      "description": "Маржинальность и наценка: формулы, главные отличия, примеры расчёта и частая ошибка селлеров при оценке прибыльности товара."
+    },
+    {
+      "path": "/glossary/roi/",
+      "url": "https://sellico.ru/glossary/roi/",
+      "markdown": "/glossary/roi/index.md",
+      "title": "ROI и ROMI",
+      "description": "ROI и ROMI для продавца маркетплейса: формулы возврата вложений в товар и рекламу, примеры расчёта и связь показателей с ДРР."
+    },
+    {
+      "path": "/glossary/safety-stock/",
+      "url": "https://sellico.ru/glossary/safety-stock/",
+      "markdown": "/glossary/safety-stock/index.md",
+      "title": "Страховой запас",
+      "description": "Страховой запас на маркетплейсе: формулы расчёта через пик продаж и уровень сервиса, точка заказа, пример и цена ошибки запаса."
+    },
+    {
+      "path": "/glossary/turnover/",
+      "url": "https://sellico.ru/glossary/turnover/",
+      "markdown": "/glossary/turnover/index.md",
+      "title": "Оборачиваемость товара",
+      "description": "Оборачиваемость товара на маркетплейсе: формулы в днях и разах, ориентиры по срокам, связь с поставками и заморозкой капитала."
+    },
+    {
+      "path": "/glossary/xyz-analysis/",
+      "url": "https://sellico.ru/glossary/xyz-analysis/",
+      "markdown": "/glossary/xyz-analysis/index.md",
+      "title": "XYZ-анализ ассортимента",
+      "description": "XYZ-анализ ассортимента: коэффициент вариации спроса, границы групп X, Y и Z, пример расчёта и матрица ABC-XYZ для плана закупок."
+    },
+    {
+      "path": "/methodology/",
+      "url": "https://sellico.ru/methodology/",
+      "markdown": "/methodology/index.md",
+      "title": "Как Sellico проверяет материалы сайта",
+      "description": "Методология редакции Sellico: проверка продуктовых фактов, формул и терминов по первичным источникам, даты и порядок правок."
+    },
+    {
+      "path": "/ozon/",
+      "url": "https://sellico.ru/ozon/",
+      "markdown": "/ozon/index.md",
+      "title": "Магазин на Ozon: финансы, запас и карточки в общем контуре",
+      "description": "Сервис для продавцов Ozon: юнит-экономика по SKU, остатки и план запаса FBO/FBS, SEO карточек, отзывы и задачи в одном кабинете."
+    },
+    {
+      "path": "/reviews/",
+      "url": "https://sellico.ru/reviews/",
+      "markdown": "/reviews/index.md",
+      "title": "Отзывы и обращения покупателей как рабочая очередь, а не лента",
+      "description": "Отзывы и входящие заявки WB, Ozon и Яндекс Маркета в единых рабочих очередях: статусы, ответственные и история ответов команды."
+    },
+    {
+      "path": "/seo-cards/",
+      "url": "https://sellico.ru/seo-cards/",
+      "markdown": "/seo-cards/index.md",
+      "title": "SEO карточек товаров: аудит качества и описания с помощью AI",
+      "description": "SEO-аудит карточек WB, Ozon и Яндекс Маркета и AI-генерация описаний: проверка заполнения и подготовка текстов без ручных таблиц."
+    },
+    {
+      "path": "/supply-planning/",
+      "url": "https://sellico.ru/supply-planning/",
+      "markdown": "/supply-planning/index.md",
+      "title": "Остатки и планирование поставок без ручной сверки выгрузок",
+      "description": "Контроль остатков и планирование поставок для WB, Ozon и Яндекс Маркета: единый учёт запаса, сигналы дефицита и планы поставок."
+    },
+    {
+      "path": "/team/",
+      "url": "https://sellico.ru/team/",
+      "markdown": "/team/index.md",
+      "title": "Задачи, роли и доступы для команды маркетплейс-магазина",
+      "description": "Канбан, календарь, чат, роли и права для команды продавца: задачи по магазинам WB, Ozon и Яндекс Маркета рядом с данными продаж."
+    },
+    {
+      "path": "/unit-economics/",
+      "url": "https://sellico.ru/unit-economics/",
+      "markdown": "/unit-economics/index.md",
+      "title": "Юнит-экономика маркетплейсов: прибыль по каждому товару, а не по магазину",
+      "description": "Юнит-экономика для продавцов WB, Ozon и Яндекс Маркета: комиссии, логистика, себестоимость и налоги в расчёте прибыли по SKU."
+    },
+    {
+      "path": "/wildberries/",
+      "url": "https://sellico.ru/wildberries/",
+      "markdown": "/wildberries/index.md",
+      "title": "Управление магазином на Wildberries в одном рабочем пространстве",
+      "description": "Сервис для продавцов Wildberries: юнит-экономика по SKU, остатки и планы поставок, SEO карточек, отзывы и задачи команды."
+    },
+    {
+      "path": "/yandex-market/",
+      "url": "https://sellico.ru/yandex-market/",
+      "markdown": "/yandex-market/index.md",
+      "title": "Яндекс Маркет в общем операционном контуре продавца",
+      "description": "Сервис для продавцов Яндекс Маркета: финансовая сводка, юнит-экономика, остатки, отзывы и задачи команды рядом с WB и Ozon."
+    },
+    {
+      "path": "/privacy/",
+      "url": "https://sellico.ru/privacy/",
+      "markdown": "/privacy/index.md",
+      "title": "Политика обработки персональных данных",
+      "description": "Политика Sellico: какие персональные данные и cookies обрабатываются, цели, правовые основания, сроки хранения и права субъектов."
+    },
+    {
+      "path": "/personal-data-consent/",
+      "url": "https://sellico.ru/personal-data-consent/",
+      "markdown": "/personal-data-consent/index.md",
+      "title": "Согласие на обработку персональных данных",
+      "description": "Согласие пользователя Sellico на обработку персональных данных: перечень данных, цели обработки, срок действия и порядок отзыва."
+    }
+  ]
+}

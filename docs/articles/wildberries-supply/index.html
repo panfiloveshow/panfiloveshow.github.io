@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="api-catalog" href="/.well-known/api-catalog" />
+    <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json" />
+    <link rel="service-doc" type="text/markdown" href="/agents.md" />
+    <link rel="llms" type="text/plain" href="/llms.txt" />
+    <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json" />
+    <link rel="mcp-server-card" type="application/json" href="/.well-known/mcp/server-card.json" />
+    <link rel="agent-card" type="application/json" href="/.well-known/agent-card.json" />
+    <link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico?v=20260724-2" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/logo.svg?v=20260724-2" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png?v=20260724-2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+
+    <title>Как рассчитать поставку на Wildberries — формула и пример</title>
+    <meta name="description" content="Сколько товара везти на Wildberries и когда: спрос без дней дефицита, срок приёмки, страховой запас, точка заказа и объём партии." />
+    <meta name="keywords" content="Sellico, маркетплейсы, Wildberries, Ozon, Яндекс Маркет, аналитика продаж, юнит-экономика, планирование поставок, SEO карточек, управление остатками" />
+    <meta name="author" content="Данил Зубарев" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="google-site-verification" content="4yDy4WRXqhh5gGJ3R5Z3hZYdcHggOGySa7UnyT2J-mI" />
+    <meta name="yandex-verification" content="35347d31fd8c3be8" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Sellico" />
+    <meta property="og:url" content="https://sellico.ru/articles/wildberries-supply/" />
+    <meta property="og:title" content="Как рассчитать поставку на Wildberries — формула и пример" />
+    <meta property="og:description" content="Сколько товара везти на Wildberries и когда: спрос без дней дефицита, срок приёмки, страховой запас, точка заказа и объём партии." />
+    <meta property="og:image" content="https://sellico.ru/assets/articles/wildberries-supply.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Коробки, гофрокартон и упаковка на паллетах на складе — подготовка поставки" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Как рассчитать поставку на Wildberries — формула и пример" />
+    <meta name="twitter:description" content="Сколько товара везти на Wildberries и когда: спрос без дней дефицита, срок приёмки, страховой запас, точка заказа и объём партии." />
+    <meta name="twitter:image" content="https://sellico.ru/assets/articles/wildberries-supply.jpg" />
+
+    <link rel="canonical" href="https://sellico.ru/articles/wildberries-supply/" />
+    <script src="/robots-guard.js" defer></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sellico.ru/#organization","name":"Sellico","legalName":"ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ","alternateName":"Sellico — операционная система для продавцов маркетплейсов","url":"https://sellico.ru/","disambiguatingDescription":"Sellico на домене sellico.ru — российская программа для ЭВМ (свидетельство Роспатента № 2026686895, ИП Зубарев Д.В., ИНН 644154992160) для управления магазинами на Wildberries, Ozon и Яндекс Маркете; не связана с зарубежным сайтом sellico.com.","logo":"https://sellico.ru/logo.svg","email":"hello@sellico.ru","identifier":[{"@type":"PropertyValue","propertyID":"ИНН","value":"644154992160"},{"@type":"PropertyValue","propertyID":"Свидетельство Роспатента на программу для ЭВМ","value":"2026686895"}],"areaServed":{"@type":"Country","name":"Россия"},"address":{"@type":"PostalAddress","streetAddress":"ул. Светлоярская, 38, 73","addressLocality":"Нижний Новгород","addressRegion":"Нижегородская область","postalCode":"603096","addressCountry":"RU"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hello@sellico.ru","url":"https://sellico.ru/contacts/","availableLanguage":["ru"]},"sameAs":["https://t.me/sellico"],"knowsAbout":["аналитика маркетплейсов","юнит-экономика маркетплейсов","управление остатками","планирование поставок","SEO карточек товаров"]},{"@type":"Person","@id":"https://sellico.ru/authors/danil-zubarev/#person","name":"Данил Зубарев","givenName":"Данил","familyName":"Зубарев","url":"https://sellico.ru/authors/danil-zubarev/","image":"https://sellico.ru/assets/authors/danil-zubarev.jpg","jobTitle":"Разработчик Sellico","email":"hello@sellico.ru","sameAs":["https://t.me/sellico"],"affiliation":{"@id":"https://sellico.ru/#organization"},"worksFor":{"@id":"https://sellico.ru/#organization"},"knowsAbout":["аналитика маркетплейсов","юнит-экономика маркетплейсов","управление остатками","планирование поставок","SEO карточек товаров"]},{"@type":"WebSite","@id":"https://sellico.ru/#website","url":"https://sellico.ru/","name":"Sellico","alternateName":"Sellico для продавцов маркетплейсов","inLanguage":"ru-RU","publisher":{"@id":"https://sellico.ru/#organization"}},{"@type":"WebPage","@id":"https://sellico.ru/articles/wildberries-supply/#webpage","url":"https://sellico.ru/articles/wildberries-supply/","name":"Как рассчитать поставку на Wildberries","description":"Сколько товара везти на Wildberries и когда: спрос без дней дефицита, срок приёмки, страховой запас, точка заказа и объём партии.","abstract":"Объём поставки = средние продажи в день × (срок поставки + дни до следующей поставки) + страховой запас − текущий остаток − товар в пути. Продажи считают по дням, когда товар был в наличии, а срок поставки — до момента, когда склад принял товар и он доступен к заказу. Заказывать нужно, когда остаток опустился до точки заказа, а не до нуля.","speakable":{"@type":"SpeakableSpecification","cssSelector":["[data-direct-answer]"]},"inLanguage":"ru-RU","dateModified":"2026-12-13T00:00:00+03:00","lastReviewed":"2026-12-13","publisher":{"@id":"https://sellico.ru/#organization"},"isPartOf":{"@id":"https://sellico.ru/#website"},"breadcrumb":{"@id":"https://sellico.ru/articles/wildberries-supply/#breadcrumb"},"author":{"@id":"https://sellico.ru/authors/danil-zubarev/#person"},"citation":[{"@type":"CreativeWork","name":"Фиксация тарифов: тарифы на поставку и на остаток","url":"https://seller.wildberries.ru/instructions/ru/ru/material/fixation-of-tariffs","publisher":{"@type":"Organization","@id":"https://wildberries.ru/#organization","name":"Wildberries","url":"https://wildberries.ru/"}},{"@type":"CreativeWork","name":"Доставка: виды и расчёт стоимости","url":"https://seller.wildberries.ru/instructions/ru/ru/material/logistics-types-and-cost-calculation","publisher":{"@type":"Organization","@id":"https://wildberries.ru/#organization","name":"Wildberries","url":"https://wildberries.ru/"}}],"publishingPrinciples":"https://sellico.ru/methodology/","mainEntity":{"@id":"https://sellico.ru/articles/wildberries-supply/#article"},"hasPart":[{"@id":"https://sellico.ru/articles/wildberries-supply/#faq"}]},{"@type":"BreadcrumbList","@id":"https://sellico.ru/articles/wildberries-supply/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://sellico.ru/"},{"@type":"ListItem","position":2,"name":"Статьи","item":"https://sellico.ru/articles/"},{"@type":"ListItem","position":3,"name":"Расчёт поставки на Wildberries","item":"https://sellico.ru/articles/wildberries-supply/"}]},{"@type":"Article","@id":"https://sellico.ru/articles/wildberries-supply/#article","headline":"Как рассчитать поставку на Wildberries","description":"Сколько товара везти на Wildberries и когда: спрос без дней дефицита, срок приёмки, страховой запас, точка заказа и объём партии.","image":"https://sellico.ru/assets/articles/wildberries-supply.jpg","inLanguage":"ru-RU","datePublished":"2026-09-28T00:00:00+03:00","dateModified":"2026-12-13T00:00:00+03:00","author":{"@id":"https://sellico.ru/authors/danil-zubarev/#person"},"publisher":{"@id":"https://sellico.ru/#organization"},"mainEntityOfPage":{"@id":"https://sellico.ru/articles/wildberries-supply/#webpage"},"speakable":{"@type":"SpeakableSpecification","cssSelector":["[data-direct-answer]"]}},{"@type":"FAQPage","@id":"https://sellico.ru/articles/wildberries-supply/#faq","mainEntity":[{"@type":"Question","name":"Как часто делать поставки на Wildberries?","acceptedAnswer":{"@type":"Answer","text":"Чем чаще, тем меньше запас и замороженных в нём денег, но тем больше расходов на подготовку и доставку каждой партии. Ходовые товары часто возят раз в одну–две недели, медленные — реже. Период между поставками входит в формулу объёма: чем реже поставки, тем крупнее партия."}},{"@type":"Question","name":"Что делать, если товар уже закончился?","acceptedAnswer":{"@type":"Answer","text":"Поставить его как можно быстрее и не урезать объём: продажи за дни без остатка не отражают спрос. Среднее для следующего расчёта считайте только по дням, когда товар был в наличии."}},{"@type":"Question","name":"Нужно ли учитывать возвраты при расчёте поставки?","acceptedAnswer":{"@type":"Answer","text":"Невыкупленные товары возвращаются на склад с задержкой, и их количество заранее неизвестно. Надёжнее считать запас по заказам, а вернувшийся товар учитывать в остатке, когда он снова доступен к продаже."}},{"@type":"Question","name":"Чем точка заказа отличается от страхового запаса?","acceptedAnswer":{"@type":"Answer","text":"Страховой запас — минимальный остаток на случай всплеска продаж или задержки поставки. Точка заказа — остаток, при котором пора заказывать: средние продажи за срок поставки плюс страховой запас."}}]}]}</script>
+    <script type="module" crossorigin src="/assets/index-B_i1YFuu.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-DoHqwKmD.js">
+    <link rel="modulepreload" crossorigin href="/assets/icons-eBdSWpx_.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-DJ-q_FAH.js">
+    <link rel="modulepreload" crossorigin href="/assets/motion-D5nbESvT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BLZ1JIPz.css">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/inter-latin-wght-normal-Dx4kXJAl.woff2" />
+  <link rel="modulepreload" crossorigin href="/assets/SeoContentPage-DpQsB5oJ.js" />
+  <link rel="modulepreload" crossorigin href="/assets/wildberries-supply-DDVjmfbc.js" />
+    <link rel="alternate" type="text/markdown" href="/articles/wildberries-supply/index.md" />
+</head>
+  <body class="antialiased">
+    <div id="root">
+    <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Перейти к основному содержанию</a>
+    <main id="main-content" style="min-height:100vh;background:#f4f8f6;padding:104px 24px 72px;font-family:Inter,system-ui,sans-serif;color:#101a15">
+      <div style="max-width:1180px;margin:0 auto">
+        
+    <header style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+      <a href="/" style="display:flex;align-items:center;gap:10px;color:#101a15;font-weight:800;text-decoration:none">
+        <img src="/logo.svg" alt="" aria-hidden="true" width="30" height="30"><span>sellico</span>
+      </a>
+      <nav aria-label="Основная навигация" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px;font-size:14px">
+        <a href="/features/" style="color:#11543f">Возможности</a>
+        <a href="/marketplaces/" style="color:#11543f">Маркетплейсы</a>
+        <a href="/compare/" style="color:#11543f">Сравнения</a>
+        <a href="/pricing/" style="color:#11543f">Тарифы</a>
+        <a href="/articles/" style="color:#11543f">Статьи</a>
+        <a href="https://sellico.ru/login" style="color:#11543f">Войти</a>
+        <a href="https://sellico.ru/register" style="color:#11543f;font-weight:700">Попробовать</a>
+      </nav>
+    </header>
+        <section style="border-radius:28px;background:#0d4d35;padding:clamp(32px,6vw,68px);color:white">
+          <nav aria-label="Хлебные крошки" style="font-size:13px;color:rgba(255,255,255,.75)"><a href="/" style="color:white">Главная</a> / <a href="/articles/" style="color:white">Статьи</a> / Расчёт поставки на Wildberries</nav>
+          
+          <p style="margin:34px 0 0;color:#b8efd8;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Расчёт поставки на Wildberries</p>
+          <h1 style="max-width:920px;margin:18px 0 0;font-size:clamp(38px,6vw,70px);line-height:1;letter-spacing:-.052em">Как рассчитать поставку на Wildberries</h1>
+          <p style="max-width:790px;margin:24px 0 0;color:rgba(255,255,255,.8);font-size:18px;line-height:1.7">Поставка решает две задачи сразу: не остаться без товара и не заморозить деньги в лишнем запасе. Ниже — расчёт по шагам: как оценить спрос, какой срок поставки закладывать, сколько держать страхового запаса и как получить из этого дату и объём следующей отгрузки.</p>
+          
+        </section>
+        
+        <figure style="max-width:896px;margin:28px 0 0"><img src="/assets/articles/wildberries-supply-1600.webp" srcset="/assets/articles/wildberries-supply-800.webp 800w, /assets/articles/wildberries-supply-1600.webp 1600w" sizes="(min-width: 1024px) 896px, calc(100vw - 40px)" width="1600" height="840" alt="Коробки, гофрокартон и упаковка на паллетах на складе — подготовка поставки" fetchpriority="high" style="display:block;width:100%;height:auto;border-radius:26px"><figcaption style="margin-top:10px;font-size:12px;color:#53635b">Фото: <a href="https://unsplash.com/photos/cardboard-boxes-and-packaging-supplies-in-a-warehouse-RVP3wAw9gJY" rel="noreferrer nofollow" style="color:#11543f">Guilherme Mendes</a>, Unsplash</figcaption></figure>
+        <section data-direct-answer aria-labelledby="fallback-direct-answer-title" style="padding:38px 0;border-bottom:1px solid #dfe7e2"><p style="margin:0;color:#177357;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Короткий ответ</p><h2 id="fallback-direct-answer-title" style="max-width:900px;margin:14px 0 0;font-size:clamp(28px,4vw,42px);letter-spacing:-.04em">Как рассчитать объём поставки на Wildberries?</h2><p style="max-width:900px;margin:18px 0 0;color:#53635b;font-size:17px;line-height:1.75">Объём поставки = средние продажи в день × (срок поставки + дни до следующей поставки) + страховой запас − текущий остаток − товар в пути. Продажи считают по дням, когда товар был в наличии, а срок поставки — до момента, когда склад принял товар и он доступен к заказу. Заказывать нужно, когда остаток опустился до точки заказа, а не до нуля.</p><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:24px 0 0;padding:0;border-top:1px solid #dfe7e2;list-style:none"><li style="padding:16px 18px 16px 0;border-bottom:1px solid #dfe7e2;color:#30453b;line-height:1.55">Спрос — по дням с остатком</li><li style="padding:16px 18px 16px 0;border-bottom:1px solid #dfe7e2;color:#30453b;line-height:1.55">Срок — вместе с приёмкой</li><li style="padding:16px 18px 16px 0;border-bottom:1px solid #dfe7e2;color:#30453b;line-height:1.55">Заказ — по точке заказа</li></ul></section>
+        
+        <nav aria-label="Содержание" style="padding-top:38px"><p style="margin:0;color:#177357;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Содержание</p><ol style="margin:14px 0 0;padding-left:20px;line-height:1.9"><li><a href="#section-1" style="color:#11543f">Из чего складывается расчёт</a></li><li><a href="#section-2" style="color:#11543f">Шаг 1. Посчитайте реальный спрос</a></li><li><a href="#section-3" style="color:#11543f">Шаг 2. Поправьте на сезон и тренд</a></li><li><a href="#section-4" style="color:#11543f">Шаг 3. Определите срок поставки целиком</a></li><li><a href="#section-5" style="color:#11543f">Шаг 4. Рассчитайте страховой запас</a></li><li><a href="#section-6" style="color:#11543f">Шаг 5. Найдите точку заказа</a></li><li><a href="#section-7" style="color:#11543f">Шаг 6. Рассчитайте объём поставки</a></li><li><a href="#section-8" style="color:#11543f">Шаг 7. Распределите поставку по складам</a></li><li><a href="#section-9" style="color:#11543f">Частые ошибки</a></li><li><a href="#section-10" style="color:#11543f">Как не считать это вручную</a></li></ol></nav>
+        <section aria-label="Расчёт поставки на Wildberries" style="display:grid;grid-template-columns:1fr;gap:14px;padding-top:42px">
+          
+                <article id="section-1" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Из чего складывается расчёт</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Для расчёта поставки нужны пять чисел: сколько товара продаётся в день, сколько дней идёт поставка, как часто вы отгружаете, сколько держать про запас и сколько товара уже есть на складах и в пути. Первые три задают, сколько товара понадобится до прихода следующей партии, страховой запас закрывает неожиданности, а остаток показывает, сколько из этого у вас уже есть.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Считать удобнее по каждому артикулу, а для одежды и обуви — по каждому размеру: общий остаток может выглядеть нормальным, пока ходовой размер уже закончился.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Продажи в день</li><li>Срок поставки</li><li>Период между поставками</li><li>Страховой запас</li><li>Остаток и товар в пути</li></ul>
+                  
+                </article>
+                <article id="section-2" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Шаг 1. Посчитайте реальный спрос</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Возьмите заказы за последние две–четыре недели и разделите на число дней, когда товар был в наличии. Если делить на все дни периода, дни с пустым складом занизят среднее — и следующая поставка снова окажется меньше спроса. Товар заказали 300 раз за 30 дней, но 10 из них он стоял без остатка: реальный спрос — 15 штук в день, а не 10.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Считайте по заказам, а не по выкупам: остаток на складе уменьшается в момент заказа. Невыкупленные единицы вернутся на склад, но не сразу, и заранее неизвестно сколько — закладывать их в запас не стоит.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Заказы / дни с остатком</li><li>Окно — две–четыре недели</li><li>По заказам, а не по выкупам</li></ul>
+                  
+                </article>
+                <article id="section-3" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Шаг 2. Поправьте на сезон и тренд</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Среднее за прошлые недели описывает прошлое. Если впереди сезон, распродажа или запуск рекламы, спрос на период поставки будет другим. Самый простой способ учесть это — коэффициент к среднему: во сколько раз продажи в этом месяце прошлого года были выше, чем в предыдущем, или какой прирост вы ждёте от рекламы.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Товар продаётся по 20 штук в день, а в прошлом году в сезон продажи росли на 30%. На период сезона в расчёт закладывают 26 штук в день. Коэффициент стоит пересматривать перед каждой поставкой — ошибка прогноза копится.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Сезонный коэффициент</li><li>Акции и реклама</li><li>Пересчёт перед каждой поставкой</li></ul>
+                  
+                </article>
+                <article id="section-4" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Шаг 3. Определите срок поставки целиком</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Срок поставки — всё время от решения до момента, когда товар доступен покупателю. Если товар нужно закупить — это производство или сборка заказа у поставщика, доставка до вашего склада, упаковка и маркировка, дорога до склада Wildberries и ожидание приёмки. Если товар уже на вашем складе — подготовка, дорога и приёмка. Выпадет из расчёта хотя бы один этап — товар закончится раньше, чем приедет новый.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Смотрите не только на обычный срок, но и на худший: в высокий сезон очереди на приёмку растут. Разницу между обычным и худшим сроком закрывает страховой запас.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Поставщик и сборка заказа</li><li>Упаковка и маркировка</li><li>Дорога и приёмка на складе</li></ul>
+                  
+                </article>
+                <article id="section-5" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Шаг 4. Рассчитайте страховой запас</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Страховой запас защищает от двух рисков: продажи пойдут быстрее обычного или поставка задержится. Самая простая формула учитывает оба: страховой запас = максимальные продажи в день × максимальный срок поставки − средние продажи в день × средний срок поставки.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Товар продаётся в среднем по 20 штук в день, в пиковые дни — до 32. Поставка обычно идёт 12 дней, но бывает и 16. Страховой запас = 32 × 16 − 20 × 12 = 272 штуки. Этот метод закладывает худший случай и даёт запас с избытком — для товаров с неровным спросом точнее формула через уровень сервиса.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Макс. продажи × макс. срок</li><li>Минус средние продажи × средний срок</li><li>В примере — 272 штуки</li></ul>
+                  
+                </article>
+                <article id="section-6" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Шаг 5. Найдите точку заказа</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Точка заказа — остаток, при котором пора запускать следующую поставку: средние продажи в день × срок поставки + страховой запас. В примере это 20 × 12 + 272 = 512 штук. Пока остаток выше, можно не торопиться; как только он опустился до этого уровня, заказывать нужно сегодня.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">В остаток включайте товар на складах Wildberries и тот, что уже отгружен, но ещё не принят. Если считаете закупку у поставщика, добавьте и запас на своём складе. Иначе один и тот же товар легко заказать дважды.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>20 × 12 + 272 = 512 штук</li><li>Остаток дошёл до точки — заказывать</li><li>Учитывать товар в пути</li></ul>
+                  
+                </article>
+                <article id="section-7" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Шаг 6. Рассчитайте объём поставки</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Текущий остаток вместе с новой поставкой должен покрыть продажи до прихода следующей партии и оставить страховой запас: объём = средние продажи в день × (срок поставки + дни до следующей поставки) + страховой запас − остаток − товар в пути.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Вы отгружаете раз в две недели, на складах 400 штук, в пути ничего. Объём = 20 × (12 + 14) + 272 − 400 = 392 штуки. Если отгружать реже, партия вырастет, но и деньги в запасе будут заморожены дольше — это видно по оборачиваемости.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>20 × (12 + 14) + 272 − 400</li><li>В примере — 392 штуки</li><li>Реже поставки — крупнее партия</li></ul>
+                  
+                </article>
+                <article id="section-8" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Шаг 7. Распределите поставку по складам</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">На Wildberries важно не только сколько товара, но и где он лежит. Заказ быстрее всего доставить с ближайшего к покупателю склада. Если товара там нет, он едет издалека, и покупатель видит в карточке более поздний срок доставки — а это снижает конверсию.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Поэтому поставку делят между складами пропорционально заказам из регионов, которые они обслуживают. Страховой запас тоже считают по каждому складу: остаток в одном регионе не закрывает дефицит в другом без потери в сроке доставки.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Пропорционально заказам регионов</li><li>Срок доставки влияет на конверсию</li><li>Страховой запас — по каждому складу</li></ul>
+                  
+                </article>
+                <article id="section-9" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Частые ошибки</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Почти все ошибки ведут к одному из двух исходов: поставка приходит, когда товар уже закончился, или привозит объём, который будет продаваться полгода.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Среднее по всем дням периода, включая дни без остатка</li><li>Срок поставки без ожидания приёмки</li><li>Общий остаток без разбивки по размерам</li><li>Забытый товар в пути</li><li>Вся поставка — на один склад</li><li>Прогноз без поправки на сезон</li></ul>
+                  
+                </article>
+                <article id="section-10" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Как не считать это вручную</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Для одного товара расчёт укладывается в таблицу. Для сотен артикулов, нескольких складов и площадок таблица устаревает быстрее, чем её успевают обновить: продажи, остатки и товар в пути меняются каждый день.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">В Sellico остатки и темп продаж подключённых кабинетов Wildberries, Ozon и Яндекс Маркета собираются в один список: видно, какие позиции скоро закончатся, а план поставки готовит расчёт объёма по данным кабинетов. Решение и отгрузка остаются за вами.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Остатки всех площадок в одном списке</li><li>Сигналы о скором дефиците</li><li>План поставки</li></ul>
+                  
+                </article>
+        </section>
+        
+        
+        <section aria-label="Частые вопросы" style="padding-top:42px"><h2 style="margin:0;font-size:clamp(30px,4vw,44px);letter-spacing:-.04em">Частые вопросы</h2><div style="display:grid;gap:12px;margin-top:24px"><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Как часто делать поставки на Wildberries?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Чем чаще, тем меньше запас и замороженных в нём денег, но тем больше расходов на подготовку и доставку каждой партии. Ходовые товары часто возят раз в одну–две недели, медленные — реже. Период между поставками входит в формулу объёма: чем реже поставки, тем крупнее партия.</p></article><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Что делать, если товар уже закончился?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Поставить его как можно быстрее и не урезать объём: продажи за дни без остатка не отражают спрос. Среднее для следующего расчёта считайте только по дням, когда товар был в наличии.</p></article><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Нужно ли учитывать возвраты при расчёте поставки?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Невыкупленные товары возвращаются на склад с задержкой, и их количество заранее неизвестно. Надёжнее считать запас по заказам, а вернувшийся товар учитывать в остатке, когда он снова доступен к продаже.</p></article><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Чем точка заказа отличается от страхового запаса?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Страховой запас — минимальный остаток на случай всплеска продаж или задержки поставки. Точка заказа — остаток, при котором пора заказывать: средние продажи за срок поставки плюс страховой запас.</p></article></div></section>
+        <section aria-label="Смежные страницы" style="padding-top:42px"><h2 style="margin:0;font-size:24px">Смотрите также</h2><ul style="margin:16px 0 0;padding-left:20px;line-height:1.9"><li><a href="/glossary/safety-stock/" style="color:#11543f;font-weight:600">Страховой запас — формула</a></li><li><a href="/calculators/turnover/" style="color:#11543f;font-weight:600">Калькулятор оборачиваемости</a></li><li><a href="/glossary/lost-sales/" style="color:#11543f;font-weight:600">Упущенная выручка</a></li><li><a href="/glossary/xyz-analysis/" style="color:#11543f;font-weight:600">XYZ-анализ</a></li><li><a href="/articles/wildberries-unit-economics/" style="color:#11543f;font-weight:600">Юнит-экономика на Wildberries</a></li><li><a href="/supply-planning/" style="color:#11543f;font-weight:600">Остатки и поставки в Sellico</a></li></ul></section>
+        <section aria-labelledby="editorial-info-title" class="author-bio" style="margin-top:42px;border:1px solid #dfe7e2;border-radius:22px;background:white;padding:26px"><p style="margin:0;color:#177357;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Редакционная информация</p><h2 id="editorial-info-title" style="margin:10px 0 0;font-size:25px">Проверено по первичным источникам</h2><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Автор: <a href="https://sellico.ru/authors/danil-zubarev/" rel="author" style="color:#11543f;font-weight:700">Данил Зубарев</a> · Опубликовано: <time datetime="2026-09-28">2026-09-28</time> · Обновлено: <time datetime="2026-12-13">2026-12-13</time> · <a href="https://sellico.ru/methodology/" style="color:#11543f;font-weight:700">Методология</a></p><h3 style="margin:22px 0 0;font-size:17px">Источники</h3><ul style="margin:10px 0 0;padding-left:20px;line-height:1.8"><li><a href="https://seller.wildberries.ru/instructions/ru/ru/material/fixation-of-tariffs" style="color:#11543f;font-weight:600">Фиксация тарифов: тарифы на поставку и на остаток</a> — Wildberries</li><li><a href="https://seller.wildberries.ru/instructions/ru/ru/material/logistics-types-and-cost-calculation" style="color:#11543f;font-weight:600">Доставка: виды и расчёт стоимости</a> — Wildberries</li></ul></section>
+        <section style="margin-top:42px;border-radius:24px;background:#0b6b4d;padding:32px;color:white"><h2 style="margin:0;font-size:30px">Проверьте Sellico на данных своего магазина</h2><p style="max-width:700px;margin:14px 0 0;color:rgba(255,255,255,.8);line-height:1.7">Подключите API магазина и дождитесь загрузки истории. Пробный период — 3 дня с создания пространства, включая загрузку данных, без карты.</p><p style="margin:22px 0 0"><a href="https://sellico.ru/register" style="display:inline-block;border-radius:12px;background:#c8f44d;padding:14px 20px;color:#123525;font-weight:700;text-decoration:none">Начать бесплатно</a></p></section>
+        
+    <footer style="margin-top:64px;border-top:1px solid #dfe7e2;padding-top:26px;color:#53635b;font-size:13px;line-height:1.6">
+      <nav aria-label="Разделы сайта" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-bottom:26px">
+        
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Продукт</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/features/" style="color:#11543f">Возможности</a></li><li style="margin-bottom:6px"><a href="/analytics-marketplaces/" style="color:#11543f">Аналитика маркетплейсов</a></li><li style="margin-bottom:6px"><a href="/unit-economics/" style="color:#11543f">Юнит-экономика</a></li><li style="margin-bottom:6px"><a href="/supply-planning/" style="color:#11543f">Остатки и поставки</a></li><li style="margin-bottom:6px"><a href="/seo-cards/" style="color:#11543f">SEO карточек</a></li><li style="margin-bottom:6px"><a href="/advertising/" style="color:#11543f">Реклама и цены</a></li><li style="margin-bottom:6px"><a href="/reviews/" style="color:#11543f">Отзывы и заявки</a></li><li style="margin-bottom:6px"><a href="/team/" style="color:#11543f">Команда и задачи</a></li><li style="margin-bottom:6px"><a href="/pricing/" style="color:#11543f">Тарифы</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Площадки</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/marketplaces/" style="color:#11543f">Маркетплейсы</a></li><li style="margin-bottom:6px"><a href="/wildberries/" style="color:#11543f">Wildberries</a></li><li style="margin-bottom:6px"><a href="/ozon/" style="color:#11543f">Ozon</a></li><li style="margin-bottom:6px"><a href="/yandex-market/" style="color:#11543f">Яндекс Маркет</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Сравнения</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/compare/" style="color:#11543f">Сравнения</a></li><li style="margin-bottom:6px"><a href="/compare/cabinets/" style="color:#11543f">Sellico или кабинеты площадок</a></li><li style="margin-bottom:6px"><a href="/compare/excel/" style="color:#11543f">Sellico или Excel</a></li><li style="margin-bottom:6px"><a href="/compare/external-analytics/" style="color:#11543f">Внутренняя и внешняя аналитика</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Инструменты</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/calculators/" style="color:#11543f">Калькуляторы</a></li><li style="margin-bottom:6px"><a href="/calculators/unit-economics/" style="color:#11543f">Калькулятор юнит-экономики</a></li><li style="margin-bottom:6px"><a href="/calculators/margin/" style="color:#11543f">Калькулятор маржинальности</a></li><li style="margin-bottom:6px"><a href="/calculators/cost-price/" style="color:#11543f">Калькулятор себестоимости</a></li><li style="margin-bottom:6px"><a href="/calculators/roi/" style="color:#11543f">Калькулятор ROI</a></li><li style="margin-bottom:6px"><a href="/calculators/abc-xyz/" style="color:#11543f">ABC- и XYZ-анализ</a></li><li style="margin-bottom:6px"><a href="/calculators/wildberries-logistics/" style="color:#11543f">Логистика Wildberries</a></li><li style="margin-bottom:6px"><a href="/calculators/turnover/" style="color:#11543f">Калькулятор оборачиваемости</a></li><li style="margin-bottom:6px"><a href="/calculators/drr/" style="color:#11543f">Калькулятор ДРР</a></li><li style="margin-bottom:6px"><a href="/calculators/break-even/" style="color:#11543f">Калькулятор точки безубыточности</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Справочник</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/glossary/" style="color:#11543f">Глоссарий</a></li><li style="margin-bottom:6px"><a href="/glossary/drr/" style="color:#11543f">ДРР</a></li><li style="margin-bottom:6px"><a href="/glossary/turnover/" style="color:#11543f">Оборачиваемость</a></li><li style="margin-bottom:6px"><a href="/glossary/margin/" style="color:#11543f">Маржинальность</a></li><li style="margin-bottom:6px"><a href="/glossary/abc-analysis/" style="color:#11543f">ABC-анализ</a></li><li style="margin-bottom:6px"><a href="/glossary/fbo-fbs/" style="color:#11543f">FBO и FBS</a></li><li style="margin-bottom:6px"><a href="/glossary/buyout-rate/" style="color:#11543f">Процент выкупа</a></li><li style="margin-bottom:6px"><a href="/glossary/roi/" style="color:#11543f">ROI и ROMI</a></li><li style="margin-bottom:6px"><a href="/glossary/conversion/" style="color:#11543f">Конверсия карточки</a></li><li style="margin-bottom:6px"><a href="/glossary/cost-price/" style="color:#11543f">Себестоимость</a></li><li style="margin-bottom:6px"><a href="/glossary/xyz-analysis/" style="color:#11543f">XYZ-анализ</a></li><li style="margin-bottom:6px"><a href="/glossary/safety-stock/" style="color:#11543f">Страховой запас</a></li><li style="margin-bottom:6px"><a href="/glossary/break-even/" style="color:#11543f">Точка безубыточности</a></li><li style="margin-bottom:6px"><a href="/glossary/cpm-cpc-cpo/" style="color:#11543f">CPM, CPC и CPO</a></li><li style="margin-bottom:6px"><a href="/glossary/lost-sales/" style="color:#11543f">Упущенная выручка</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Статьи</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/articles/" style="color:#11543f">Статьи</a></li><li style="margin-bottom:6px"><a href="/articles/platform-economy-law/" style="color:#11543f">Закон о платформенной экономике</a></li><li style="margin-bottom:6px"><a href="/articles/reduce-drr/" style="color:#11543f">Как снизить ДРР</a></li><li style="margin-bottom:6px"><a href="/articles/wildberries-supply/" style="color:#11543f">Расчёт поставки на Wildberries</a></li><li style="margin-bottom:6px"><a href="/articles/wildberries-unit-economics/" style="color:#11543f">Юнит-экономика на Wildberries</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Компания</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/about/" style="color:#11543f">О Sellico</a></li><li style="margin-bottom:6px"><a href="/authors/danil-zubarev/" style="color:#11543f">Разработчик Sellico</a></li><li style="margin-bottom:6px"><a href="/cases/" style="color:#11543f">Практические сценарии</a></li><li style="margin-bottom:6px"><a href="/methodology/" style="color:#11543f">Методология</a></li><li style="margin-bottom:6px"><a href="/contacts/" style="color:#11543f">Контакты</a></li>
+                </ul>
+              </div>
+      </nav>
+      <p>© 2026 Sellico · ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ · ИНН 644154992160 · <a href="mailto:hello@sellico.ru" style="color:#11543f">hello@sellico.ru</a> · <a href="https://t.me/sellico" style="color:#11543f">Telegram</a></p>
+      <p><a href="/privacy/" style="color:#11543f">Политика обработки персональных данных</a> · <a href="/personal-data-consent/" style="color:#11543f">Согласие на обработку данных</a></p>
+    </footer>
+      </div>
+    </main></div>
+  </body>
+</html>

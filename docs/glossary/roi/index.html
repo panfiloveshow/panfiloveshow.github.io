@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="api-catalog" href="/.well-known/api-catalog" />
+    <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json" />
+    <link rel="service-doc" type="text/markdown" href="/agents.md" />
+    <link rel="llms" type="text/plain" href="/llms.txt" />
+    <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json" />
+    <link rel="mcp-server-card" type="application/json" href="/.well-known/mcp/server-card.json" />
+    <link rel="agent-card" type="application/json" href="/.well-known/agent-card.json" />
+    <link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico?v=20260724-2" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/logo.svg?v=20260724-2" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png?v=20260724-2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+
+    <title>ROI и ROMI — отличия и формулы для продавца маркетплейса</title>
+    <meta name="description" content="ROI и ROMI для продавца маркетплейса: формулы возврата вложений в товар и рекламу, примеры расчёта и связь показателей с ДРР." />
+    <meta name="keywords" content="Sellico, маркетплейсы, Wildberries, Ozon, Яндекс Маркет, аналитика продаж, юнит-экономика, планирование поставок, SEO карточек, управление остатками" />
+    <meta name="author" content="Данил Зубарев" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="google-site-verification" content="4yDy4WRXqhh5gGJ3R5Z3hZYdcHggOGySa7UnyT2J-mI" />
+    <meta name="yandex-verification" content="35347d31fd8c3be8" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Sellico" />
+    <meta property="og:url" content="https://sellico.ru/glossary/roi/" />
+    <meta property="og:title" content="ROI и ROMI — отличия и формулы для продавца маркетплейса" />
+    <meta property="og:description" content="ROI и ROMI для продавца маркетплейса: формулы возврата вложений в товар и рекламу, примеры расчёта и связь показателей с ДРР." />
+    <meta property="og:image" content="https://sellico.ru/og-image-v2.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sellico — управляйте прибылью, не таблицами" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ROI и ROMI — отличия и формулы для продавца маркетплейса" />
+    <meta name="twitter:description" content="ROI и ROMI для продавца маркетплейса: формулы возврата вложений в товар и рекламу, примеры расчёта и связь показателей с ДРР." />
+    <meta name="twitter:image" content="https://sellico.ru/og-image-v2.jpg" />
+
+    <link rel="canonical" href="https://sellico.ru/glossary/roi/" />
+    <script src="/robots-guard.js" defer></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sellico.ru/#organization","name":"Sellico","legalName":"ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ","alternateName":"Sellico — операционная система для продавцов маркетплейсов","url":"https://sellico.ru/","disambiguatingDescription":"Sellico на домене sellico.ru — российская программа для ЭВМ (свидетельство Роспатента № 2026686895, ИП Зубарев Д.В., ИНН 644154992160) для управления магазинами на Wildberries, Ozon и Яндекс Маркете; не связана с зарубежным сайтом sellico.com.","logo":"https://sellico.ru/logo.svg","email":"hello@sellico.ru","identifier":[{"@type":"PropertyValue","propertyID":"ИНН","value":"644154992160"},{"@type":"PropertyValue","propertyID":"Свидетельство Роспатента на программу для ЭВМ","value":"2026686895"}],"areaServed":{"@type":"Country","name":"Россия"},"address":{"@type":"PostalAddress","streetAddress":"ул. Светлоярская, 38, 73","addressLocality":"Нижний Новгород","addressRegion":"Нижегородская область","postalCode":"603096","addressCountry":"RU"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hello@sellico.ru","url":"https://sellico.ru/contacts/","availableLanguage":["ru"]},"sameAs":["https://t.me/sellico"],"knowsAbout":["аналитика маркетплейсов","юнит-экономика маркетплейсов","управление остатками","планирование поставок","SEO карточек товаров"]},{"@type":"Person","@id":"https://sellico.ru/authors/danil-zubarev/#person","name":"Данил Зубарев","givenName":"Данил","familyName":"Зубарев","url":"https://sellico.ru/authors/danil-zubarev/","image":"https://sellico.ru/assets/authors/danil-zubarev.jpg","jobTitle":"Разработчик Sellico","email":"hello@sellico.ru","sameAs":["https://t.me/sellico"],"affiliation":{"@id":"https://sellico.ru/#organization"},"worksFor":{"@id":"https://sellico.ru/#organization"},"knowsAbout":["аналитика маркетплейсов","юнит-экономика маркетплейсов","управление остатками","планирование поставок","SEO карточек товаров"]},{"@type":"WebSite","@id":"https://sellico.ru/#website","url":"https://sellico.ru/","name":"Sellico","alternateName":"Sellico для продавцов маркетплейсов","inLanguage":"ru-RU","publisher":{"@id":"https://sellico.ru/#organization"}},{"@type":"WebPage","@id":"https://sellico.ru/glossary/roi/#webpage","url":"https://sellico.ru/glossary/roi/","name":"ROI и ROMI","description":"ROI и ROMI для продавца маркетплейса: формулы возврата вложений в товар и рекламу, примеры расчёта и связь показателей с ДРР.","speakable":{"@type":"SpeakableSpecification","cssSelector":["[data-term-definition]"]},"inLanguage":"ru-RU","dateModified":"2026-11-25T00:00:00+03:00","lastReviewed":"2026-11-25","publisher":{"@id":"https://sellico.ru/#organization"},"isPartOf":{"@id":"https://sellico.ru/#website"},"breadcrumb":{"@id":"https://sellico.ru/glossary/roi/#breadcrumb"},"author":{"@id":"https://sellico.ru/authors/danil-zubarev/#person"},"citation":[{"@type":"CreativeWork","name":"Отчёт «Юнит-экономика»","url":"https://seller.wildberries.ru/instructions/ru/kz/material/unit-economy-report","publisher":{"@type":"Organization","@id":"https://wildberries.ru/#organization","name":"Wildberries","url":"https://wildberries.ru/"}},{"@type":"CreativeWork","name":"Отчёт «Доходы и расходы»","url":"https://seller.wildberries.ru/instructions/ru/ru/material/income-and-expenses-report","publisher":{"@type":"Organization","@id":"https://wildberries.ru/#organization","name":"Wildberries","url":"https://wildberries.ru/"}},{"@type":"CreativeWork","name":"Документация Seller API","url":"https://docs.ozon.ru/api/seller/","publisher":{"@type":"Organization","@id":"https://ozon.ru/#organization","name":"Ozon","url":"https://ozon.ru/"}},{"@type":"CreativeWork","name":"Упрощённая система налогообложения","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/usn/","publisher":{"@type":"Organization","@id":"https://www.nalog.gov.ru/#organization","name":"ФНС России","url":"https://www.nalog.gov.ru/"}}],"publishingPrinciples":"https://sellico.ru/methodology/","mainEntity":{"@id":"https://sellico.ru/glossary/roi/#term"},"hasPart":[{"@id":"https://sellico.ru/glossary/roi/#faq"}]},{"@type":"BreadcrumbList","@id":"https://sellico.ru/glossary/roi/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://sellico.ru/"},{"@type":"ListItem","position":2,"name":"Глоссарий","item":"https://sellico.ru/glossary/"},{"@type":"ListItem","position":3,"name":"ROI и ROMI","item":"https://sellico.ru/glossary/roi/"}]},{"@type":"DefinedTerm","@id":"https://sellico.ru/glossary/roi/#term","name":"ROI и ROMI","description":"ROI — возврат вложений: сколько прибыли принёс каждый вложенный рубль. ROMI — та же логика, но только по маркетинговым затратам.","url":"https://sellico.ru/glossary/roi/","inDefinedTermSet":{"@type":"DefinedTermSet","@id":"https://sellico.ru/glossary/#terms","name":"Глоссарий продавца маркетплейса","url":"https://sellico.ru/glossary/"}},{"@type":"FAQPage","@id":"https://sellico.ru/glossary/roi/#faq","mainEntity":[{"@type":"Question","name":"Чем ROI отличается от ROMI?","acceptedAnswer":{"@type":"Answer","text":"ROI считает возврат всех вложений, ROMI — только маркетинговых. У продавца маркетплейса ROI обычно про закупку товара, ROMI — про рекламу."}},{"@type":"Question","name":"Какой ROI считается хорошим?","acceptedAnswer":{"@type":"Answer","text":"Зависит от оборачиваемости: 20% за месяц и 20% за полгода — принципиально разный результат. Всегда указывайте период."}},{"@type":"Question","name":"ROI можно считать по обороту?","acceptedAnswer":{"@type":"Answer","text":"Нет. В числителе должна быть прибыль после всех расходов, иначе показатель завышен."}}]}]}</script>
+    <script type="module" crossorigin src="/assets/index-B_i1YFuu.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-DoHqwKmD.js">
+    <link rel="modulepreload" crossorigin href="/assets/icons-eBdSWpx_.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-DJ-q_FAH.js">
+    <link rel="modulepreload" crossorigin href="/assets/motion-D5nbESvT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BLZ1JIPz.css">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/inter-latin-wght-normal-Dx4kXJAl.woff2" />
+  <link rel="modulepreload" crossorigin href="/assets/SeoContentPage-DpQsB5oJ.js" />
+  <link rel="modulepreload" crossorigin href="/assets/roi-wLJ6zkuS.js" />
+    <link rel="alternate" type="text/markdown" href="/glossary/roi/index.md" />
+</head>
+  <body class="antialiased">
+    <div id="root">
+    <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Перейти к основному содержанию</a>
+    <main id="main-content" style="min-height:100vh;background:#f4f8f6;padding:104px 24px 72px;font-family:Inter,system-ui,sans-serif;color:#101a15">
+      <div style="max-width:1180px;margin:0 auto">
+        
+    <header style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+      <a href="/" style="display:flex;align-items:center;gap:10px;color:#101a15;font-weight:800;text-decoration:none">
+        <img src="/logo.svg" alt="" aria-hidden="true" width="30" height="30"><span>sellico</span>
+      </a>
+      <nav aria-label="Основная навигация" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px;font-size:14px">
+        <a href="/features/" style="color:#11543f">Возможности</a>
+        <a href="/marketplaces/" style="color:#11543f">Маркетплейсы</a>
+        <a href="/compare/" style="color:#11543f">Сравнения</a>
+        <a href="/pricing/" style="color:#11543f">Тарифы</a>
+        <a href="/articles/" style="color:#11543f">Статьи</a>
+        <a href="https://sellico.ru/login" style="color:#11543f">Войти</a>
+        <a href="https://sellico.ru/register" style="color:#11543f;font-weight:700">Попробовать</a>
+      </nav>
+    </header>
+        <section style="border-radius:28px;background:#0d4d35;padding:clamp(32px,6vw,68px);color:white">
+          <nav aria-label="Хлебные крошки" style="font-size:13px;color:rgba(255,255,255,.75)"><a href="/" style="color:white">Главная</a> / <a href="/glossary/" style="color:white">Глоссарий</a> / ROI и ROMI</nav>
+          
+          <p style="margin:34px 0 0;color:#b8efd8;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">ROI и ROMI</p>
+          <h1 style="max-width:920px;margin:18px 0 0;font-size:clamp(38px,6vw,70px);line-height:1;letter-spacing:-.052em">ROI и ROMI</h1>
+          <p style="max-width:790px;margin:24px 0 0;color:rgba(255,255,255,.8);font-size:18px;line-height:1.7">ROI — возврат вложений: сколько прибыли принёс каждый вложенный рубль. ROMI — та же логика, но только по маркетинговым затратам.</p>
+          
+        </section>
+        
+        
+        
+        <section aria-label="Определение" style="padding-top:38px"><p data-term-definition style="max-width:900px;margin:0;font-size:clamp(20px,2.6vw,28px);line-height:1.45;color:#101a15">ROI — возврат вложений: сколько прибыли принёс каждый вложенный рубль. ROMI — та же логика, но только по маркетинговым затратам.</p><div style="margin-top:26px;border-radius:22px;background:#0b1512;color:white;overflow:hidden"><p style="margin:0;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.1);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7ee3b8">Формула</p><div style="padding:16px 24px;border-bottom:1px solid rgba(255,255,255,.07)"><span style="display:inline-block;min-width:230px;font-size:14px;font-weight:600;color:rgba(255,255,255,.6)">ROI</span><span style="font-family:ui-monospace,SFMono-Regular,monospace;font-size:16px">(прибыль − вложения) / вложения × 100%</span></div><div style="padding:16px 24px;border-bottom:1px solid rgba(255,255,255,.07)"><span style="display:inline-block;min-width:230px;font-size:14px;font-weight:600;color:rgba(255,255,255,.6)">ROMI</span><span style="font-family:ui-monospace,SFMono-Regular,monospace;font-size:16px">(прибыль с рекламы − расходы на рекламу) / расходы на рекламу × 100%</span></div><p style="margin:0;padding:14px 24px;font-size:14px;color:rgba(255,255,255,.55)">ROI 100% означает, что вложения удвоились, а не просто вернулись.</p></div></section>
+        
+        <section aria-label="ROI и ROMI" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;padding-top:42px">
+          
+                <article id="section-1" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Пример расчёта</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Закупили партию на 500 000 ₽, продали и получили 650 000 ₽ прибыли до вычета закупки. ROI = (650 000 − 500 000) / 500 000 × 100% = 30%. На рекламе: потратили 30 000 ₽, прибыль с этих продаж 45 000 ₽, ROMI = (45 000 − 30 000) / 30 000 × 100% = 50%.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>ROI: 150 000 / 500 000 = 30%</li><li>ROMI: 15 000 / 30 000 = 50%</li><li>Считать по прибыли, не по обороту</li></ul>
+                  
+                </article>
+                <article id="section-2" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Частая ошибка</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">ROI считают от выручки, а не от прибыли. Выручка 650 000 ₽ при вложениях 500 000 ₽ выглядит как 30% возврата, хотя после комиссии, логистики и налога прибыли может не остаться вовсе.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Только прибыль в числителе</li><li>Все расходы площадки учтены</li><li>Иначе показатель обманывает</li></ul>
+                  
+                </article>
+                <article id="section-3" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Связь с ДРР</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">ROMI и ДРР описывают одну кампанию с разных сторон: ДРР показывает долю затрат в выручке, ROMI — отдачу на вложенный рубль. Низкий ДРР означает высокий ROMI и наоборот.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>ДРР — доля затрат</li><li>ROMI — отдача вложений</li><li>Показатели зеркальны</li></ul>
+                  
+                </article>
+        </section>
+        
+        
+        <section aria-label="Частые вопросы" style="padding-top:42px"><h2 style="margin:0;font-size:clamp(30px,4vw,44px);letter-spacing:-.04em">Частые вопросы</h2><div style="display:grid;gap:12px;margin-top:24px"><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Чем ROI отличается от ROMI?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">ROI считает возврат всех вложений, ROMI — только маркетинговых. У продавца маркетплейса ROI обычно про закупку товара, ROMI — про рекламу.</p></article><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Какой ROI считается хорошим?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Зависит от оборачиваемости: 20% за месяц и 20% за полгода — принципиально разный результат. Всегда указывайте период.</p></article><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">ROI можно считать по обороту?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Нет. В числителе должна быть прибыль после всех расходов, иначе показатель завышен.</p></article></div></section>
+        <section aria-label="Смежные страницы" style="padding-top:42px"><h2 style="margin:0;font-size:24px">Смотрите также</h2><ul style="margin:16px 0 0;padding-left:20px;line-height:1.9"><li><a href="/calculators/roi/" style="color:#11543f;font-weight:600">Калькулятор ROI</a></li><li><a href="/glossary/drr/" style="color:#11543f;font-weight:600">ДРР — формула и норма</a></li><li><a href="/calculators/unit-economics/" style="color:#11543f;font-weight:600">Калькулятор юнит-экономики</a></li><li><a href="/glossary/margin/" style="color:#11543f;font-weight:600">Маржинальность и наценка</a></li><li><a href="/glossary/" style="color:#11543f;font-weight:600">Глоссарий продавца</a></li></ul></section>
+        <section aria-labelledby="editorial-info-title" class="author-bio" style="margin-top:42px;border:1px solid #dfe7e2;border-radius:22px;background:white;padding:26px"><p style="margin:0;color:#177357;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Редакционная информация</p><h2 id="editorial-info-title" style="margin:10px 0 0;font-size:25px">Проверено по первичным источникам</h2><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Автор: <a href="https://sellico.ru/authors/danil-zubarev/" rel="author" style="color:#11543f;font-weight:700">Данил Зубарев</a> · Обновлено: <time datetime="2026-11-25">2026-11-25</time> · <a href="https://sellico.ru/methodology/" style="color:#11543f;font-weight:700">Методология</a></p><h3 style="margin:22px 0 0;font-size:17px">Источники</h3><ul style="margin:10px 0 0;padding-left:20px;line-height:1.8"><li><a href="https://seller.wildberries.ru/instructions/ru/kz/material/unit-economy-report" style="color:#11543f;font-weight:600">Отчёт «Юнит-экономика»</a> — Wildberries</li><li><a href="https://seller.wildberries.ru/instructions/ru/ru/material/income-and-expenses-report" style="color:#11543f;font-weight:600">Отчёт «Доходы и расходы»</a> — Wildberries</li><li><a href="https://docs.ozon.ru/api/seller/" style="color:#11543f;font-weight:600">Документация Seller API</a> — Ozon</li><li><a href="https://www.nalog.gov.ru/rn77/taxation/taxes/usn/" style="color:#11543f;font-weight:600">Упрощённая система налогообложения</a> — ФНС России</li></ul></section>
+        <section style="margin-top:42px;border-radius:24px;background:#0b6b4d;padding:32px;color:white"><h2 style="margin:0;font-size:30px">Проверьте Sellico на данных своего магазина</h2><p style="max-width:700px;margin:14px 0 0;color:rgba(255,255,255,.8);line-height:1.7">Подключите API магазина и дождитесь загрузки истории. Пробный период — 3 дня с создания пространства, включая загрузку данных, без карты.</p><p style="margin:22px 0 0"><a href="https://sellico.ru/register" style="display:inline-block;border-radius:12px;background:#c8f44d;padding:14px 20px;color:#123525;font-weight:700;text-decoration:none">Начать бесплатно</a></p></section>
+        
+    <footer style="margin-top:64px;border-top:1px solid #dfe7e2;padding-top:26px;color:#53635b;font-size:13px;line-height:1.6">
+      <nav aria-label="Разделы сайта" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-bottom:26px">
+        
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Продукт</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/features/" style="color:#11543f">Возможности</a></li><li style="margin-bottom:6px"><a href="/analytics-marketplaces/" style="color:#11543f">Аналитика маркетплейсов</a></li><li style="margin-bottom:6px"><a href="/unit-economics/" style="color:#11543f">Юнит-экономика</a></li><li style="margin-bottom:6px"><a href="/supply-planning/" style="color:#11543f">Остатки и поставки</a></li><li style="margin-bottom:6px"><a href="/seo-cards/" style="color:#11543f">SEO карточек</a></li><li style="margin-bottom:6px"><a href="/advertising/" style="color:#11543f">Реклама и цены</a></li><li style="margin-bottom:6px"><a href="/reviews/" style="color:#11543f">Отзывы и заявки</a></li><li style="margin-bottom:6px"><a href="/team/" style="color:#11543f">Команда и задачи</a></li><li style="margin-bottom:6px"><a href="/pricing/" style="color:#11543f">Тарифы</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Площадки</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/marketplaces/" style="color:#11543f">Маркетплейсы</a></li><li style="margin-bottom:6px"><a href="/wildberries/" style="color:#11543f">Wildberries</a></li><li style="margin-bottom:6px"><a href="/ozon/" style="color:#11543f">Ozon</a></li><li style="margin-bottom:6px"><a href="/yandex-market/" style="color:#11543f">Яндекс Маркет</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Сравнения</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/compare/" style="color:#11543f">Сравнения</a></li><li style="margin-bottom:6px"><a href="/compare/cabinets/" style="color:#11543f">Sellico или кабинеты площадок</a></li><li style="margin-bottom:6px"><a href="/compare/excel/" style="color:#11543f">Sellico или Excel</a></li><li style="margin-bottom:6px"><a href="/compare/external-analytics/" style="color:#11543f">Внутренняя и внешняя аналитика</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Инструменты</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/calculators/" style="color:#11543f">Калькуляторы</a></li><li style="margin-bottom:6px"><a href="/calculators/unit-economics/" style="color:#11543f">Калькулятор юнит-экономики</a></li><li style="margin-bottom:6px"><a href="/calculators/margin/" style="color:#11543f">Калькулятор маржинальности</a></li><li style="margin-bottom:6px"><a href="/calculators/cost-price/" style="color:#11543f">Калькулятор себестоимости</a></li><li style="margin-bottom:6px"><a href="/calculators/roi/" style="color:#11543f">Калькулятор ROI</a></li><li style="margin-bottom:6px"><a href="/calculators/abc-xyz/" style="color:#11543f">ABC- и XYZ-анализ</a></li><li style="margin-bottom:6px"><a href="/calculators/wildberries-logistics/" style="color:#11543f">Логистика Wildberries</a></li><li style="margin-bottom:6px"><a href="/calculators/turnover/" style="color:#11543f">Калькулятор оборачиваемости</a></li><li style="margin-bottom:6px"><a href="/calculators/drr/" style="color:#11543f">Калькулятор ДРР</a></li><li style="margin-bottom:6px"><a href="/calculators/break-even/" style="color:#11543f">Калькулятор точки безубыточности</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Справочник</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/glossary/" style="color:#11543f">Глоссарий</a></li><li style="margin-bottom:6px"><a href="/glossary/drr/" style="color:#11543f">ДРР</a></li><li style="margin-bottom:6px"><a href="/glossary/turnover/" style="color:#11543f">Оборачиваемость</a></li><li style="margin-bottom:6px"><a href="/glossary/margin/" style="color:#11543f">Маржинальность</a></li><li style="margin-bottom:6px"><a href="/glossary/abc-analysis/" style="color:#11543f">ABC-анализ</a></li><li style="margin-bottom:6px"><a href="/glossary/fbo-fbs/" style="color:#11543f">FBO и FBS</a></li><li style="margin-bottom:6px"><a href="/glossary/buyout-rate/" style="color:#11543f">Процент выкупа</a></li><li style="margin-bottom:6px"><a href="/glossary/roi/" style="color:#11543f">ROI и ROMI</a></li><li style="margin-bottom:6px"><a href="/glossary/conversion/" style="color:#11543f">Конверсия карточки</a></li><li style="margin-bottom:6px"><a href="/glossary/cost-price/" style="color:#11543f">Себестоимость</a></li><li style="margin-bottom:6px"><a href="/glossary/xyz-analysis/" style="color:#11543f">XYZ-анализ</a></li><li style="margin-bottom:6px"><a href="/glossary/safety-stock/" style="color:#11543f">Страховой запас</a></li><li style="margin-bottom:6px"><a href="/glossary/break-even/" style="color:#11543f">Точка безубыточности</a></li><li style="margin-bottom:6px"><a href="/glossary/cpm-cpc-cpo/" style="color:#11543f">CPM, CPC и CPO</a></li><li style="margin-bottom:6px"><a href="/glossary/lost-sales/" style="color:#11543f">Упущенная выручка</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Статьи</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/articles/" style="color:#11543f">Статьи</a></li><li style="margin-bottom:6px"><a href="/articles/platform-economy-law/" style="color:#11543f">Закон о платформенной экономике</a></li><li style="margin-bottom:6px"><a href="/articles/reduce-drr/" style="color:#11543f">Как снизить ДРР</a></li><li style="margin-bottom:6px"><a href="/articles/wildberries-supply/" style="color:#11543f">Расчёт поставки на Wildberries</a></li><li style="margin-bottom:6px"><a href="/articles/wildberries-unit-economics/" style="color:#11543f">Юнит-экономика на Wildberries</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Компания</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/about/" style="color:#11543f">О Sellico</a></li><li style="margin-bottom:6px"><a href="/authors/danil-zubarev/" style="color:#11543f">Разработчик Sellico</a></li><li style="margin-bottom:6px"><a href="/cases/" style="color:#11543f">Практические сценарии</a></li><li style="margin-bottom:6px"><a href="/methodology/" style="color:#11543f">Методология</a></li><li style="margin-bottom:6px"><a href="/contacts/" style="color:#11543f">Контакты</a></li>
+                </ul>
+              </div>
+      </nav>
+      <p>© 2026 Sellico · ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ · ИНН 644154992160 · <a href="mailto:hello@sellico.ru" style="color:#11543f">hello@sellico.ru</a> · <a href="https://t.me/sellico" style="color:#11543f">Telegram</a></p>
+      <p><a href="/privacy/" style="color:#11543f">Политика обработки персональных данных</a> · <a href="/personal-data-consent/" style="color:#11543f">Согласие на обработку данных</a></p>
+    </footer>
+      </div>
+    </main></div>
+  </body>
+</html>

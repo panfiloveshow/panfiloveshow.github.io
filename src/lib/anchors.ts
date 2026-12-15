@@ -48,6 +48,7 @@ function scrollToStableSection(hash: string, behavior: ScrollBehavior): () => vo
     window.removeEventListener('touchstart', stop);
     window.removeEventListener('pointerdown', stop);
     window.removeEventListener('keydown', stop);
+    window.removeEventListener('hashchange', stop);
   };
 
   const alignTarget = (el: HTMLElement) => {
@@ -75,6 +76,7 @@ function scrollToStableSection(hash: string, behavior: ScrollBehavior): () => vo
       window.addEventListener('touchstart', stop, { passive: true });
       window.addEventListener('pointerdown', stop, { passive: true });
       window.addEventListener('keydown', stop);
+      window.addEventListener('hashchange', stop);
       return;
     }
     attempts += 1;

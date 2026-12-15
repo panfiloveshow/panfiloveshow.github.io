@@ -1,0 +1,17 @@
+{
+  "resource": "https://sellico.ru",
+  "resource_name": "Sellico Public & MCP API",
+  "resource_logo_uri": "https://sellico.ru/logo.svg",
+  "resource_documentation": "https://sellico.ru/agents.md",
+  "authorization_servers": [
+    "https://sellico.ru"
+  ],
+  "scopes_supported": [
+    "mcp:tools:read",
+    "public:catalog:read",
+    "public:pricing:read"
+  ],
+  "bearer_methods_supported": [
+    "header"
+  ]
+}

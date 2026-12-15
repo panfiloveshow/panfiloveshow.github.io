@@ -50,8 +50,136 @@ const SOCIALS = [
   { label: 'Почта', href: 'mailto:hello@sellico.ru', icon: Mail },
 ];
 
-export function Footer() {
-  const year = new Date().getFullYear();
+const paymentMethods = [
+  { id: 'mir', name: 'Мир' },
+  { id: 'sbp', name: 'СБП' },
+  { id: 'visa', name: 'Visa' },
+  { id: 'mastercard', name: 'Mastercard' },
+];
+
+function FooterLinks({ home = false }: { home?: boolean }) {
+  return (
+    <nav className={home ? 'flight-footer-links' : 'flex flex-wrap gap-x-16 gap-y-8 pt-2 max-sm:gap-x-10'} aria-label="Навигация в подвале">
+      {COLUMNS.map((col) => (
+        <div key={col.title}>
+          <h3 className={home ? 'mb-5 text-lg font-semibold' : 'mb-[18px] font-hand text-2xl font-semibold italic text-white/72'}>
+            {col.title}
+          </h3>
+          <ul>
+            {col.items.map((it) => (
+              <li key={it.label}>
+                <a
+                  href={it.href}
+                  className="mb-3.5 block text-sm font-semibold text-white/85 transition-colors duration-200 hover:text-brand-300"
+                >
+                  {it.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  );
+}
+
+function FooterCredit() {
+  return (
+    <div className="flex flex-col items-start">
+      <p className="text-[12.5px] font-medium text-white/70">
+        © {new Date().getFullYear()} Sellico. Все права защищены.
+      </p>
+      <a
+        href="https://zorr.uz/"
+        rel="nofollow"
+        aria-label="Разработано в ZORR"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-sm text-xs font-medium text-white/65 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300"
+      >
+        <span>Разработано в</span>
+        <img
+          src="/assets/zorr-credit/zorr-logo-on-dark.svg"
+          alt=""
+          aria-hidden="true"
+          width={64}
+          height={16}
+          loading="lazy"
+          decoding="async"
+          className="h-4 w-16"
+        />
+      </a>
+    </div>
+  );
+}
+
+function LegalDetails({ home = false }: { home?: boolean }) {
+  return (
+    <div className="mt-6 flex flex-col gap-5 border-t border-white/10 pt-6 text-xs text-white/70 xl:flex-row xl:items-center xl:justify-between">
+      <p className="max-w-md leading-5">
+        ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ · ИНН 644154992160 · Нижний Новгород ·{' '}
+        <a href="mailto:hello@sellico.ru" className="transition-colors hover:text-white">
+          hello@sellico.ru
+        </a>
+        <span className="mt-1.5 block">
+          Программа для ЭВМ «Sellico» зарегистрирована в Роспатенте, свидетельство № 2026686895 от 02.09.2026.
+        </span>
+      </p>
+      <div className="flex w-full max-w-[360px] items-center justify-between rounded-2xl bg-white px-4 py-3 xl:w-[28vw] xl:shrink-0"
+        role="group" aria-label="Способы оплаты через ЮKassa">
+        <img src="/brand/payment/yookassa.svg" alt="ЮKassa" width={266} height={64}
+          loading="lazy" className="h-auto w-[35%]" />
+        <span className="h-7 w-px bg-slate-200" aria-hidden="true" />
+        {paymentMethods.map(({ id, name }) => (
+          <img key={id} src={`/brand/payment/${id}.svg`} alt={name} width={40} height={40}
+            loading="lazy" className="h-auto w-[11%]" />
+        ))}
+      </div>
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2 xl:justify-end">
+        <a href="/privacy/" className="transition-colors hover:text-white">
+          Политика обработки персональных данных
+        </a>
+        <a href="/personal-data-consent/" className="transition-colors hover:text-white">
+          Согласие на обработку данных
+        </a>
+        <button
+          type="button"
+          onClick={openAnalyticsConsentSettings}
+          className="transition-colors hover:text-white"
+        >
+          Настройки аналитики
+        </button>
+        {!home && <span className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-brand-300/15 bg-brand-300/[0.08] px-3 py-1.5 text-brand-100/80">
+          <span className="relative grid h-2 w-2 place-items-center">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-300 opacity-75" />
+            <span className="relative h-1.5 w-1.5 rounded-full bg-brand-300" />
+          </span>
+          Сервис работает
+        </span>}
+      </div>
+    </div>
+  );
+}
+
+export function Footer({ home = false }: { home?: boolean }) {
+  if (home) {
+    return (
+      <footer id="footer" className="flight-footer">
+        <Container className="lg:px-16">
+          <div className="pb-10 pt-24 lg:pb-14">
+            <div className="flight-footer-grid">
+              <div>
+                <a className="flight-footer-brand" href="#hero" aria-label="Sellico, наверх">
+                  <img src="/logo.svg" alt="" aria-hidden="true" width={88} height={88} />Sellico
+                </a>
+                <FooterCredit />
+              </div>
+              <FooterLinks home />
+            </div>
+            <LegalDetails home />
+          </div>
+        </Container>
+      </footer>
+    );
+  }
 
   return (
     <footer id="footer" className="relative isolate scroll-mt-32 overflow-hidden bg-[#07110f] text-white">
@@ -67,7 +195,6 @@ export function Footer() {
       <Container className="lg:max-w-none lg:px-16">
         <div className="pb-10 pt-24 lg:pb-14">
           <div className="grid items-stretch gap-4 lg:grid-cols-[350px_1fr]">
-            {/* Левая карточка — брендовый градиент */}
             <div className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[28px] p-8 shadow-[0_12px_40px_rgba(45,187,144,0.22)]">
               <div
                 aria-hidden
@@ -111,9 +238,7 @@ export function Footer() {
               </div>
             </div>
 
-            {/* Правая карточка — тёмное стекло */}
             <div className="relative flex flex-col justify-between rounded-[28px] border border-white/10 bg-white/[0.045] p-10 backdrop-blur max-sm:p-6 max-sm:pt-28">
-              {/* Плавающий кубик */}
               <a
                 href={REGISTER_URL}
                 className="absolute -top-9 right-10 z-10 flex flex-col items-start gap-1.5 max-sm:-top-7 max-sm:right-3"
@@ -134,51 +259,10 @@ export function Footer() {
                 </span>
               </a>
 
-              <nav className="flex flex-wrap gap-x-16 gap-y-8 pt-2 max-sm:gap-x-10" aria-label="Навигация в подвале">
-                {COLUMNS.map((col) => (
-                  <div key={col.title}>
-                    <h3 className="mb-[18px] font-hand text-2xl font-semibold italic text-white/72">
-                      {col.title}
-                    </h3>
-                    <ul>
-                      {col.items.map((it) => (
-                        <li key={it.label}>
-                          <a
-                            href={it.href}
-                            className="mb-3.5 block text-sm font-semibold text-white/85 transition-colors duration-200 hover:text-brand-300"
-                          >
-                            {it.label}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </nav>
+              <FooterLinks />
 
               <div className="mt-12 flex items-end justify-between max-sm:mt-6 max-sm:flex-col max-sm:items-start max-sm:gap-6">
-                <div className="flex flex-col items-start">
-                  <p className="text-[12.5px] font-medium text-white/70">
-                    © {year} Sellico. Все права защищены.
-                  </p>
-                  <a
-                    href="https://zorr.uz/"
-                    rel="nofollow"
-                    aria-label="Разработано в ZORR"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-sm text-xs font-medium text-white/65 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-300"
-                  >
-                    <span>Разработано в</span>
-                    <img
-                      src="/assets/zorr-credit/zorr-logo-on-dark.svg"
-                      alt=""
-                      width={64}
-                      height={16}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-4 w-16"
-                    />
-                  </a>
-                </div>
+                <FooterCredit />
                 <div className="flex flex-col gap-3.5">
                   <p className="text-[15px] leading-[1.45] text-white/75">
                     Маркетплейсы не ждут.
@@ -201,51 +285,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Юридическая строка */}
-          <div className="mt-6 flex flex-col gap-5 border-t border-white/10 pt-6 text-xs text-white/70 xl:flex-row xl:items-center xl:justify-between">
-            <p className="max-w-md leading-5">
-              ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ · ИНН 644154992160 · Нижний Новгород ·{' '}
-              <a href="mailto:hello@sellico.ru" className="transition-colors hover:text-white">
-                hello@sellico.ru
-              </a>
-              <span className="mt-1.5 block">
-                Программа для ЭВМ «Sellico» зарегистрирована в Роспатенте, свидетельство № 2026686895 от 02.09.2026.
-              </span>
-            </p>
-            <div className="w-full max-w-[420px] xl:w-[30vw] xl:max-w-[500px]" aria-label="Платежные системы и эквайринг">
-              <img
-                src="/brand/horizontal-logos.png"
-                alt="МИР, СБП, Visa, Mastercard, PayKeeper"
-                width={3056}
-                height={238}
-                loading="lazy"
-                decoding="async"
-                className="h-auto w-full object-contain"
-              />
-            </div>
-            <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5 sm:gap-y-2 xl:justify-end">
-              <a href="/privacy/" className="transition-colors hover:text-white">
-                Политика обработки персональных данных
-              </a>
-              <a href="/personal-data-consent/" className="transition-colors hover:text-white">
-                Согласие на обработку данных
-              </a>
-              <button
-                type="button"
-                onClick={openAnalyticsConsentSettings}
-                className="transition-colors hover:text-white"
-              >
-                Настройки аналитики
-              </button>
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-brand-300/15 bg-brand-300/[0.08] px-3 py-1.5 text-brand-100/80">
-                <span className="relative grid h-2 w-2 place-items-center">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-300 opacity-75" />
-                  <span className="relative h-1.5 w-1.5 rounded-full bg-brand-300" />
-                </span>
-                Сервис работает
-              </span>
-            </div>
-          </div>
+          <LegalDetails />
         </div>
       </Container>
 

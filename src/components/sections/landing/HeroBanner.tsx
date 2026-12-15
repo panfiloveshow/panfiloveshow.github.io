@@ -44,6 +44,13 @@ const fallback: HeroPromoBanner = {
 };
 
 export function HeroBanner() {
+  const region = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(region.current!);
+    return () => observer.disconnect();
+  }, []);
   const [remote, setRemote] = useState<HeroPromoBanner[]>([]);
   const [failed, setFailed] = useState<number[]>([]);
   const [slide, setSlide] = useState(0);
@@ -59,7 +66,7 @@ export function HeroBanner() {
   const count = slides.length;
   const index = slide % count;
   const banner = slides[index];
-  const stopped = paused || hovered || focused || hidden || Boolean(reducedMotion);
+  const stopped = !inView || paused || hovered || focused || hidden || Boolean(reducedMotion);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -97,11 +104,11 @@ export function HeroBanner() {
     : undefined;
   const picture = <picture key={banner.id}>
     {banner.image_mobile && <source media="(max-width: 639px)" srcSet={banner.image_mobile} />}
-    <img src={banner.image} srcSet={localSrcSet} sizes={localSrcSet ? '(max-width: 1023px) calc(100vw - 48px), 46vw' : undefined} alt={banner.alt} width={1254} height={1254} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full max-w-full object-contain" onError={() => { if (banner.id !== fallback.id) setFailed(values => [...values, banner.id]); }} />
+    <img src={banner.image} srcSet={localSrcSet} sizes={localSrcSet ? '(max-width: 1023px) calc(100vw - 48px), 46vw' : undefined} alt={banner.alt} width={1254} height={1254} fetchPriority="low" decoding="async" className="absolute inset-0 h-full w-full max-w-full object-contain" onError={() => { if (banner.id !== fallback.id) setFailed(values => [...values, banner.id]); }} />
   </picture>;
 
   return (
-    <div className="relative isolate aspect-square overflow-hidden rounded-[20px] bg-[#d9f6e9] sm:rounded-[22px]" role="region" aria-roledescription="карусель" aria-label="Промо-баннеры Sellico" tabIndex={count > 1 ? 0 : undefined}
+    <div ref={region} className="relative isolate aspect-square overflow-hidden rounded-[20px] bg-[#d9f6e9] sm:rounded-[22px]" role="region" aria-roledescription="карусель" aria-label="Промо-баннеры Sellico" tabIndex={count > 1 ? 0 : undefined}
       onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }} onPointerLeave={() => setHovered(false)}
       onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}
       onKeyDown={event => { if (count < 2) return; if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); select(index + (event.key === 'ArrowRight' ? 1 : -1)); } }}>

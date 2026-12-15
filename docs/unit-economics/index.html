@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="api-catalog" href="/.well-known/api-catalog" />
+    <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json" />
+    <link rel="service-doc" type="text/markdown" href="/agents.md" />
+    <link rel="llms" type="text/plain" href="/llms.txt" />
+    <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json" />
+    <link rel="mcp-server-card" type="application/json" href="/.well-known/mcp/server-card.json" />
+    <link rel="agent-card" type="application/json" href="/.well-known/agent-card.json" />
+    <link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico?v=20260724-2" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/logo.svg?v=20260724-2" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png?v=20260724-2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+
+    <title>Юнит-экономика маркетплейсов — прибыль по SKU в Sellico</title>
+    <meta name="description" content="Юнит-экономика для продавцов WB, Ozon и Яндекс Маркета: комиссии, логистика, себестоимость и налоги в расчёте прибыли по SKU." />
+    <meta name="keywords" content="Sellico, маркетплейсы, Wildberries, Ozon, Яндекс Маркет, аналитика продаж, юнит-экономика, планирование поставок, SEO карточек, управление остатками" />
+    <meta name="author" content="Данил Зубарев" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="google-site-verification" content="4yDy4WRXqhh5gGJ3R5Z3hZYdcHggOGySa7UnyT2J-mI" />
+    <meta name="yandex-verification" content="35347d31fd8c3be8" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Sellico" />
+    <meta property="og:url" content="https://sellico.ru/unit-economics/" />
+    <meta property="og:title" content="Юнит-экономика маркетплейсов — прибыль по SKU в Sellico" />
+    <meta property="og:description" content="Юнит-экономика для продавцов WB, Ozon и Яндекс Маркета: комиссии, логистика, себестоимость и налоги в расчёте прибыли по SKU." />
+    <meta property="og:image" content="https://sellico.ru/og-image-v2.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sellico — управляйте прибылью, не таблицами" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Юнит-экономика маркетплейсов — прибыль по SKU в Sellico" />
+    <meta name="twitter:description" content="Юнит-экономика для продавцов WB, Ozon и Яндекс Маркета: комиссии, логистика, себестоимость и налоги в расчёте прибыли по SKU." />
+    <meta name="twitter:image" content="https://sellico.ru/og-image-v2.jpg" />
+
+    <link rel="canonical" href="https://sellico.ru/unit-economics/" />
+    <script src="/robots-guard.js" defer></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sellico.ru/#organization","name":"Sellico","legalName":"ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ","alternateName":"Sellico — операционная система для продавцов маркетплейсов","url":"https://sellico.ru/","disambiguatingDescription":"Sellico на домене sellico.ru — российская программа для ЭВМ (свидетельство Роспатента № 2026686895, ИП Зубарев Д.В., ИНН 644154992160) для управления магазинами на Wildberries, Ozon и Яндекс Маркете; не связана с зарубежным сайтом sellico.com.","logo":"https://sellico.ru/logo.svg","email":"hello@sellico.ru","identifier":[{"@type":"PropertyValue","propertyID":"ИНН","value":"644154992160"},{"@type":"PropertyValue","propertyID":"Свидетельство Роспатента на программу для ЭВМ","value":"2026686895"}],"areaServed":{"@type":"Country","name":"Россия"},"address":{"@type":"PostalAddress","streetAddress":"ул. Светлоярская, 38, 73","addressLocality":"Нижний Новгород","addressRegion":"Нижегородская область","postalCode":"603096","addressCountry":"RU"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hello@sellico.ru","url":"https://sellico.ru/contacts/","availableLanguage":["ru"]},"sameAs":["https://t.me/sellico"],"knowsAbout":["аналитика маркетплейсов","юнит-экономика маркетплейсов","управление остатками","планирование поставок","SEO карточек товаров"]},{"@type":"Person","@id":"https://sellico.ru/authors/danil-zubarev/#person","name":"Данил Зубарев","givenName":"Данил","familyName":"Зубарев","url":"https://sellico.ru/authors/danil-zubarev/","image":"https://sellico.ru/assets/authors/danil-zubarev.jpg","jobTitle":"Разработчик Sellico","email":"hello@sellico.ru","sameAs":["https://t.me/sellico"],"affiliation":{"@id":"https://sellico.ru/#organization"},"worksFor":{"@id":"https://sellico.ru/#organization"},"knowsAbout":["аналитика маркетплейсов","юнит-экономика маркетплейсов","управление остатками","планирование поставок","SEO карточек товаров"]},{"@type":"WebSite","@id":"https://sellico.ru/#website","url":"https://sellico.ru/","name":"Sellico","alternateName":"Sellico для продавцов маркетплейсов","inLanguage":"ru-RU","publisher":{"@id":"https://sellico.ru/#organization"}},{"@type":"WebPage","@id":"https://sellico.ru/unit-economics/#webpage","url":"https://sellico.ru/unit-economics/","name":"Юнит-экономика маркетплейсов: прибыль по каждому товару, а не по магазину","description":"Юнит-экономика для продавцов WB, Ozon и Яндекс Маркета: комиссии, логистика, себестоимость и налоги в расчёте прибыли по SKU.","abstract":"Юнит-экономика показывает, сколько продавец зарабатывает на одной проданной единице товара после комиссии площадки, логистики, хранения, себестоимости, рекламы, налогов и других расходов. Sellico считает результат по SKU на данных подключённых кабинетов и введённых продавцом затратах, поэтому рост оборота не скрывает убыточные позиции.","speakable":{"@type":"SpeakableSpecification","cssSelector":["[data-direct-answer]"]},"inLanguage":"ru-RU","dateModified":"2026-11-25T00:00:00+03:00","lastReviewed":"2026-11-25","publisher":{"@id":"https://sellico.ru/#organization"},"isPartOf":{"@id":"https://sellico.ru/#website"},"breadcrumb":{"@id":"https://sellico.ru/unit-economics/#breadcrumb"},"author":{"@id":"https://sellico.ru/authors/danil-zubarev/#person"},"citation":[{"@type":"CreativeWork","name":"Отчёт «Юнит-экономика»","url":"https://seller.wildberries.ru/instructions/ru/kz/material/unit-economy-report","publisher":{"@type":"Organization","@id":"https://wildberries.ru/#organization","name":"Wildberries","url":"https://wildberries.ru/"}},{"@type":"CreativeWork","name":"Отчёт «Доходы и расходы»","url":"https://seller.wildberries.ru/instructions/ru/ru/material/income-and-expenses-report","publisher":{"@type":"Organization","@id":"https://wildberries.ru/#organization","name":"Wildberries","url":"https://wildberries.ru/"}},{"@type":"CreativeWork","name":"Документация Seller API","url":"https://docs.ozon.ru/api/seller/","publisher":{"@type":"Organization","@id":"https://ozon.ru/#organization","name":"Ozon","url":"https://ozon.ru/"}},{"@type":"CreativeWork","name":"Упрощённая система налогообложения","url":"https://www.nalog.gov.ru/rn77/taxation/taxes/usn/","publisher":{"@type":"Organization","@id":"https://www.nalog.gov.ru/#organization","name":"ФНС России","url":"https://www.nalog.gov.ru/"}}],"publishingPrinciples":"https://sellico.ru/methodology/","hasPart":[{"@id":"https://sellico.ru/unit-economics/#faq"}]},{"@type":"BreadcrumbList","@id":"https://sellico.ru/unit-economics/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://sellico.ru/"},{"@type":"ListItem","position":2,"name":"Юнит-экономика","item":"https://sellico.ru/unit-economics/"}]},{"@type":"FAQPage","@id":"https://sellico.ru/unit-economics/#faq","mainEntity":[{"@type":"Question","name":"Что такое юнит-экономика на маркетплейсе?","acceptedAnswer":{"@type":"Answer","text":"Это расчёт прибыли на одну единицу товара: из цены продажи вычитаются комиссия площадки, логистика, хранение, себестоимость, реклама и прочие расходы. Такой расчёт показывает, зарабатывает ли товар, даже когда общий оборот магазина растёт."}},{"@type":"Question","name":"Откуда Sellico берёт данные для расчёта?","acceptedAnswer":{"@type":"Answer","text":"Из подключённых по API кабинетов Wildberries, Ozon и Яндекс Маркета — в том объёме, который отдаёт площадка. Себестоимость и дополнительные расходы задаёт продавец."}},{"@type":"Question","name":"Можно ли считать экономику сразу по нескольким магазинам?","acceptedAnswer":{"@type":"Answer","text":"Да, магазины разных площадок попадают в общую модель данных. Количество API-интеграций определяется тарифом: от 1 на «Старте» до договорного количества на Enterprise."}},{"@type":"Question","name":"Нужно ли переносить свои таблицы?","acceptedAnswer":{"@type":"Answer","text":"Нет. Данные подтягиваются из кабинетов после подключения, время первой загрузки зависит от объёма истории и доступности данных площадки."}}]}]}</script>
+    <script type="module" crossorigin src="/assets/index-B_i1YFuu.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-DoHqwKmD.js">
+    <link rel="modulepreload" crossorigin href="/assets/icons-eBdSWpx_.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-DJ-q_FAH.js">
+    <link rel="modulepreload" crossorigin href="/assets/motion-D5nbESvT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BLZ1JIPz.css">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/inter-latin-wght-normal-Dx4kXJAl.woff2" />
+  <link rel="modulepreload" crossorigin href="/assets/SeoContentPage-DpQsB5oJ.js" />
+  <link rel="modulepreload" crossorigin href="/assets/unit-economics-4X-pfLf-.js" />
+    <link rel="alternate" type="text/markdown" href="/unit-economics/index.md" />
+</head>
+  <body class="antialiased">
+    <div id="root">
+    <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Перейти к основному содержанию</a>
+    <main id="main-content" style="min-height:100vh;background:#f4f8f6;padding:104px 24px 72px;font-family:Inter,system-ui,sans-serif;color:#101a15">
+      <div style="max-width:1180px;margin:0 auto">
+        
+    <header style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+      <a href="/" style="display:flex;align-items:center;gap:10px;color:#101a15;font-weight:800;text-decoration:none">
+        <img src="/logo.svg" alt="" aria-hidden="true" width="30" height="30"><span>sellico</span>
+      </a>
+      <nav aria-label="Основная навигация" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px;font-size:14px">
+        <a href="/features/" style="color:#11543f">Возможности</a>
+        <a href="/marketplaces/" style="color:#11543f">Маркетплейсы</a>
+        <a href="/compare/" style="color:#11543f">Сравнения</a>
+        <a href="/pricing/" style="color:#11543f">Тарифы</a>
+        <a href="/articles/" style="color:#11543f">Статьи</a>
+        <a href="https://sellico.ru/login" style="color:#11543f">Войти</a>
+        <a href="https://sellico.ru/register" style="color:#11543f;font-weight:700">Попробовать</a>
+      </nav>
+    </header>
+        <section style="border-radius:28px;background:#0d4d35;padding:clamp(32px,6vw,68px);color:white">
+          <nav aria-label="Хлебные крошки" style="font-size:13px;color:rgba(255,255,255,.75)"><a href="/" style="color:white">Главная</a> / Юнит-экономика</nav>
+          
+          <p style="margin:34px 0 0;color:#b8efd8;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Юнит-экономика</p>
+          <h1 style="max-width:920px;margin:18px 0 0;font-size:clamp(38px,6vw,70px);line-height:1;letter-spacing:-.052em">Юнит-экономика маркетплейсов: прибыль по каждому товару, а не по магазину</h1>
+          <p style="max-width:790px;margin:24px 0 0;color:rgba(255,255,255,.8);font-size:18px;line-height:1.7">Sellico собирает выручку и все расходы подключённых кабинетов в один расчёт, чтобы по каждому SKU было видно маржинальность и вклад в прибыль — без ручной сборки таблицы раз в месяц.</p>
+          
+        </section>
+        
+        
+        <section data-direct-answer aria-labelledby="fallback-direct-answer-title" style="padding:38px 0;border-bottom:1px solid #dfe7e2"><p style="margin:0;color:#177357;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Короткий ответ</p><h2 id="fallback-direct-answer-title" style="max-width:900px;margin:14px 0 0;font-size:clamp(28px,4vw,42px);letter-spacing:-.04em">Что показывает юнит-экономика маркетплейса?</h2><p style="max-width:900px;margin:18px 0 0;color:#53635b;font-size:17px;line-height:1.75">Юнит-экономика показывает, сколько продавец зарабатывает на одной проданной единице товара после комиссии площадки, логистики, хранения, себестоимости, рекламы, налогов и других расходов. Sellico считает результат по SKU на данных подключённых кабинетов и введённых продавцом затратах, поэтому рост оборота не скрывает убыточные позиции.</p><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:24px 0 0;padding:0;border-top:1px solid #dfe7e2;list-style:none"><li style="padding:16px 18px 16px 0;border-bottom:1px solid #dfe7e2;color:#30453b;line-height:1.55">Прибыль на единицу товара</li><li style="padding:16px 18px 16px 0;border-bottom:1px solid #dfe7e2;color:#30453b;line-height:1.55">Все доступные расходы</li><li style="padding:16px 18px 16px 0;border-bottom:1px solid #dfe7e2;color:#30453b;line-height:1.55">Сравнение SKU и магазинов</li></ul></section>
+        
+        
+        <section aria-label="Юнит-экономика" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;padding-top:42px">
+          
+                <article id="section-1" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Все расходы в одном расчёте</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Комиссия площадки, логистика, хранение, эквайринг, себестоимость и дополнительные затраты собираются вместе с выручкой, поэтому результат не приходится досчитывать вручную в конце месяца.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Выручка и возвраты</li><li>Комиссии и логистика</li><li>Себестоимость и прочие расходы</li></ul>
+                  
+                </article>
+                <article id="section-2" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Прибыль и маржинальность по SKU</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Показатели считаются на уровне товара, а не только магазина: видно, какие позиции дают прибыль, а какие держатся на обороте и съедают её.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Прибыль по товару</li><li>Маржинальность</li><li>Вклад в общий результат</li></ul>
+                  
+                </article>
+                <article id="section-3" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">ABC-анализ ассортимента</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Товары ранжируются по вкладу в результат, чтобы решения по закупке и продвижению принимались по данным, а не по ощущению «этот вроде хорошо продаётся».</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Группы A, B и C</li><li>Фокус на значимых позициях</li><li>Кандидаты на вывод из ассортимента</li></ul>
+                  
+                </article>
+                <article id="section-4" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Финансовая сводка по магазинам</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Магазины разных площадок сравниваются в одной модели данных, а из сводки можно перейти к деталям конкретного товара.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Сводка по всем магазинам</li><li>Сравнение площадок</li><li>Переход к деталям по SKU</li></ul>
+                  
+                </article>
+                <article id="section-5" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Связь с ежедневной работой</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Выводы из экономики превращаются в задачи ответственным прямо в Sellico — расчёт не остаётся файлом, о котором вспоминают раз в квартал.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Задачи по итогам анализа</li><li>Ответственные и сроки</li><li>История изменений</li></ul>
+                  
+                </article>
+                <article id="section-6" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Как это выглядит на числах</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Товар продаётся за 2 000 ₽ и выглядит прибыльным. Считаем: комиссия 20% — 400 ₽, логистика 100 ₽ за доставку при выкупе 70% превращается в 143 ₽ на проданную единицу, себестоимость 700 ₽, реклама 150 ₽, хранение и прочее 50 ₽, налог 7% — 140 ₽. Остаётся 417 ₽ прибыли и 21% маржинальности. Если выкуп падает до 50%, та же позиция теряет ещё около 57 ₽ с единицы — только на обратной логистике.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Прибыль 417 ₽ при выкупе 70%</li><li>360 ₽ при выкупе 50%</li><li>Разница не видна в отчёте о продажах</li></ul>
+                  
+                </article>
+        </section>
+        <section aria-label="Из чего складывается прибыль единицы SKU" style="padding-top:42px"><h2 style="margin:0;font-size:clamp(30px,4vw,44px);letter-spacing:-.04em">Из чего складывается прибыль единицы SKU</h2><p style="max-width:760px;margin:14px 0 0;color:#53635b;line-height:1.7">В отчёте о продажах виден оборот, а чистый результат формируется на пересечении удержаний маркетплейса, процента выкупа и затрат самого продавца.</p><div style="overflow-x:auto;margin-top:24px"><table aria-label="Из чего складывается прибыль единицы SKU" style="width:100%;border-collapse:collapse;background:white;border:1px solid #dfe7e2;border-radius:16px"><caption style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Из чего складывается прибыль единицы SKU</caption><thead><tr><th scope="col" style="padding:14px 16px;text-align:left;font-size:14px;border-bottom:1px solid #dfe7e2">Статья расчёта</th><th scope="col" style="padding:14px 16px;text-align:left;font-size:14px;border-bottom:1px solid #dfe7e2">Откуда берутся данные</th><th scope="col" style="padding:14px 16px;text-align:left;font-size:14px;border-bottom:1px solid #dfe7e2">Влияние возвратов и выкупа</th><th scope="col" style="padding:14px 16px;text-align:left;font-size:14px;border-bottom:1px solid #dfe7e2">Решение команды</th></tr></thead><tbody><tr><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#101a15;border-bottom:1px solid #eef2f0">Выручка реализации</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">API подключённого кабинета</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Учитываются только фактически выкупленные единицы</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Проверка реальной цены продажи после акций</td></tr><tr><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#101a15;border-bottom:1px solid #eef2f0">Комиссия и эквайринг</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Удержания площадки по категории и схеме</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Растут пропорционально розничной цене</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Выбор схемы FBO/FBS и контроль категории</td></tr><tr><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#101a15;border-bottom:1px solid #eef2f0">Логистика и возвраты</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Начисления доставки и обратной логистики</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">При низком выкупе расход на 1 продажу кратно растёт</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Оптимизация габаритов упаковки и размерной сетки</td></tr><tr><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#101a15;border-bottom:1px solid #eef2f0">Хранение и приёмка</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Складские удержания маркетплейса</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Затоваривание размывает маржу медленных SKU</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Расчистка неликвида группы C и точный объём отгрузки</td></tr><tr><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#101a15;border-bottom:1px solid #eef2f0">Реклама на единицу</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Расходы продвижения в пересчёте на SKU</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Высокий ДРР при низком выкупе уводит заказ в минус</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Сверка ДРР с маржинальностью до запуска бустинга</td></tr><tr><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#101a15;border-bottom:1px solid #eef2f0">Себестоимость и налог</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Данные партии и налоговый режим продавца</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Брак партии повышает себестоимость годной штуки</td><td style="padding:14px 16px;font-size:14px;line-height:1.6;color:#53635b;border-bottom:1px solid #eef2f0">Актуализация закупочных цен перед входом в акции</td></tr></tbody></table></div></section>
+        
+        <section aria-label="Частые вопросы" style="padding-top:42px"><h2 style="margin:0;font-size:clamp(30px,4vw,44px);letter-spacing:-.04em">Частые вопросы</h2><div style="display:grid;gap:12px;margin-top:24px"><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Что такое юнит-экономика на маркетплейсе?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Это расчёт прибыли на одну единицу товара: из цены продажи вычитаются комиссия площадки, логистика, хранение, себестоимость, реклама и прочие расходы. Такой расчёт показывает, зарабатывает ли товар, даже когда общий оборот магазина растёт.</p></article><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Откуда Sellico берёт данные для расчёта?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Из подключённых по API кабинетов Wildberries, Ozon и Яндекс Маркета — в том объёме, который отдаёт площадка. Себестоимость и дополнительные расходы задаёт продавец.</p></article><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Можно ли считать экономику сразу по нескольким магазинам?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Да, магазины разных площадок попадают в общую модель данных. Количество API-интеграций определяется тарифом: от 1 на «Старте» до договорного количества на Enterprise.</p></article><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Нужно ли переносить свои таблицы?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Нет. Данные подтягиваются из кабинетов после подключения, время первой загрузки зависит от объёма истории и доступности данных площадки.</p></article></div></section>
+        <section aria-label="Смежные страницы" style="padding-top:42px"><h2 style="margin:0;font-size:24px">Смотрите также</h2><ul style="margin:16px 0 0;padding-left:20px;line-height:1.9"><li><a href="/compare/excel/" style="color:#11543f;font-weight:600">Sellico или Excel и Google Таблицы</a></li><li><a href="/articles/wildberries-unit-economics/" style="color:#11543f;font-weight:600">Как посчитать юнит-экономику на Wildberries</a></li><li><a href="/calculators/break-even/" style="color:#11543f;font-weight:600">Калькулятор точки безубыточности</a></li><li><a href="/calculators/unit-economics/" style="color:#11543f;font-weight:600">Калькулятор юнит-экономики</a></li><li><a href="/supply-planning/" style="color:#11543f;font-weight:600">Остатки и поставки</a></li><li><a href="/advertising/" style="color:#11543f;font-weight:600">Реклама и цены</a></li></ul></section>
+        <section aria-labelledby="editorial-info-title" class="author-bio" style="margin-top:42px;border:1px solid #dfe7e2;border-radius:22px;background:white;padding:26px"><p style="margin:0;color:#177357;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Редакционная информация</p><h2 id="editorial-info-title" style="margin:10px 0 0;font-size:25px">Проверено по первичным источникам</h2><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Автор: <a href="https://sellico.ru/authors/danil-zubarev/" rel="author" style="color:#11543f;font-weight:700">Данил Зубарев</a> · Обновлено: <time datetime="2026-11-25">2026-11-25</time> · <a href="https://sellico.ru/methodology/" style="color:#11543f;font-weight:700">Методология</a></p><h3 style="margin:22px 0 0;font-size:17px">Источники</h3><ul style="margin:10px 0 0;padding-left:20px;line-height:1.8"><li><a href="https://seller.wildberries.ru/instructions/ru/kz/material/unit-economy-report" style="color:#11543f;font-weight:600">Отчёт «Юнит-экономика»</a> — Wildberries</li><li><a href="https://seller.wildberries.ru/instructions/ru/ru/material/income-and-expenses-report" style="color:#11543f;font-weight:600">Отчёт «Доходы и расходы»</a> — Wildberries</li><li><a href="https://docs.ozon.ru/api/seller/" style="color:#11543f;font-weight:600">Документация Seller API</a> — Ozon</li><li><a href="https://www.nalog.gov.ru/rn77/taxation/taxes/usn/" style="color:#11543f;font-weight:600">Упрощённая система налогообложения</a> — ФНС России</li></ul></section>
+        <section style="margin-top:42px;border-radius:24px;background:#0b6b4d;padding:32px;color:white"><h2 style="margin:0;font-size:30px">Проверьте Sellico на данных своего магазина</h2><p style="max-width:700px;margin:14px 0 0;color:rgba(255,255,255,.8);line-height:1.7">Подключите API магазина и дождитесь загрузки истории. Пробный период — 3 дня с создания пространства, включая загрузку данных, без карты.</p><p style="margin:22px 0 0"><a href="https://sellico.ru/register" style="display:inline-block;border-radius:12px;background:#c8f44d;padding:14px 20px;color:#123525;font-weight:700;text-decoration:none">Начать бесплатно</a></p></section>
+        
+    <footer style="margin-top:64px;border-top:1px solid #dfe7e2;padding-top:26px;color:#53635b;font-size:13px;line-height:1.6">
+      <nav aria-label="Разделы сайта" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-bottom:26px">
+        
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Продукт</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/features/" style="color:#11543f">Возможности</a></li><li style="margin-bottom:6px"><a href="/analytics-marketplaces/" style="color:#11543f">Аналитика маркетплейсов</a></li><li style="margin-bottom:6px"><a href="/unit-economics/" style="color:#11543f">Юнит-экономика</a></li><li style="margin-bottom:6px"><a href="/supply-planning/" style="color:#11543f">Остатки и поставки</a></li><li style="margin-bottom:6px"><a href="/seo-cards/" style="color:#11543f">SEO карточек</a></li><li style="margin-bottom:6px"><a href="/advertising/" style="color:#11543f">Реклама и цены</a></li><li style="margin-bottom:6px"><a href="/reviews/" style="color:#11543f">Отзывы и заявки</a></li><li style="margin-bottom:6px"><a href="/team/" style="color:#11543f">Команда и задачи</a></li><li style="margin-bottom:6px"><a href="/pricing/" style="color:#11543f">Тарифы</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Площадки</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/marketplaces/" style="color:#11543f">Маркетплейсы</a></li><li style="margin-bottom:6px"><a href="/wildberries/" style="color:#11543f">Wildberries</a></li><li style="margin-bottom:6px"><a href="/ozon/" style="color:#11543f">Ozon</a></li><li style="margin-bottom:6px"><a href="/yandex-market/" style="color:#11543f">Яндекс Маркет</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Сравнения</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/compare/" style="color:#11543f">Сравнения</a></li><li style="margin-bottom:6px"><a href="/compare/cabinets/" style="color:#11543f">Sellico или кабинеты площадок</a></li><li style="margin-bottom:6px"><a href="/compare/excel/" style="color:#11543f">Sellico или Excel</a></li><li style="margin-bottom:6px"><a href="/compare/external-analytics/" style="color:#11543f">Внутренняя и внешняя аналитика</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Инструменты</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/calculators/" style="color:#11543f">Калькуляторы</a></li><li style="margin-bottom:6px"><a href="/calculators/unit-economics/" style="color:#11543f">Калькулятор юнит-экономики</a></li><li style="margin-bottom:6px"><a href="/calculators/margin/" style="color:#11543f">Калькулятор маржинальности</a></li><li style="margin-bottom:6px"><a href="/calculators/cost-price/" style="color:#11543f">Калькулятор себестоимости</a></li><li style="margin-bottom:6px"><a href="/calculators/roi/" style="color:#11543f">Калькулятор ROI</a></li><li style="margin-bottom:6px"><a href="/calculators/abc-xyz/" style="color:#11543f">ABC- и XYZ-анализ</a></li><li style="margin-bottom:6px"><a href="/calculators/wildberries-logistics/" style="color:#11543f">Логистика Wildberries</a></li><li style="margin-bottom:6px"><a href="/calculators/turnover/" style="color:#11543f">Калькулятор оборачиваемости</a></li><li style="margin-bottom:6px"><a href="/calculators/drr/" style="color:#11543f">Калькулятор ДРР</a></li><li style="margin-bottom:6px"><a href="/calculators/break-even/" style="color:#11543f">Калькулятор точки безубыточности</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Справочник</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/glossary/" style="color:#11543f">Глоссарий</a></li><li style="margin-bottom:6px"><a href="/glossary/drr/" style="color:#11543f">ДРР</a></li><li style="margin-bottom:6px"><a href="/glossary/turnover/" style="color:#11543f">Оборачиваемость</a></li><li style="margin-bottom:6px"><a href="/glossary/margin/" style="color:#11543f">Маржинальность</a></li><li style="margin-bottom:6px"><a href="/glossary/abc-analysis/" style="color:#11543f">ABC-анализ</a></li><li style="margin-bottom:6px"><a href="/glossary/fbo-fbs/" style="color:#11543f">FBO и FBS</a></li><li style="margin-bottom:6px"><a href="/glossary/buyout-rate/" style="color:#11543f">Процент выкупа</a></li><li style="margin-bottom:6px"><a href="/glossary/roi/" style="color:#11543f">ROI и ROMI</a></li><li style="margin-bottom:6px"><a href="/glossary/conversion/" style="color:#11543f">Конверсия карточки</a></li><li style="margin-bottom:6px"><a href="/glossary/cost-price/" style="color:#11543f">Себестоимость</a></li><li style="margin-bottom:6px"><a href="/glossary/xyz-analysis/" style="color:#11543f">XYZ-анализ</a></li><li style="margin-bottom:6px"><a href="/glossary/safety-stock/" style="color:#11543f">Страховой запас</a></li><li style="margin-bottom:6px"><a href="/glossary/break-even/" style="color:#11543f">Точка безубыточности</a></li><li style="margin-bottom:6px"><a href="/glossary/cpm-cpc-cpo/" style="color:#11543f">CPM, CPC и CPO</a></li><li style="margin-bottom:6px"><a href="/glossary/lost-sales/" style="color:#11543f">Упущенная выручка</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Статьи</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/articles/" style="color:#11543f">Статьи</a></li><li style="margin-bottom:6px"><a href="/articles/platform-economy-law/" style="color:#11543f">Закон о платформенной экономике</a></li><li style="margin-bottom:6px"><a href="/articles/reduce-drr/" style="color:#11543f">Как снизить ДРР</a></li><li style="margin-bottom:6px"><a href="/articles/wildberries-supply/" style="color:#11543f">Расчёт поставки на Wildberries</a></li><li style="margin-bottom:6px"><a href="/articles/wildberries-unit-economics/" style="color:#11543f">Юнит-экономика на Wildberries</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Компания</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/about/" style="color:#11543f">О Sellico</a></li><li style="margin-bottom:6px"><a href="/authors/danil-zubarev/" style="color:#11543f">Разработчик Sellico</a></li><li style="margin-bottom:6px"><a href="/cases/" style="color:#11543f">Практические сценарии</a></li><li style="margin-bottom:6px"><a href="/methodology/" style="color:#11543f">Методология</a></li><li style="margin-bottom:6px"><a href="/contacts/" style="color:#11543f">Контакты</a></li>
+                </ul>
+              </div>
+      </nav>
+      <p>© 2026 Sellico · ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ · ИНН 644154992160 · <a href="mailto:hello@sellico.ru" style="color:#11543f">hello@sellico.ru</a> · <a href="https://t.me/sellico" style="color:#11543f">Telegram</a></p>
+      <p><a href="/privacy/" style="color:#11543f">Политика обработки персональных данных</a> · <a href="/personal-data-consent/" style="color:#11543f">Согласие на обработку данных</a></p>
+    </footer>
+      </div>
+    </main></div>
+  </body>
+</html>

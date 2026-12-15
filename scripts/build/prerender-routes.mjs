@@ -1,3 +1,6 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { runnerImport } from 'vite';
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -118,12 +121,7 @@ function staticFooter() {
     </footer>`;
 }
 
-function buildLandingFallback() {
-  const heroBenefits = [
-    'Видите прибыль по каждому товару',
-    'Контролируете остатки и поставки',
-    'Работаете вместе с командой',
-  ];
+function buildLandingFallback(cover) {
   const heroFacts = [
     ['3 маркетплейса', 'Wildberries, Ozon, Яндекс Маркет'],
     ['Прибыль по SKU', 'Выручка, расходы, себестоимость'],
@@ -244,21 +242,10 @@ function buildLandingFallback() {
 
   return `
     ${staticSkipLink()}
-    <main id="main-content" style="${pageStyles}">
-      <div style="${containerStyles}">
+    <main id="main-content" class="flight">
+      ${cover}
+      <div style="${containerStyles};padding:32px 24px 72px">
         ${staticHeader()}
-        <style>.fallback-hero{display:grid;grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr);align-items:center;gap:4.1%;padding:48px 0;color:#19282e}.fallback-hero img{display:block;width:100%;max-width:100%;height:auto;border-radius:20px}.fallback-hero h1{margin:0;font-size:clamp(32px,4.6vw,74px);font-weight:700;line-height:1.08;letter-spacing:-.052em}@media(max-width:1023px){.fallback-hero{grid-template-columns:1fr;gap:32px;padding:32px 0}.fallback-hero img{grid-row:2}.fallback-hero h1{font-size:clamp(32px,6.5vw,56px)}}</style>
-        <section class="fallback-hero">
-          <img src="/assets/hero/2026-10-19/01-profit.webp" srcset="/assets/hero/2026-10-19/01-profit-640.webp 640w, /assets/hero/2026-10-19/01-profit-960.webp 960w, /assets/hero/2026-10-19/01-profit.webp 1254w" sizes="(max-width: 1023px) calc(100vw - 48px), 46vw" width="1254" height="1254" alt="Прибыль по SKU. Все расходы рядом: комиссии, реклама и себестоимость." fetchpriority="high" style="display:block;width:100%;max-width:100%;height:auto;border-radius:20px">
-          <div>
-            <h1>Система управления бизнесом на маркетплейсах</h1>
-            <p style="margin:24px 0 0;color:#56655e;font-size:16px;line-height:1.7">Продавайте на Wildberries, Ozon и Яндекс Маркете. Sellico соберёт прибыль, остатки, рекламу и задачи команды в одну понятную картину.</p>
-            <p style="margin:24px 0 0"><a href="https://sellico.ru/register" style="display:inline-block;border-radius:10px;background:#087f5e;padding:16px 22px;color:white;font-size:19px;font-weight:600;text-decoration:none">Попробовать бесплатно</a></p>
-            <p style="margin:16px 0 0;color:#56655e;font-size:13px;line-height:1.6">3 дня бесплатно · Без карты · С создания пространства, включая загрузку истории.</p>
-            <ul style="margin:20px 0 0;padding-left:20px;color:#30453b;line-height:1.7">${heroBenefits.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
-          </div>
-        </section>
-
         <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 28px;padding:0;list-style:none">
           ${heroFacts.map(([title, desc]) => `<li style="border-radius:16px;background:#eaf6f1;padding:18px"><strong style="display:block;font-size:18px;color:#101a15">${escapeHtml(title)}</strong><span style="display:block;margin-top:6px;color:#53635b;font-size:14px">${escapeHtml(desc)}</span></li>`).join('')}
         </ul>
@@ -916,14 +903,22 @@ function withChunkPreload(html, preload) {
   return preload ? html.replace('</head>', `${preload}</head>`) : html;
 }
 
-// Встроенный постер виден до ответа API и находится в статическом fallback.
-// Ранний preload ускоряет его первый показ; загруженные баннеры запрашивает HeroBanner.
-const heroBannerPreload = '<link rel="preload" as="image" type="image/webp" imagesrcset="/assets/hero/2026-10-19/01-profit-640.webp 640w, /assets/hero/2026-10-19/01-profit-960.webp 960w, /assets/hero/2026-10-19/01-profit.webp 1254w" imagesizes="(max-width: 1023px) calc(100vw - 48px), 46vw" fetchpriority="high" />\n  ';
+// Use the React cover and the same split stylesheet before the main chunk loads.
+const { module: { Hero } } = await runnerImport('./src/components/sections/landing/Hero.tsx', {
+  configFile: false,
+  resolve: { alias: { '@': join(process.cwd(), 'src') } },
+  oxc: { jsx: { runtime: 'automatic' } },
+});
+const cover = renderToStaticMarkup(createElement(Hero));
 
 // Контент детальной страницы — отдельный JSON-чанк, который SeoContentPage запрашивает только
 // после собственной загрузки. modulepreload по манифесту Vite убирает этот последовательный шаг.
 const manifestPath = join('dist', '.vite', 'manifest.json');
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+
+const landingStyles = (manifest['src/components/sections/XwayInspiredLanding.tsx']?.css ?? [])
+  .map(file => `<link rel="stylesheet" crossorigin href="/${file}" />`)
+  .join('\n  ');
 
 function contentPreload(route) {
   const slugs = route.kind === 'marketplaces' ? ['wildberries', 'ozon', 'yandex-market'] : [route.path];
@@ -945,7 +940,7 @@ function heroPreload(route) {
 
 await writeFile(
   indexPath,
-  injectRoot(withChunkPreload(baseHtml, landingPreload + heroBannerPreload), buildLandingFallback()),
+  injectRoot(withChunkPreload(baseHtml, landingPreload + landingStyles), buildLandingFallback(cover)),
 );
 
 for (const route of routes) {

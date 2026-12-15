@@ -1,27 +1,49 @@
-import { AiSection } from './landing/AiSection';
+import { useEffect, useRef } from 'react';
+import { CookieBanner } from '@/components/shared/CookieBanner';
 import { CasesSection } from './landing/CasesSection';
 import { DemoSection } from './landing/DemoSection';
-import { FunnelSection } from './landing/FunnelSection';
+import { FlightNav } from './landing/FlightNav';
+import { FlightStory } from './landing/FlightStory';
 import { HelpAndStartSection } from './landing/HelpAndStartSection';
-import { Hero } from './landing/Hero';
 import { HomeDirectAnswer } from './landing/HomeDirectAnswer';
-import { MarketplaceBanners } from './landing/MarketplaceBanners';
 import { PricingSection } from './landing/PricingSection';
 import { VideoSection } from './landing/VideoSection';
+import '@/styles/flight.css';
 
 export function XwayInspiredLanding() {
+  const overview = useRef<HTMLDialogElement>(null);
+
+  function openOverview() {
+    const dialog = overview.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    void dialog.querySelector('video')?.play().catch(() => {
+      // Native controls remain available if the browser blocks playback.
+    });
+  }
+
+  useEffect(() => {
+    const checkVideoLink = () => {
+      if (location.hash === '#video') openOverview();
+    };
+    checkVideoLink();
+    window.addEventListener('hashchange', checkVideoLink);
+    return () => window.removeEventListener('hashchange', checkVideoLink);
+  }, []);
+
   return (
-    <main id="main-content" tabIndex={-1} className="overflow-hidden bg-white text-ink-950 outline-none">
-      <Hero />
-      <HomeDirectAnswer />
-      <VideoSection />
-      <AiSection />
-      <FunnelSection />
-      <DemoSection />
-      <MarketplaceBanners />
-      <CasesSection />
-      <PricingSection />
-      <HelpAndStartSection />
+    <main id="main-content" tabIndex={-1} className="flight outline-none">
+      <FlightNav />
+      <FlightStory onOverview={openOverview} />
+      <div className="flight-content">
+        <DemoSection onOverview={openOverview} />
+        <HomeDirectAnswer />
+        <CasesSection />
+        <PricingSection />
+        <HelpAndStartSection />
+      </div>
+      <VideoSection dialogRef={overview} />
+      <CookieBanner compact />
     </main>
   );
 }

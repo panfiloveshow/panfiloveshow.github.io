@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "sellico-public",
+      "type": "skill-md",
+      "description": "Найти публичные сведения Sellico, тарифы и калькуляторы маркетплейсов.",
+      "url": "https://sellico.ru/.well-known/agent-skills/sellico-public/SKILL.md",
+      "digest": "sha256:3f082dfae2d2550cab0213aeafe847d51f1974c20dfa4f6c371a898123c82977"
+    }
+  ]
+}

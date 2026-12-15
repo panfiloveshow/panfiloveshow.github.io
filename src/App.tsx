@@ -53,9 +53,6 @@ class PageErrorBoundary extends Component<{ children: ReactNode }, { hasError: b
   }
 }
 
-const ScrollProgress = lazy(() =>
-  import('@/components/primitives/ScrollProgress').then((module) => ({ default: module.ScrollProgress })),
-);
 const XwayInspiredLanding = lazy(() =>
   import('@/components/sections/XwayInspiredLanding').then((module) => ({
     default: module.XwayInspiredLanding,
@@ -140,12 +137,7 @@ export default function App() {
       >
         Перейти к основному содержанию
       </a>
-      {!legalPage && !seoPage && !notFound && (
-        <Suspense fallback={null}>
-          <ScrollProgress />
-        </Suspense>
-      )}
-      <Header />
+      {(legalPage || seoPage || notFound) && <Header />}
       {/* Страницы без Suspense намеренно: первый рендер идёт в startTransition (main.tsx),
           и до загрузки чанка на экране остаётся пререндер, а не пустой main или лоадер. */}
       <PageErrorBoundary>
@@ -159,10 +151,12 @@ export default function App() {
           <XwayInspiredLanding />
         )}
       </PageErrorBoundary>
-      <Footer />
-      <Suspense fallback={null}>
-        <CookieBanner />
-      </Suspense>
+      <Footer home={path === '/'} />
+      {path !== '/' && (
+        <Suspense fallback={null}>
+          <CookieBanner />
+        </Suspense>
+      )}
     </div>
   );
 }

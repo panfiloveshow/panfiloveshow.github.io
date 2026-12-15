@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="api-catalog" href="/.well-known/api-catalog" />
+    <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json" />
+    <link rel="service-doc" type="text/markdown" href="/agents.md" />
+    <link rel="llms" type="text/plain" href="/llms.txt" />
+    <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json" />
+    <link rel="mcp-server-card" type="application/json" href="/.well-known/mcp/server-card.json" />
+    <link rel="agent-card" type="application/json" href="/.well-known/agent-card.json" />
+    <link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico?v=20260724-2" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/logo.svg?v=20260724-2" />
+    <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png?v=20260724-2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0A0E14" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+
+    <title>Как снизить ДРР на Wildberries и Ozon без потери продаж</title>
+    <meta name="description" content="Как снизить ДРР на маркетплейсе: предел ДРР от маржи, поправка на выкуп, связь с CPC и конверсией, чистка запросов и ставок." />
+    <meta name="keywords" content="Sellico, маркетплейсы, Wildberries, Ozon, Яндекс Маркет, аналитика продаж, юнит-экономика, планирование поставок, SEO карточек, управление остатками" />
+    <meta name="author" content="Данил Зубарев" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="google-site-verification" content="4yDy4WRXqhh5gGJ3R5Z3hZYdcHggOGySa7UnyT2J-mI" />
+    <meta name="yandex-verification" content="35347d31fd8c3be8" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Sellico" />
+    <meta property="og:url" content="https://sellico.ru/articles/reduce-drr/" />
+    <meta property="og:title" content="Как снизить ДРР на Wildberries и Ozon без потери продаж" />
+    <meta property="og:description" content="Как снизить ДРР на маркетплейсе: предел ДРР от маржи, поправка на выкуп, связь с CPC и конверсией, чистка запросов и ставок." />
+    <meta property="og:image" content="https://sellico.ru/assets/articles/reduce-drr.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ноутбук с графиками аналитики на стеклянном столе" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Как снизить ДРР на Wildberries и Ozon без потери продаж" />
+    <meta name="twitter:description" content="Как снизить ДРР на маркетплейсе: предел ДРР от маржи, поправка на выкуп, связь с CPC и конверсией, чистка запросов и ставок." />
+    <meta name="twitter:image" content="https://sellico.ru/assets/articles/reduce-drr.jpg" />
+
+    <link rel="canonical" href="https://sellico.ru/articles/reduce-drr/" />
+    <script src="/robots-guard.js" defer></script>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sellico.ru/#organization","name":"Sellico","legalName":"ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ","alternateName":"Sellico — операционная система для продавцов маркетплейсов","url":"https://sellico.ru/","disambiguatingDescription":"Sellico на домене sellico.ru — российская программа для ЭВМ (свидетельство Роспатента № 2026686895, ИП Зубарев Д.В., ИНН 644154992160) для управления магазинами на Wildberries, Ozon и Яндекс Маркете; не связана с зарубежным сайтом sellico.com.","logo":"https://sellico.ru/logo.svg","email":"hello@sellico.ru","identifier":[{"@type":"PropertyValue","propertyID":"ИНН","value":"644154992160"},{"@type":"PropertyValue","propertyID":"Свидетельство Роспатента на программу для ЭВМ","value":"2026686895"}],"areaServed":{"@type":"Country","name":"Россия"},"address":{"@type":"PostalAddress","streetAddress":"ул. Светлоярская, 38, 73","addressLocality":"Нижний Новгород","addressRegion":"Нижегородская область","postalCode":"603096","addressCountry":"RU"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hello@sellico.ru","url":"https://sellico.ru/contacts/","availableLanguage":["ru"]},"sameAs":["https://t.me/sellico"],"knowsAbout":["аналитика маркетплейсов","юнит-экономика маркетплейсов","управление остатками","планирование поставок","SEO карточек товаров"]},{"@type":"Person","@id":"https://sellico.ru/authors/danil-zubarev/#person","name":"Данил Зубарев","givenName":"Данил","familyName":"Зубарев","url":"https://sellico.ru/authors/danil-zubarev/","image":"https://sellico.ru/assets/authors/danil-zubarev.jpg","jobTitle":"Разработчик Sellico","email":"hello@sellico.ru","sameAs":["https://t.me/sellico"],"affiliation":{"@id":"https://sellico.ru/#organization"},"worksFor":{"@id":"https://sellico.ru/#organization"},"knowsAbout":["аналитика маркетплейсов","юнит-экономика маркетплейсов","управление остатками","планирование поставок","SEO карточек товаров"]},{"@type":"WebSite","@id":"https://sellico.ru/#website","url":"https://sellico.ru/","name":"Sellico","alternateName":"Sellico для продавцов маркетплейсов","inLanguage":"ru-RU","publisher":{"@id":"https://sellico.ru/#organization"}},{"@type":"WebPage","@id":"https://sellico.ru/articles/reduce-drr/#webpage","url":"https://sellico.ru/articles/reduce-drr/","name":"Как снизить ДРР на маркетплейсе и не потерять продажи","description":"Как снизить ДРР на маркетплейсе: предел ДРР от маржи, поправка на выкуп, связь с CPC и конверсией, чистка запросов и ставок.","abstract":"ДРР равен стоимости клика, делённой на произведение конверсии из клика в заказ и цены: ДРР = CPC / (конверсия × цена). Снизить его можно четырьмя путями — удешевить клик, поднять конверсию карточки, увеличить чек или убрать расходы, которые не приводят к заказам. Начинать стоит с отключения неконвертирующих запросов и работы с карточкой, а не с резкого снижения ставок.","speakable":{"@type":"SpeakableSpecification","cssSelector":["[data-direct-answer]"]},"inLanguage":"ru-RU","dateModified":"2026-11-25T00:00:00+03:00","lastReviewed":"2026-11-25","publisher":{"@id":"https://sellico.ru/#organization"},"isPartOf":{"@id":"https://sellico.ru/#website"},"breadcrumb":{"@id":"https://sellico.ru/articles/reduce-drr/#breadcrumb"},"author":{"@id":"https://sellico.ru/authors/danil-zubarev/#person"},"citation":[{"@type":"CreativeWork","name":"Статистика и управление продвижением","url":"https://seller.wildberries.ru/instructions/ru/ru/material/statistics-and-promotion-management","publisher":{"@type":"Organization","@id":"https://wildberries.ru/#organization","name":"Wildberries","url":"https://wildberries.ru/"}},{"@type":"CreativeWork","name":"Что такое ДРР на Ozon и как её считать","url":"https://seller.ozon.ru/media/boost/chto-takoe-drr-na-ozon/","publisher":{"@type":"Organization","@id":"https://ozon.ru/#organization","name":"Ozon","url":"https://ozon.ru/"}},{"@type":"CreativeWork","name":"Отчёт «Юнит-экономика»","url":"https://seller.wildberries.ru/instructions/ru/kz/material/unit-economy-report","publisher":{"@type":"Organization","@id":"https://wildberries.ru/#organization","name":"Wildberries","url":"https://wildberries.ru/"}}],"publishingPrinciples":"https://sellico.ru/methodology/","mainEntity":{"@id":"https://sellico.ru/articles/reduce-drr/#article"},"hasPart":[{"@id":"https://sellico.ru/articles/reduce-drr/#faq"}]},{"@type":"BreadcrumbList","@id":"https://sellico.ru/articles/reduce-drr/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://sellico.ru/"},{"@type":"ListItem","position":2,"name":"Статьи","item":"https://sellico.ru/articles/"},{"@type":"ListItem","position":3,"name":"Как снизить ДРР","item":"https://sellico.ru/articles/reduce-drr/"}]},{"@type":"Article","@id":"https://sellico.ru/articles/reduce-drr/#article","headline":"Как снизить ДРР на маркетплейсе и не потерять продажи","description":"Как снизить ДРР на маркетплейсе: предел ДРР от маржи, поправка на выкуп, связь с CPC и конверсией, чистка запросов и ставок.","image":"https://sellico.ru/assets/articles/reduce-drr.jpg","inLanguage":"ru-RU","datePublished":"2026-09-28T00:00:00+03:00","dateModified":"2026-11-25T00:00:00+03:00","author":{"@id":"https://sellico.ru/authors/danil-zubarev/#person"},"publisher":{"@id":"https://sellico.ru/#organization"},"mainEntityOfPage":{"@id":"https://sellico.ru/articles/reduce-drr/#webpage"},"speakable":{"@type":"SpeakableSpecification","cssSelector":["[data-direct-answer]"]}},{"@type":"FAQPage","@id":"https://sellico.ru/articles/reduce-drr/#faq","mainEntity":[{"@type":"Question","name":"Какой ДРР нормальный для Wildberries?","acceptedAnswer":{"@type":"Answer","text":"Тот, что ниже маржинальности товара до рекламы — с запасом на прибыль, которую вы хотите получить. Для товара с маржинальностью 30% до рекламы ДРР 10% — комфортно, 25% — почти ноль. Средние цифры по рынку не подходят: у разных категорий разная экономика."}},{"@type":"Question","name":"Почему ДРР в рекламном кабинете ниже, чем в моём расчёте?","acceptedAnswer":{"@type":"Answer","text":"Кабинет считает долю затрат от суммы заказов, а деньги приносят выкупленные товары. На Wildberries в заказы кампании также входят ассоциированные конверсии. Разделите ДРР кабинета на долю выкупа — получите долю рекламы в реальной выручке."}},{"@type":"Question","name":"Что эффективнее для снижения ДРР — ставка или карточка?","acceptedAnswer":{"@type":"Answer","text":"Быстрее всего работает исключение запросов без заказов. Снижение ставки удешевляет трафик, но может срезать показы. Работа с карточкой дольше, зато поднимает конверсию и рекламного, и органического трафика."}},{"@type":"Question","name":"Можно ли снизить ДРР, не теряя продаж?","acceptedAnswer":{"@type":"Answer","text":"Да, если убирать расходы, которые не приводят к заказам, и поднимать конверсию. Выключение выгодных кампаний тоже снижает ДРР — но вместе с прибылью."}}]}]}</script>
+    <script type="module" crossorigin src="/assets/index-B_i1YFuu.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-DoHqwKmD.js">
+    <link rel="modulepreload" crossorigin href="/assets/icons-eBdSWpx_.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-DJ-q_FAH.js">
+    <link rel="modulepreload" crossorigin href="/assets/motion-D5nbESvT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BLZ1JIPz.css">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/inter-latin-wght-normal-Dx4kXJAl.woff2" />
+  <link rel="modulepreload" crossorigin href="/assets/SeoContentPage-DpQsB5oJ.js" />
+  <link rel="modulepreload" crossorigin href="/assets/reduce-drr-BimLwRk-.js" />
+    <link rel="alternate" type="text/markdown" href="/articles/reduce-drr/index.md" />
+</head>
+  <body class="antialiased">
+    <div id="root">
+    <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Перейти к основному содержанию</a>
+    <main id="main-content" style="min-height:100vh;background:#f4f8f6;padding:104px 24px 72px;font-family:Inter,system-ui,sans-serif;color:#101a15">
+      <div style="max-width:1180px;margin:0 auto">
+        
+    <header style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+      <a href="/" style="display:flex;align-items:center;gap:10px;color:#101a15;font-weight:800;text-decoration:none">
+        <img src="/logo.svg" alt="" aria-hidden="true" width="30" height="30"><span>sellico</span>
+      </a>
+      <nav aria-label="Основная навигация" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px;font-size:14px">
+        <a href="/features/" style="color:#11543f">Возможности</a>
+        <a href="/marketplaces/" style="color:#11543f">Маркетплейсы</a>
+        <a href="/compare/" style="color:#11543f">Сравнения</a>
+        <a href="/pricing/" style="color:#11543f">Тарифы</a>
+        <a href="/articles/" style="color:#11543f">Статьи</a>
+        <a href="https://sellico.ru/login" style="color:#11543f">Войти</a>
+        <a href="https://sellico.ru/register" style="color:#11543f;font-weight:700">Попробовать</a>
+      </nav>
+    </header>
+        <section style="border-radius:28px;background:#0d4d35;padding:clamp(32px,6vw,68px);color:white">
+          <nav aria-label="Хлебные крошки" style="font-size:13px;color:rgba(255,255,255,.75)"><a href="/" style="color:white">Главная</a> / <a href="/articles/" style="color:white">Статьи</a> / Как снизить ДРР</nav>
+          
+          <p style="margin:34px 0 0;color:#b8efd8;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Как снизить ДРР</p>
+          <h1 style="max-width:920px;margin:18px 0 0;font-size:clamp(38px,6vw,70px);line-height:1;letter-spacing:-.052em">Как снизить ДРР на маркетплейсе и не потерять продажи</h1>
+          <p style="max-width:790px;margin:24px 0 0;color:rgba(255,255,255,.8);font-size:18px;line-height:1.7">Высокий ДРР — не диагноз, а симптом: реклама может быть дорогой из-за ставки, из-за слабой карточки, из-за низкого выкупа или из-за того, что рекламируется не тот товар. Ниже — как посчитать, какой ДРР допустим именно для вашего товара, на какие множители он раскладывается и какой рычаг двигать первым.</p>
+          
+        </section>
+        
+        <figure style="max-width:896px;margin:28px 0 0"><img src="/assets/articles/reduce-drr-1600.webp" srcset="/assets/articles/reduce-drr-800.webp 800w, /assets/articles/reduce-drr-1600.webp 1600w" sizes="(min-width: 1024px) 896px, calc(100vw - 40px)" width="1600" height="840" alt="Ноутбук с графиками аналитики на стеклянном столе" fetchpriority="high" style="display:block;width:100%;height:auto;border-radius:26px"><figcaption style="margin-top:10px;font-size:12px;color:#53635b">Фото: <a href="https://unsplash.com/photos/laptop-computer-on-glass-top-table-hpjSkU2UYSU" rel="noreferrer nofollow" style="color:#11543f">Carlos Muza</a>, Unsplash</figcaption></figure>
+        <section data-direct-answer aria-labelledby="fallback-direct-answer-title" style="padding:38px 0;border-bottom:1px solid #dfe7e2"><p style="margin:0;color:#177357;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Короткий ответ</p><h2 id="fallback-direct-answer-title" style="max-width:900px;margin:14px 0 0;font-size:clamp(28px,4vw,42px);letter-spacing:-.04em">Как снизить ДРР на маркетплейсе?</h2><p style="max-width:900px;margin:18px 0 0;color:#53635b;font-size:17px;line-height:1.75">ДРР равен стоимости клика, делённой на произведение конверсии из клика в заказ и цены: ДРР = CPC / (конверсия × цена). Снизить его можно четырьмя путями — удешевить клик, поднять конверсию карточки, увеличить чек или убрать расходы, которые не приводят к заказам. Начинать стоит с отключения неконвертирующих запросов и работы с карточкой, а не с резкого снижения ставок.</p><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:24px 0 0;padding:0;border-top:1px solid #dfe7e2;list-style:none"><li style="padding:16px 18px 16px 0;border-bottom:1px solid #dfe7e2;color:#30453b;line-height:1.55">ДРР = CPC / (конверсия × цена)</li><li style="padding:16px 18px 16px 0;border-bottom:1px solid #dfe7e2;color:#30453b;line-height:1.55">Сначала — запросы без заказов</li><li style="padding:16px 18px 16px 0;border-bottom:1px solid #dfe7e2;color:#30453b;line-height:1.55">Затем — карточка, цена и ставка</li></ul></section>
+        
+        <nav aria-label="Содержание" style="padding-top:38px"><p style="margin:0;color:#177357;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Содержание</p><ol style="margin:14px 0 0;padding-left:20px;line-height:1.9"><li><a href="#section-1" style="color:#11543f">Сначала посчитайте допустимый ДРР</a></li><li><a href="#section-2" style="color:#11543f">Проверьте, от чего посчитан ДРР</a></li><li><a href="#section-3" style="color:#11543f">Разложите ДРР на множители</a></li><li><a href="#section-4" style="color:#11543f">Рычаг 1. Уберите расходы без заказов</a></li><li><a href="#section-5" style="color:#11543f">Рычаг 2. Поднимите кликабельность и конверсию</a></li><li><a href="#section-6" style="color:#11543f">Рычаг 3. Считайте ставку от допустимой цены заказа</a></li><li><a href="#section-7" style="color:#11543f">Рычаг 4. Средний чек и цена</a></li><li><a href="#section-8" style="color:#11543f">Рычаг 5. Рекламируйте то, что зарабатывает</a></li><li><a href="#section-9" style="color:#11543f">Как понять, что ДРР снизили правильно</a></li><li><a href="#section-10" style="color:#11543f">Где смотреть ДРР вместе с прибылью</a></li></ol></nav>
+        <section aria-label="Как снизить ДРР" style="display:grid;grid-template-columns:1fr;gap:14px;padding-top:42px">
+          
+                <article id="section-1" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Сначала посчитайте допустимый ДРР</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Нормального ДРР «для всех» не существует: предел задаёт маржинальность товара до рекламы — доля цены, которая остаётся после комиссии, логистики, хранения, себестоимости и налога. Если она 30%, то ДРР 30% выводит товар в ноль, а всё, что выше, продаёт его в убыток.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Целевой ДРР = маржинальность до рекламы − маржинальность, которую вы хотите оставить себе. Товар с маржинальностью 30%, с которого вы хотите получать 15%, выдерживает ДРР до 15%. Поэтому два товара с одинаковым ДРР 15% могут давать противоположный результат: один зарабатывает, другой теряет на каждом заказе.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Предел — маржинальность до рекламы</li><li>Цель = маржа до рекламы − желаемая маржа</li><li>Считается по каждому товару</li></ul>
+                  
+                </article>
+                <article id="section-2" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Проверьте, от чего посчитан ДРР</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">В WB Продвижении ДРР называется «Доля затрат»: затраты на кампанию делятся на сумму заказов товаров из кампании — с учётом ассоциированных конверсий, то есть заказов других ваших товаров в течение двух недель после клика. На Ozon в «Аналитике продвижения» есть два показателя: «ДРР в продвижении» — к продажам, которые принесло продвижение, и «ДРР (общий)» — ко всем продажам товара, включая органические.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Сумма заказов — ещё не выручка: часть заказов не выкупят, а реклама за них уже оплачена. ДРР по выкупам = ДРР по заказам / выкуп. При ДРР 12% в кабинете и выкупе 75% реальная доля рекламы в выручке — 16%. С маржинальностью сравнивайте именно её.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>WB: «Доля затрат» от суммы заказов</li><li>Ozon: ДРР в продвижении и общий</li><li>ДРР по выкупам = ДРР по заказам / выкуп</li></ul>
+                  
+                </article>
+                <article id="section-3" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Разложите ДРР на множители</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">ДРР = расходы / выручка. Расходы — это клики, умноженные на стоимость клика; выручка — клики, умноженные на конверсию в заказ и цену. Клики сокращаются, и остаётся ДРР = CPC / (конверсия × цена). Если кампания оплачивается за показы, CPC = CPM / (CTR × 1000), и в формуле появляется ещё и кликабельность карточки в выдаче.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Клик стоит 12 ₽, в заказ конвертируется 4% кликов, цена — 1 500 ₽. ДРР = 12 / (0,04 × 1 500) = 20%. Поднимите конверсию до 5% — ДРР упадёт до 16%. Снизьте стоимость клика до 9 ₽ — до 15%. Каждый множитель — отдельный рычаг, и у каждого своя цена.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>ДРР = CPC / (конверсия × цена)</li><li>CPC = CPM / (CTR × 1000)</li><li>12 / (0,04 × 1 500) = 20%</li></ul>
+                  
+                </article>
+                <article id="section-4" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Рычаг 1. Уберите расходы без заказов</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Самый быстрый и безопасный шаг — найти, куда уходят деньги без результата. В расширенной статистике кампании Wildberries есть вкладка «Статистика по ключевым словам»: по ней видно, какие запросы дали показы и клики, а неподходящие можно исключить. Показы по чужим запросам оплачены так же, как по вашим, но почти не дают заказов. Проверьте и товары внутри кампании: часто бюджет съедает один артикул с низкой конверсией.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Этот шаг снижает расходы, почти не задевая заказы, — поэтому с него и начинают.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Запросы с кликами без заказов</li><li>Исключение неподходящих запросов</li><li>Артикулы, которые съедают бюджет</li></ul>
+                  
+                </article>
+                <article id="section-5" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Рычаг 2. Поднимите кликабельность и конверсию</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Конверсия стоит в знаменателе формулы: её рост с 4% до 5% снижает ДРР на пятую часть при той же ставке. На конверсию из клика в заказ работают характеристики и остальные фото, отзывы и ответы на вопросы, размерная сетка и срок доставки. На кликабельность — а при оплате за показы и на ДРР — главное фото, цена и рейтинг, которые покупатель видит в выдаче.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Отдельно проверьте наличие. Если нужного размера нет или товар лежит только на далёких складах, реклама приводит в карточку людей, которые не смогут заказать или увидят долгий срок доставки. Рекламировать товар накануне дефицита — прямой способ поднять ДРР.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Фото, цена и рейтинг в выдаче</li><li>Характеристики, отзывы, ответы</li><li>Наличие размеров и остатки по складам</li></ul>
+                  
+                </article>
+                <article id="section-6" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Рычаг 3. Считайте ставку от допустимой цены заказа</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Ставку удобно считать от обратного — от того, сколько вы готовы заплатить за один заказ. Допустимая цена заказа = цена × целевой ДРР × выкуп. При цене 1 500 ₽, целевом ДРР 15% и выкупе 80% это 180 ₽. Если кампания приносит заказы дороже, ставку снижают или сужают показы; если заметно дешевле — есть запас, чтобы поднять ставку и забрать больше трафика.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Меняйте ставку шагами и оценивайте результат за несколько дней, а не за час. Wildberries предупреждает, что затраты в статистике продвижения уточняются в течение трёх дней, а резкое снижение ставки может срезать показы вместе с заказами.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Цена заказа = цена × ДРР × выкуп</li><li>1 500 × 15% × 80% = 180 ₽</li><li>Меняйте ставку шагами</li></ul>
+                  
+                </article>
+                <article id="section-7" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Рычаг 4. Средний чек и цена</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Цена тоже стоит в знаменателе: при той же конверсии рост цены на 10% снижает ДРР примерно на 9%. Но цена влияет и на конверсию, поэтому поднимать её вслепую нельзя — проверяйте на одном товаре и сравнивайте заказы за сопоставимые периоды. Другой способ увеличить чек — комплекты и наборы: клик стоит столько же, а выручка с заказа выше.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>+10% к цене — около −9% к ДРР</li><li>Проверять влияние на конверсию</li><li>Наборы и комплекты</li></ul>
+                  
+                </article>
+                <article id="section-8" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Рычаг 5. Рекламируйте то, что зарабатывает</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Реклама усиливает то, что уже есть в карточке и в экономике товара. Товар с отрицательной юнит-экономикой она не спасёт: чем больше заказов, тем больше убыток. Прежде чем поднимать бюджет, проверьте прибыль с единицы до рекламы и ABC-группу товара: основной бюджет — на позиции, которые приносят прибыль, а не только оборот.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Новинке без отзывов и истории продаж допустим временно высокий ДРР — это вложение в запуск. Но у такого вложения должны быть срок и предел, иначе запуск растягивается на месяцы.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Сначала юнит-экономика товара</li><li>Бюджет — на прибыльные позиции</li><li>У запуска — срок и предел</li></ul>
+                  
+                </article>
+                <article id="section-9" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Как понять, что ДРР снизили правильно</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">Снизить ДРР легко — достаточно выключить рекламу. Цель другая: чтобы росла прибыль. Поэтому после изменений смотрите не только на ДРР кампании, но и на все заказы товара, органические продажи, позиции в выдаче и прибыль после рекламы. Если ДРР упал, а прибыль тоже снизилась, вы срезали выгодный трафик.</p><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Сравнивайте периоды одинаковой длины с похожим спросом и меняйте за раз что-то одно — иначе не понять, какой шаг сработал.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Прибыль после рекламы</li><li>Все заказы, включая органические</li><li>Одно изменение за раз</li></ul>
+                  
+                </article>
+                <article id="section-10" style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                  <h2 style="margin:0;font-size:23px;letter-spacing:-.025em">Где смотреть ДРР вместе с прибылью</h2>
+                  <p style="margin:14px 0 0;color:#53635b;line-height:1.7">В рекламном кабинете площадки видны расходы и заказы, но не видна прибыль товара: комиссия, логистика, себестоимость и выкуп живут в других отчётах. В Sellico рекламные расходы подключённых кабинетов ложатся на юнит-экономику каждого SKU — видно, какие кампании зарабатывают, а какие только разгоняют оборот. Управление ставками при этом остаётся в кабинете площадки.</p>
+                  <ul style="margin:18px 0 0;padding-left:20px;color:#30453b;line-height:1.75"><li>Реклама на экономике SKU</li><li>Кандидаты на отключение</li><li>Ставки — в кабинете площадки</li></ul>
+                  
+                </article>
+        </section>
+        
+        
+        <section aria-label="Частые вопросы" style="padding-top:42px"><h2 style="margin:0;font-size:clamp(30px,4vw,44px);letter-spacing:-.04em">Частые вопросы</h2><div style="display:grid;gap:12px;margin-top:24px"><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Какой ДРР нормальный для Wildberries?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Тот, что ниже маржинальности товара до рекламы — с запасом на прибыль, которую вы хотите получить. Для товара с маржинальностью 30% до рекламы ДРР 10% — комфортно, 25% — почти ноль. Средние цифры по рынку не подходят: у разных категорий разная экономика.</p></article><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Почему ДРР в рекламном кабинете ниже, чем в моём расчёте?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Кабинет считает долю затрат от суммы заказов, а деньги приносят выкупленные товары. На Wildberries в заказы кампании также входят ассоциированные конверсии. Разделите ДРР кабинета на долю выкупа — получите долю рекламы в реальной выручке.</p></article><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Что эффективнее для снижения ДРР — ставка или карточка?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Быстрее всего работает исключение запросов без заказов. Снижение ставки удешевляет трафик, но может срезать показы. Работа с карточкой дольше, зато поднимает конверсию и рекламного, и органического трафика.</p></article><article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px"><h3 style="margin:0;font-size:20px">Можно ли снизить ДРР, не теряя продаж?</h3><p style="margin:12px 0 0;color:#53635b;line-height:1.65">Да, если убирать расходы, которые не приводят к заказам, и поднимать конверсию. Выключение выгодных кампаний тоже снижает ДРР — но вместе с прибылью.</p></article></div></section>
+        <section aria-label="Смежные страницы" style="padding-top:42px"><h2 style="margin:0;font-size:24px">Смотрите также</h2><ul style="margin:16px 0 0;padding-left:20px;line-height:1.9"><li><a href="/glossary/drr/" style="color:#11543f;font-weight:600">ДРР — формула и норма</a></li><li><a href="/calculators/drr/" style="color:#11543f;font-weight:600">Калькулятор ДРР</a></li><li><a href="/glossary/cpm-cpc-cpo/" style="color:#11543f;font-weight:600">CPM, CPC и CPO</a></li><li><a href="/glossary/conversion/" style="color:#11543f;font-weight:600">Конверсия карточки</a></li><li><a href="/articles/wildberries-unit-economics/" style="color:#11543f;font-weight:600">Юнит-экономика на Wildberries</a></li><li><a href="/advertising/" style="color:#11543f;font-weight:600">Реклама и цены в Sellico</a></li></ul></section>
+        <section aria-labelledby="editorial-info-title" class="author-bio" style="margin-top:42px;border:1px solid #dfe7e2;border-radius:22px;background:white;padding:26px"><p style="margin:0;color:#177357;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Редакционная информация</p><h2 id="editorial-info-title" style="margin:10px 0 0;font-size:25px">Проверено по первичным источникам</h2><p style="margin:14px 0 0;color:#53635b;line-height:1.7">Автор: <a href="https://sellico.ru/authors/danil-zubarev/" rel="author" style="color:#11543f;font-weight:700">Данил Зубарев</a> · Опубликовано: <time datetime="2026-09-28">2026-09-28</time> · Обновлено: <time datetime="2026-11-25">2026-11-25</time> · <a href="https://sellico.ru/methodology/" style="color:#11543f;font-weight:700">Методология</a></p><h3 style="margin:22px 0 0;font-size:17px">Источники</h3><ul style="margin:10px 0 0;padding-left:20px;line-height:1.8"><li><a href="https://seller.wildberries.ru/instructions/ru/ru/material/statistics-and-promotion-management" style="color:#11543f;font-weight:600">Статистика и управление продвижением</a> — Wildberries</li><li><a href="https://seller.ozon.ru/media/boost/chto-takoe-drr-na-ozon/" style="color:#11543f;font-weight:600">Что такое ДРР на Ozon и как её считать</a> — Ozon</li><li><a href="https://seller.wildberries.ru/instructions/ru/kz/material/unit-economy-report" style="color:#11543f;font-weight:600">Отчёт «Юнит-экономика»</a> — Wildberries</li></ul></section>
+        <section style="margin-top:42px;border-radius:24px;background:#0b6b4d;padding:32px;color:white"><h2 style="margin:0;font-size:30px">Проверьте Sellico на данных своего магазина</h2><p style="max-width:700px;margin:14px 0 0;color:rgba(255,255,255,.8);line-height:1.7">Подключите API магазина и дождитесь загрузки истории. Пробный период — 3 дня с создания пространства, включая загрузку данных, без карты.</p><p style="margin:22px 0 0"><a href="https://sellico.ru/register" style="display:inline-block;border-radius:12px;background:#c8f44d;padding:14px 20px;color:#123525;font-weight:700;text-decoration:none">Начать бесплатно</a></p></section>
+        
+    <footer style="margin-top:64px;border-top:1px solid #dfe7e2;padding-top:26px;color:#53635b;font-size:13px;line-height:1.6">
+      <nav aria-label="Разделы сайта" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-bottom:26px">
+        
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Продукт</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/features/" style="color:#11543f">Возможности</a></li><li style="margin-bottom:6px"><a href="/analytics-marketplaces/" style="color:#11543f">Аналитика маркетплейсов</a></li><li style="margin-bottom:6px"><a href="/unit-economics/" style="color:#11543f">Юнит-экономика</a></li><li style="margin-bottom:6px"><a href="/supply-planning/" style="color:#11543f">Остатки и поставки</a></li><li style="margin-bottom:6px"><a href="/seo-cards/" style="color:#11543f">SEO карточек</a></li><li style="margin-bottom:6px"><a href="/advertising/" style="color:#11543f">Реклама и цены</a></li><li style="margin-bottom:6px"><a href="/reviews/" style="color:#11543f">Отзывы и заявки</a></li><li style="margin-bottom:6px"><a href="/team/" style="color:#11543f">Команда и задачи</a></li><li style="margin-bottom:6px"><a href="/pricing/" style="color:#11543f">Тарифы</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Площадки</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/marketplaces/" style="color:#11543f">Маркетплейсы</a></li><li style="margin-bottom:6px"><a href="/wildberries/" style="color:#11543f">Wildberries</a></li><li style="margin-bottom:6px"><a href="/ozon/" style="color:#11543f">Ozon</a></li><li style="margin-bottom:6px"><a href="/yandex-market/" style="color:#11543f">Яндекс Маркет</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Сравнения</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/compare/" style="color:#11543f">Сравнения</a></li><li style="margin-bottom:6px"><a href="/compare/cabinets/" style="color:#11543f">Sellico или кабинеты площадок</a></li><li style="margin-bottom:6px"><a href="/compare/excel/" style="color:#11543f">Sellico или Excel</a></li><li style="margin-bottom:6px"><a href="/compare/external-analytics/" style="color:#11543f">Внутренняя и внешняя аналитика</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Инструменты</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/calculators/" style="color:#11543f">Калькуляторы</a></li><li style="margin-bottom:6px"><a href="/calculators/unit-economics/" style="color:#11543f">Калькулятор юнит-экономики</a></li><li style="margin-bottom:6px"><a href="/calculators/margin/" style="color:#11543f">Калькулятор маржинальности</a></li><li style="margin-bottom:6px"><a href="/calculators/cost-price/" style="color:#11543f">Калькулятор себестоимости</a></li><li style="margin-bottom:6px"><a href="/calculators/roi/" style="color:#11543f">Калькулятор ROI</a></li><li style="margin-bottom:6px"><a href="/calculators/abc-xyz/" style="color:#11543f">ABC- и XYZ-анализ</a></li><li style="margin-bottom:6px"><a href="/calculators/wildberries-logistics/" style="color:#11543f">Логистика Wildberries</a></li><li style="margin-bottom:6px"><a href="/calculators/turnover/" style="color:#11543f">Калькулятор оборачиваемости</a></li><li style="margin-bottom:6px"><a href="/calculators/drr/" style="color:#11543f">Калькулятор ДРР</a></li><li style="margin-bottom:6px"><a href="/calculators/break-even/" style="color:#11543f">Калькулятор точки безубыточности</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Справочник</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/glossary/" style="color:#11543f">Глоссарий</a></li><li style="margin-bottom:6px"><a href="/glossary/drr/" style="color:#11543f">ДРР</a></li><li style="margin-bottom:6px"><a href="/glossary/turnover/" style="color:#11543f">Оборачиваемость</a></li><li style="margin-bottom:6px"><a href="/glossary/margin/" style="color:#11543f">Маржинальность</a></li><li style="margin-bottom:6px"><a href="/glossary/abc-analysis/" style="color:#11543f">ABC-анализ</a></li><li style="margin-bottom:6px"><a href="/glossary/fbo-fbs/" style="color:#11543f">FBO и FBS</a></li><li style="margin-bottom:6px"><a href="/glossary/buyout-rate/" style="color:#11543f">Процент выкупа</a></li><li style="margin-bottom:6px"><a href="/glossary/roi/" style="color:#11543f">ROI и ROMI</a></li><li style="margin-bottom:6px"><a href="/glossary/conversion/" style="color:#11543f">Конверсия карточки</a></li><li style="margin-bottom:6px"><a href="/glossary/cost-price/" style="color:#11543f">Себестоимость</a></li><li style="margin-bottom:6px"><a href="/glossary/xyz-analysis/" style="color:#11543f">XYZ-анализ</a></li><li style="margin-bottom:6px"><a href="/glossary/safety-stock/" style="color:#11543f">Страховой запас</a></li><li style="margin-bottom:6px"><a href="/glossary/break-even/" style="color:#11543f">Точка безубыточности</a></li><li style="margin-bottom:6px"><a href="/glossary/cpm-cpc-cpo/" style="color:#11543f">CPM, CPC и CPO</a></li><li style="margin-bottom:6px"><a href="/glossary/lost-sales/" style="color:#11543f">Упущенная выручка</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Статьи</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/articles/" style="color:#11543f">Статьи</a></li><li style="margin-bottom:6px"><a href="/articles/platform-economy-law/" style="color:#11543f">Закон о платформенной экономике</a></li><li style="margin-bottom:6px"><a href="/articles/reduce-drr/" style="color:#11543f">Как снизить ДРР</a></li><li style="margin-bottom:6px"><a href="/articles/wildberries-supply/" style="color:#11543f">Расчёт поставки на Wildberries</a></li><li style="margin-bottom:6px"><a href="/articles/wildberries-unit-economics/" style="color:#11543f">Юнит-экономика на Wildberries</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Компания</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/about/" style="color:#11543f">О Sellico</a></li><li style="margin-bottom:6px"><a href="/authors/danil-zubarev/" style="color:#11543f">Разработчик Sellico</a></li><li style="margin-bottom:6px"><a href="/cases/" style="color:#11543f">Практические сценарии</a></li><li style="margin-bottom:6px"><a href="/methodology/" style="color:#11543f">Методология</a></li><li style="margin-bottom:6px"><a href="/contacts/" style="color:#11543f">Контакты</a></li>
+                </ul>
+              </div>
+      </nav>
+      <p>© 2026 Sellico · ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ · ИНН 644154992160 · <a href="mailto:hello@sellico.ru" style="color:#11543f">hello@sellico.ru</a> · <a href="https://t.me/sellico" style="color:#11543f">Telegram</a></p>
+      <p><a href="/privacy/" style="color:#11543f">Политика обработки персональных данных</a> · <a href="/personal-data-consent/" style="color:#11543f">Согласие на обработку данных</a></p>
+    </footer>
+      </div>
+    </main></div>
+  </body>
+</html>

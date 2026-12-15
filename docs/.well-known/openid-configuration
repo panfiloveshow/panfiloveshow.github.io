@@ -1,0 +1,58 @@
+{
+  "issuer": "https://sellico.ru",
+  "authorization_endpoint": "https://sellico.ru/oauth2/authorize",
+  "token_endpoint": "https://sellico.ru/oauth2/token",
+  "jwks_uri": "https://sellico.ru/.well-known/jwks.json",
+  "revocation_endpoint": "https://sellico.ru/oauth2/revoke",
+  "registration_endpoint": "https://sellico.ru/agent/identity",
+  "scopes_supported": [
+    "openid",
+    "mcp:tools:read",
+    "public:catalog:read",
+    "public:pricing:read"
+  ],
+  "response_types_supported": [
+    "code"
+  ],
+  "grant_types_supported": [
+    "authorization_code",
+    "urn:ietf:params:oauth:grant-type:jwt-bearer",
+    "urn:workos:agent-auth:grant-type:claim"
+  ],
+  "token_endpoint_auth_methods_supported": [
+    "none"
+  ],
+  "code_challenge_methods_supported": [
+    "S256"
+  ],
+  "subject_types_supported": [
+    "public"
+  ],
+  "id_token_signing_alg_values_supported": [
+    "ES256"
+  ],
+  "service_documentation": "https://sellico.ru/auth.md",
+  "agent_auth": {
+    "skill": "https://sellico.ru/auth.md",
+    "register_uri": "https://sellico.ru/agent/identity",
+    "identity_endpoint": "https://sellico.ru/agent/identity",
+    "claim_uri": "https://sellico.ru/agent/identity/claim",
+    "claim_endpoint": "https://sellico.ru/agent/identity/claim",
+    "revocation_uri": "https://sellico.ru/oauth2/revoke",
+    "events_endpoint": "https://sellico.ru/agent/event/notify",
+    "identity_types_supported": [
+      "anonymous"
+    ],
+    "anonymous": {
+      "credential_types_supported": [
+        "access_token",
+        "jwt"
+      ],
+      "claim_uri": "https://sellico.ru/agent/identity/claim"
+    },
+    "events_supported": [
+      "https://schemas.workos.com/events/agent/auth/identity/assertion/revoked",
+      "https://schemas.workos.com/events/agent/auth/credential/revoked"
+    ]
+  }
+}

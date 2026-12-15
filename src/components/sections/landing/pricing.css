@@ -1,0 +1,287 @@
+/* The page sky continues behind a single fare selector and a perforated ticket. */
+.product-section.plans-section {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(#f8fbff, #e4f4ff 24%, #eef9ff 63%, #e1f2ff 80%, #f8fbff);
+  padding-block: clamp(88px, min(7.8vw, 12svh), 160px);
+}
+.plans-section::before, .plans-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  background: url('/assets/flight/cloud-1920.webp') center / 100% 100% no-repeat;
+  mask-image: linear-gradient(transparent, black 34%, transparent 80%);
+  opacity: .46;
+}
+.plans-section::before { top: 2%; height: 66%; background-size: 54% auto; background-position: 148% 45%; }
+.plans-section::after { bottom: -11%; height: clamp(200px, 27vw, 510px); }
+.fare-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  align-items: start;
+  gap: min(4.1vw, 82px);
+}
+.fare-picker { padding-top: clamp(14px, 1.85vw, 30px); }
+.fare-picker #plans-heading {
+  font-size: clamp(44px, 5.1vw, 90px);
+  font-weight: 780;
+  letter-spacing: -.061em;
+}
+.fare-layout .fare-picker > p:first-of-type {
+  font-size: clamp(18px, 1.65vw, 30px);
+  color: #354460;
+  margin-top: .55em;
+}
+.fare-options {
+  display: grid;
+  gap: 4px;
+  margin-block: clamp(26px, 3.3vw, 62px) clamp(18px, 2vw, 38px);
+  min-width: 0;
+}
+.fare-option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28% minmax(0, 1fr) max-content auto;
+  gap: clamp(10px, 1.22vw, 22px);
+  align-items: center;
+  min-height: clamp(92px, min(8.4vw, 13.15svh), 154px);
+  padding: 12px clamp(12px, 1.25vw, 24px) 12px 6px;
+  border-radius: clamp(16px, 1.45vw, 26px);
+  cursor: pointer;
+  transition: background .18s, box-shadow .18s;
+}
+.fare-option + .fare-option::before {
+  content: "";
+  position: absolute;
+  inset: -2px 12px auto;
+  height: 1px;
+  background: #b5cde57a;
+}
+.fare-option:has(:checked)::before, .fare-option:has(:checked) + .fare-option::before { display: none; }
+.fare-option:has(:checked) {
+  box-shadow: inset 0 0 0 2px #08724f;
+  background: #e1f8ed;
+}
+.fare-option:has(:focus-visible) { outline: 3px solid #136bbd; outline-offset: 3px; }
+.fare-icon {
+  width: 100%;
+  max-height: clamp(64px, min(6.6vw, 10.2svh), 117px);
+  object-fit: contain;
+  filter: drop-shadow(0 8px 5px #172e4b22);
+  transition: transform .3s ease;
+}
+.fare-option:first-of-type .fare-icon { width: 83%; justify-self: center; }
+.fare-name { display: grid; gap: .35em; }
+.fare-name strong, .fare-amount {
+  font-size: clamp(21px, 1.9vw, 34px);
+  font-weight: 735;
+  line-height: 1.16;
+  letter-spacing: -.048em;
+}
+.fare-name span { font-size: clamp(13px, 1.05vw, 19px); color: #2e405b; line-height: 1.22; letter-spacing: -.025em; }
+.fare-amount { font-size: clamp(18px, 1.78vw, 32px); white-space: nowrap; }
+.fare-option:last-of-type .fare-amount { font-size: clamp(16px, 1.55vw, 28px); }
+.fare-check {
+  display: grid;
+  place-items: center;
+  width: clamp(20px, 1.96vw, 35px);
+  aspect-ratio: 1;
+  border: 1.5px solid #54708a;
+  border-radius: 50%;
+}
+.fare-check svg { display: none; width: 80%; height: auto; stroke-width: 3; }
+.fare-option:has(:checked) .fare-check { background: var(--fir); border-color: var(--fir); color: white; }
+.fare-option:has(:checked) svg { display: block; }
+.fare-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 15px 28px;
+  color: var(--ink);
+  font-weight: 620;
+  font-size: clamp(15px, 1.2vw, 20px);
+}
+.fare-links a, .fare-links summary { display: inline-flex; align-items: center; gap: .5em; cursor: pointer; }
+.fare-links a { text-decoration: underline; text-underline-offset: .2em; }
+.fare-links summary { color: #3c5369; font-size: .92em; }
+.fare-links summary::-webkit-details-marker { display: none; }
+.fare-links [open] svg { rotate: 180deg; }
+.fare-links details p { margin-top: 10px; color: #344c66; font-size: 15px; line-height: 1.5; font-weight: 460; }
+@media (hover: hover) {
+  .fare-links a:hover, .fare-links summary:hover { color: var(--fir); }
+  .fare-option:not(:has(:checked)):hover { background: #ffffffa1; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fare-option:hover .fare-icon { transform: translate(3px, -3px) rotate(-3deg); }
+}
+
+.fare-ticket {
+  --inset: clamp(22px, 2.3vw, 44px);
+  --notch: clamp(12px, 1.18vw, 22px);
+  filter: drop-shadow(0 18px 26px #21476a1c) drop-shadow(0 4px 5px #21476a0f);
+  line-height: 1.32;
+  min-width: 0;
+}
+.ticket-sky {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(186px, min(18.45vw, 27.5svh), 330px);
+  padding: 18px var(--inset);
+  border: 2px solid white;
+  border-bottom: 0;
+  border-radius: 30px 30px 0 0;
+  background: #dceeff url('/assets/flight/alps-960.webp') center 46% / cover;
+}
+.ticket-aircraft {
+  position: absolute;
+  z-index: -1;
+  width: 51%;
+  max-width: none;
+  max-height: 89%;
+  object-fit: contain;
+  right: 1%;
+  top: 49%;
+  translate: 0 -50%;
+  transform: scaleX(-1);
+}
+[data-plan="business"] .ticket-aircraft { width: 78%; right: -10%; top: 56%; transform: rotate(-7deg); }
+[data-plan="enterprise"] .ticket-aircraft { width: 48%; right: -2%; top: 58%; }
+[data-plan="start"] .ticket-aircraft { width: 45%; right: 6%; transform: rotate(-3deg); }
+.ticket-sky h3 {
+  font-weight: 790;
+  font-size: clamp(44px, 4.5vw, 82px);
+  line-height: 1.16;
+  letter-spacing: -.06em;
+}
+[data-plan="enterprise"] h3 { font-size: clamp(32px, 3.55vw, 62px); }
+.ticket-sky p {
+  margin-top: .33em;
+  font-size: clamp(27px, 2.75vw, 50px);
+  font-weight: 760;
+  letter-spacing: -.05em;
+}
+.ticket-sky span { font-size: clamp(15px, 1.24vw, 22px); font-weight: 520; color: #354460; }
+.ticket-limits, .ticket-custom, .ticket-includes {
+  background: white;
+  padding: clamp(21px, 1.87vw, 35px) var(--inset);
+}
+.ticket-limits, .ticket-custom {
+  mask-image: radial-gradient(circle at left bottom, transparent var(--notch), black calc(var(--notch) + 1px)),
+    radial-gradient(circle at right bottom, transparent var(--notch), black calc(var(--notch) + 1px));
+  mask-composite: intersect;
+}
+.ticket-limits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; }
+.ticket-limits div { display: flex; flex-direction: column-reverse; }
+.ticket-limits div + div { border-left: 1px solid #d8e1ec; }
+.ticket-limits dt, .ticket-custom span { font-size: clamp(15px, 1.32vw, 23px); font-weight: 510; letter-spacing: -.035em; }
+.ticket-limits dd, .ticket-custom strong {
+  font-size: clamp(32px, 3.18vw, 59px);
+  font-weight: 775;
+  letter-spacing: -.052em;
+  line-height: 1.06;
+}
+.ticket-custom { display: grid; text-align: center; gap: 4px; }
+.ticket-custom strong { font-size: clamp(27px, 2.45vw, 48px); }
+.ticket-includes {
+  position: relative;
+  border-radius: 0 0 30px 30px;
+  mask-image: radial-gradient(circle at top left, transparent var(--notch), black calc(var(--notch) + 1px)),
+    radial-gradient(circle at top right, transparent var(--notch), black calc(var(--notch) + 1px));
+  mask-composite: intersect;
+}
+.ticket-includes::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: calc(var(--notch) + 10px);
+  height: 1.5px;
+  background: repeating-linear-gradient(to right, #a7b8cb 0 7px, transparent 7px 12px);
+}
+.ticket-includes h4 { font-size: clamp(21px, 1.86vw, 34px); line-height: 1.16; font-weight: 715; letter-spacing: -.04em; }
+.ticket-includes ul {
+  display: grid;
+  gap: .48em;
+  margin-block: 1em 1.45em;
+  font-size: clamp(16px, 1.19vw, 22px);
+  font-weight: 470;
+}
+.ticket-includes li { display: flex; gap: .7em; align-items: start; }
+.ticket-includes li svg { color: #047245; width: 1.14em; height: 1.14em; flex: none; margin-top: .1em; stroke-width: 2.65; }
+.ticket-includes .flight-button { width: 100%; font-size: clamp(17px, 1.45vw, 25px); }
+@media (prefers-reduced-motion: no-preference) {
+  .flight:not(.still) .ticket-aircraft { animation: ticket-arrival .32s ease-out both; }
+}
+@keyframes ticket-arrival {
+  from { opacity: .3; translate: 8% -46%; }
+  to { opacity: 1; translate: 0 -50%; }
+}
+
+@media (max-width: 1150px) {
+  .product-section.plans-section { padding-inline: 4vw; }
+  .fare-layout { gap: 3vw; }
+  .fare-option { grid-template-columns: 22% minmax(0, 1fr) max-content auto; gap: 9px; }
+  .fare-name span { font-size: 13px; }
+}
+@media (min-width: 801px) and (max-width: 960px) {
+  .fare-option { min-height: 104px; grid-template-columns: 23% minmax(0, 1fr) auto; gap: 4px 12px; }
+  .fare-name { align-self: end; }
+  .fare-icon, .fare-check { grid-row: 1 / 3; }
+  .fare-check { grid-column: 3; }
+  .fare-amount { grid-column: 2; align-self: start; }
+  .fare-picker #plans-heading { font-size: 4.75vw; }
+}
+@media (max-width: 800px) {
+  .product-section.plans-section { padding: 74px max(15px, 5vw); }
+  .fare-layout { grid-template-columns: 100%; max-width: 590px; gap: 26px; }
+  .fare-picker { padding-top: 0; }
+  .fare-picker #plans-heading { font-size: min(9.1vw, 56px); }
+  .fare-options { margin-block: 22px 16px; }
+  .fare-option { min-height: 74px; padding: 9px 12px 9px 6px; }
+  .fare-icon { max-height: 68px; }
+  .fare-name strong { font-size: clamp(17px, 4.5vw, 24px); }
+  .fare-links { gap: 10px 16px; justify-content: space-between; }
+  .ticket-sky { min-height: clamp(156px, 36vw, 240px); }
+  .ticket-sky h3 { font-size: min(9.7vw, 58px); }
+  [data-plan="enterprise"] h3 { font-size: min(7.35vw, 43px); }
+  .ticket-sky p { font-size: min(6.55vw, 35px); }
+  .ticket-limits dd { font-size: min(8.5vw, 42px); }
+  .ticket-includes .flight-button { white-space: normal; padding-inline: 1.2em; }
+}
+@media (max-width: 510px) {
+  .fare-option { grid-template-columns: 20% minmax(0,1fr) max-content auto; gap: 7px; padding-right: 8px; }
+  .fare-name { gap: 4px; }
+  .fare-name span { font-size: 12px; line-height: 1.13; }
+  .fare-amount { font-size: 16px; }
+  .fare-option:last-of-type .fare-amount { font-size: 14px; }
+  .fare-check { width: 18px; }
+  .fare-links { font-size: 14px; }
+  .fare-links a, .fare-links summary { gap: 4px; }
+  .ticket-limits { padding-inline: 5px; }
+  .ticket-limits dt { font-size: clamp(11px, 3.3vw, 15px); }
+  .ticket-includes ul { font-size: 15px; }
+  .fare-ticket { --inset: clamp(16px, 5vw, 25px); }
+}
+@media (max-width: 365px) {
+  .fare-option { grid-template-columns: 24% minmax(0,1fr) auto; gap: 4px 9px; }
+  .fare-icon, .fare-check { grid-row: 1 / 3; }
+  .fare-check { grid-column: 3; }
+  .fare-amount { grid-column: 2; }
+  .fare-options { margin-bottom: 10px; }
+  .fare-links { font-size: 13px; gap: 8px; }
+  .fare-links svg { width: 15px; }
+  .ticket-includes h4 { font-size: 19px; }
+}
+@media (max-width: 315px) {
+  .fare-links svg { display: none; }
+  .fare-links { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fare-options, .fare-options * { transition-property: none; }
+}

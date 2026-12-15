@@ -2,6 +2,13 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
+    <link rel="api-catalog" href="/.well-known/api-catalog" />
+    <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json" />
+    <link rel="service-doc" type="text/markdown" href="/agents.md" />
+    <link rel="llms" type="text/plain" href="/llms.txt" />
+    <link rel="ai-catalog" type="application/json" href="/.well-known/ai-catalog.json" />
+    <link rel="mcp-server-card" type="application/json" href="/.well-known/mcp/server-card.json" />
+    <link rel="agent-card" type="application/json" href="/.well-known/agent-card.json" />
     <link rel="icon" type="image/x-icon" sizes="48x48" href="/favicon.ico?v=20260724-2" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/logo.svg?v=20260724-2" />
     <link rel="apple-touch-icon" sizes="192x192" href="/apple-touch-icon.png?v=20260724-2" />
@@ -12,11 +19,13 @@
     <title>Sellico — операционная система для продавцов маркетплейсов</title>
     <meta
       name="description"
-      content="Sellico объединяет финансы, юнит-экономику, остатки, поставки, рекламу, SEO, отзывы и задачи команды для Wildberries, Ozon и Яндекс Маркета."
+      content="Sellico: финансы, юнит-экономика, остатки, поставки, реклама, SEO, отзывы и задачи команды для WB, Ozon и Яндекс Маркета."
     />
-    <meta name="keywords" content="Sellico, маркетплейсы, Wildberries, Ozon, Яндекс Маркет, аналитика продаж, юнит-экономика, автобиддер" />
-    <meta name="author" content="Sellico" />
+    <meta name="keywords" content="Sellico, маркетплейсы, Wildberries, Ozon, Яндекс Маркет, аналитика продаж, юнит-экономика, планирование поставок, SEO карточек, управление остатками" />
+    <meta name="author" content="Данил Зубарев" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="google-site-verification" content="4yDy4WRXqhh5gGJ3R5Z3hZYdcHggOGySa7UnyT2J-mI" />
+    <meta name="yandex-verification" content="35347d31fd8c3be8" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ru_RU" />
@@ -27,337 +36,279 @@
       property="og:description"
       content="Финансы, юнит-экономика, SEO, реклама и поставки для WB, Ozon и Яндекс Маркет в одном продукте."
     />
-    <meta property="og:image" content="https://sellico.ru/og-image.png" />
-    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image" content="https://sellico.ru/og-image-v2.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sellico — управляйте прибылью, не таблицами" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Sellico — операционная система для продавцов маркетплейсов" />
     <meta name="twitter:description" content="Финансы, SEO, реклама и поставки для WB, Ozon и Яндекс Маркет в одном продукте." />
-    <meta name="twitter:image" content="https://sellico.ru/og-image.png" />
+    <meta name="twitter:image" content="https://sellico.ru/og-image-v2.jpg" />
 
     <link rel="canonical" href="https://sellico.ru/" />
-    <link rel="alternate" type="text/markdown" href="https://sellico.ru/pricing.md" title="Тарифы Sellico" />
+    <script src="/robots-guard.js" defer></script>
 
-    <script>
-      (() => {
-        const normalizedPath = window.location.pathname.length > 1
-          ? window.location.pathname.replace(/\/+$/, '')
-          : window.location.pathname;
-        const publicPages = new Set(['/', '/privacy', '/personal-data-consent', '/pricing', '/features', '/marketplaces']);
-        if (!publicPages.has(normalizedPath)) {
-          const robots = document.querySelector('meta[name="robots"]');
-          if (robots) robots.setAttribute('content', 'noindex, nofollow');
-        }
-      })();
-    </script>
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "Organization",
-            "@id": "https://sellico.ru/#organization",
-            "name": "Sellico",
-            "legalName": "ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ",
-            "alternateName": "Sellico — операционная система для продавцов маркетплейсов",
-            "url": "https://sellico.ru",
-            "logo": "https://sellico.ru/logo.svg",
-            "email": "hello@sellico.ru",
-            "description": "Российская операционная система для продавцов и команд, управляющих магазинами на Wildberries, Ozon и Яндекс Маркете.",
-            "identifier": {
-              "@type": "PropertyValue",
-              "propertyID": "ИНН",
-              "value": "644154992160"
-            },
-            "areaServed": {
-              "@type": "Country",
-              "name": "Россия"
-            },
-            "contactPoint": {
-              "@type": "ContactPoint",
-              "contactType": "customer support",
-              "email": "hello@sellico.ru",
-              "availableLanguage": "Russian"
-            },
-            "sameAs": [
-              "https://t.me/sellico"
-            ],
-            "knowsAbout": [
-              "аналитика маркетплейсов",
-              "юнит-экономика",
-              "управление остатками",
-              "SEO карточек товаров",
-              "реклама на маркетплейсах",
-              "координация команды продавца"
-            ]
-          },
-          {
-            "@type": "WebSite",
-            "@id": "https://sellico.ru/#website",
-            "url": "https://sellico.ru",
-            "name": "Sellico",
-            "inLanguage": "ru-RU",
-            "dateModified": "2026-07-24",
-            "publisher": {
-              "@id": "https://sellico.ru/#organization"
-            }
-          },
-          {
-            "@type": "SoftwareApplication",
-            "@id": "https://sellico.ru/#software",
-            "name": "Sellico",
-            "url": "https://sellico.ru",
-            "image": "https://sellico.ru/og-image.png",
-            "applicationCategory": "BusinessApplication",
-            "applicationSubCategory": "Marketplace analytics and operations",
-            "operatingSystem": "Web",
-            "inLanguage": "ru-RU",
-            "description": "Операционная система для продавцов на Wildberries, Ozon и Яндекс Маркет: финансы, юнит-экономика, SEO, реклама, поставки, CRM и задачи команды.",
-            "featureList": [
-              "Финансы и юнит-экономика по SKU",
-              "CRM и задачи команды",
-              "SEO-инструменты и AI-генерация карточек",
-              "Автоматизация рекламы и ставок",
-              "Планирование поставок и контроль остатков",
-              "Отзывы, почта и коммуникации"
-            ],
-            "publisher": {
-              "@id": "https://sellico.ru/#organization"
-            },
-            "offers": {
-              "@type": "AggregateOffer",
-              "priceCurrency": "RUB",
-              "lowPrice": "3000",
-              "highPrice": "40000",
-              "offerCount": "4",
-              "url": "https://sellico.ru/pricing/",
-              "availability": "https://schema.org/InStock",
-              "offers": [
-                {
-                  "@type": "Offer",
-                  "name": "Старт",
-                  "price": "3000",
-                  "priceCurrency": "RUB",
-                  "url": "https://sellico.ru/pricing/",
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": "3000",
-                    "priceCurrency": "RUB",
-                    "unitText": "MONTH",
-                    "billingDuration": "P1M"
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "name": "Про",
-                  "price": "8000",
-                  "priceCurrency": "RUB",
-                  "url": "https://sellico.ru/pricing/",
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": "8000",
-                    "priceCurrency": "RUB",
-                    "unitText": "MONTH",
-                    "billingDuration": "P1M"
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "name": "Бизнес",
-                  "price": "15000",
-                  "priceCurrency": "RUB",
-                  "url": "https://sellico.ru/pricing/",
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": "15000",
-                    "priceCurrency": "RUB",
-                    "unitText": "MONTH",
-                    "billingDuration": "P1M"
-                  }
-                },
-                {
-                  "@type": "Offer",
-                  "name": "Enterprise — от 40 000 ₽",
-                  "price": "40000",
-                  "priceCurrency": "RUB",
-                  "url": "https://sellico.ru/pricing/",
-                  "priceSpecification": {
-                    "@type": "UnitPriceSpecification",
-                    "price": "40000",
-                    "priceCurrency": "RUB",
-                    "unitText": "MONTH",
-                    "billingDuration": "P1M"
-                  }
-                }
-              ]
-            }
-          },
-          {
-            "@type": "FAQPage",
-            "@id": "https://sellico.ru/#faq",
-            "inLanguage": "ru-RU",
-            "mainEntity": [
-              {
-                "@type": "Question",
-                "name": "Что такое Sellico?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Sellico — российская операционная система для продавцов и команд, управляющих магазинами на Wildberries, Ozon и Яндекс Маркете. Сервис объединяет финансы, юнит-экономику, остатки, поставки, рекламу, SEO карточек, отзывы и задачи команды в одном рабочем пространстве."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "С какими маркетплейсами работает Sellico?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Sellico поддерживает Wildberries, Ozon и Яндекс Маркет. Данные подключённых магазинов собираются в одном кабинете для сравнения показателей и управления ежедневными процессами."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Какие задачи продавца решает Sellico?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "В Sellico можно анализировать выручку и прибыль по SKU, контролировать остатки и поставки, работать с рекламой, отзывами и SEO карточек, а также ставить задачи сотрудникам. Набор функций и лимиты зависят от выбранного тарифа."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Сколько времени занимает подключение магазина?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Первый магазин можно подключить примерно за 15 минут. Для старта не требуется переносить рабочие таблицы или привязывать банковскую карту."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Есть ли бесплатный период?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Да. Для тарифов Sellico предусмотрено 3 дня бесплатного доступа без привязки банковской карты."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Сколько стоит Sellico?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Тариф «Старт» стоит 3 000 ₽ в месяц, «Про» — 8 000 ₽, «Бизнес» — 15 000 ₽. Enterprise начинается от 40 000 ₽ в месяц."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "Кому подходит тариф Enterprise?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "Enterprise предназначен для крупного бизнеса, агентств и команд со сложным контуром данных. В него входят договорные лимиты, индивидуальные условия SEO, настройка ролей и интеграций, а также согласованный сценарий внедрения."
-                }
-              }
-            ]
-          }
-        ]
-      }
-    </script>
-    <script type="module" crossorigin src="/assets/index-Dg6keEHv.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-BYbx6iT9.js">
-    <link rel="modulepreload" crossorigin href="/assets/icons-bpDgMFyp.js">
-    <link rel="modulepreload" crossorigin href="/assets/motion-CQjqhR3q.js">
-    <link rel="modulepreload" crossorigin href="/assets/react-C4MlWLC4.js">
-    <link rel="stylesheet" crossorigin href="/assets/index-Dp2ePFWc.css">
-  </head>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sellico.ru/#organization","name":"Sellico","legalName":"ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ","alternateName":"Sellico — операционная система для продавцов маркетплейсов","url":"https://sellico.ru/","disambiguatingDescription":"Sellico на домене sellico.ru — российская операционная система (SaaS) для продавцов на Wildberries, Ozon и Яндекс Маркете (ИП Зубарев Д. В., ИНН 644154992160, свидетельство Роспатента № 2026686895). Не связана с одноимёнными зарубежными сервисами на домене sellico.com.","logo":"https://sellico.ru/logo.svg","email":"hello@sellico.ru","description":"Российская операционная система для продавцов и команд, управляющих магазинами на Wildberries, Ozon и Яндекс Маркете.","identifier":[{"@type":"PropertyValue","propertyID":"ИНН","value":"644154992160"},{"@type":"PropertyValue","propertyID":"Свидетельство Роспатента на программу для ЭВМ","value":"2026686895"}],"areaServed":{"@type":"Country","name":"Россия"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hello@sellico.ru","availableLanguage":"Russian"},"sameAs":["https://t.me/sellico"],"knowsAbout":["аналитика маркетплейсов","юнит-экономика","управление остатками","SEO карточек товаров","реклама на маркетплейсах","координация команды продавца"],"address":{"@type":"PostalAddress","streetAddress":"ул. Светлоярская, 38, 73","addressLocality":"Нижний Новгород","addressRegion":"Нижегородская область","postalCode":"603096","addressCountry":"RU"}},{"@type":"WebSite","@id":"https://sellico.ru/#website","url":"https://sellico.ru/","name":"Sellico","alternateName":"Sellico для продавцов маркетплейсов","inLanguage":"ru-RU","dateModified":"2026-11-16T00:00:00+03:00","publisher":{"@id":"https://sellico.ru/#organization"}},{"@type":"Person","@id":"https://sellico.ru/authors/danil-zubarev/#person","name":"Данил Зубарев","givenName":"Данил","familyName":"Зубарев","url":"https://sellico.ru/authors/danil-zubarev/","image":"https://sellico.ru/assets/authors/danil-zubarev.jpg","jobTitle":"Разработчик Sellico","email":"hello@sellico.ru","sameAs":["https://t.me/sellico"],"worksFor":{"@id":"https://sellico.ru/#organization"}},{"@type":"VideoObject","@id":"https://sellico.ru/#overview-video","name":"Sellico за 25 секунд: задачи, юнит-экономика и финансы","description":"Короткий видеообзор Sellico: канбан задач, юнит-экономика с разбором прибыли по товару и финансовая сводка с тепловой картой заказов. Данные в ролике демонстрационные.","thumbnailUrl":"https://sellico.ru/assets/video/sellico-overview-poster.jpg","contentUrl":"https://sellico.ru/assets/video/sellico-overview.mp4","embedUrl":"https://sellico.ru/#video","uploadDate":"2026-09-28T00:00:00+03:00","duration":"PT25S","inLanguage":"ru-RU","publisher":{"@id":"https://sellico.ru/#organization"}},{"@type":"Service","@id":"https://sellico.ru/#software","name":"Sellico","url":"https://sellico.ru/","description":"Операционная система для продавцов на Wildberries, Ozon и Яндекс Маркет: финансы, юнит-экономика, SEO, реклама, поставки, CRM и задачи команды.","image":"https://sellico.ru/og-image-v2.jpg","serviceType":"SaaS для управления магазинами на маркетплейсах","provider":{"@id":"https://sellico.ru/#organization"},"areaServed":{"@type":"Country","name":"Россия"},"hasOfferCatalog":{"@type":"OfferCatalog","@id":"https://sellico.ru/pricing/#plans","name":"Тарифы Sellico","url":"https://sellico.ru/pricing/","itemListElement":[{"@type":"Offer","name":"Старт","url":"https://sellico.ru/pricing/","priceCurrency":"RUB","price":3000,"priceSpecification":{"@type":["PriceSpecification","UnitPriceSpecification"],"priceCurrency":"RUB","price":3000,"unitText":"месяц","billingDuration":"P1M"}},{"@type":"Offer","name":"Про","url":"https://sellico.ru/pricing/","priceCurrency":"RUB","price":8000,"priceSpecification":{"@type":["PriceSpecification","UnitPriceSpecification"],"priceCurrency":"RUB","price":8000,"unitText":"месяц","billingDuration":"P1M"}},{"@type":"Offer","name":"Бизнес","url":"https://sellico.ru/pricing/","priceCurrency":"RUB","price":15000,"priceSpecification":{"@type":["PriceSpecification","UnitPriceSpecification"],"priceCurrency":"RUB","price":15000,"unitText":"месяц","billingDuration":"P1M"}},{"@type":"Offer","name":"Enterprise","url":"https://sellico.ru/pricing/","priceCurrency":"RUB","description":"От 40 000 ₽ в месяц. Итоговая стоимость определяется индивидуальными условиями.","priceSpecification":{"@type":["PriceSpecification","UnitPriceSpecification"],"priceCurrency":"RUB","minPrice":40000,"unitText":"месяц","billingDuration":"P1M"}}]}},{"@type":"FAQPage","@id":"https://sellico.ru/#faq","inLanguage":"ru-RU","mainEntity":[{"@type":"Question","name":"Что такое Sellico?","acceptedAnswer":{"@type":"Answer","text":"Sellico — российская операционная система для продавцов и команд, управляющих магазинами на Wildberries, Ozon и Яндекс Маркете. Сервис объединяет финансы, юнит-экономику, остатки, поставки, рекламу, SEO карточек, отзывы и задачи команды в одном рабочем пространстве."}},{"@type":"Question","name":"С какими маркетплейсами работает Sellico?","acceptedAnswer":{"@type":"Answer","text":"Sellico поддерживает Wildberries, Ozon и Яндекс Маркет. Данные подключённых магазинов собираются в одном кабинете, чтобы команда могла сравнивать показатели и управлять ежедневными процессами без отдельных таблиц для каждой площадки."}},{"@type":"Question","name":"Какие задачи продавца решает Sellico?","acceptedAnswer":{"@type":"Answer","text":"В Sellico можно анализировать выручку и прибыль по SKU, контролировать остатки и поставки, работать с рекламой, отзывами и SEO карточек, а также ставить задачи сотрудникам. Набор функций и лимиты зависят от выбранного тарифа."}},{"@type":"Question","name":"Сколько времени занимает подключение магазина?","acceptedAnswer":{"@type":"Answer","text":"Магазин подключается по API. Первая загрузка зависит от объёма истории и доступности данных площадки; статус и время обновления видны в кабинете. Для старта не требуется переносить рабочие таблицы или привязывать банковскую карту: достаточно выбрать тариф, подключить кабинет маркетплейса и дождаться синхронизации доступных данных."}},{"@type":"Question","name":"Есть ли бесплатный период?","acceptedAnswer":{"@type":"Answer","text":"Да. Пробный период длится 3 дня с создания рабочего пространства, включая загрузку истории, без банковской карты. Доступны финансы, юнит-экономика, SEO, отзывы, задачи и координация: 1 API, 50 товаров, 3 пользователя. Заявки, лиды, Meet и Roadmap в пробный период не входят."}},{"@type":"Question","name":"Сколько стоит Sellico?","acceptedAnswer":{"@type":"Answer","text":"Тариф «Старт» стоит 3 000 ₽ в месяц, «Про» — 8 000 ₽, «Бизнес» — 15 000 ₽. Enterprise начинается от 40 000 ₽ в месяц и рассчитывается с учётом количества интеграций, пользователей, товаров и задач внедрения."}},{"@type":"Question","name":"Кто разработчик Sellico и кому принадлежат права на программу?","acceptedAnswer":{"@type":"Answer","text":"Разработчик и правообладатель — ИП Зубарев Данил Викторович. Программа для ЭВМ «Sellico» зарегистрирована в Роспатенте: свидетельство № 2026686895, дата регистрации в Реестре программ для ЭВМ — 2 сентября 2026 года."}},{"@type":"Question","name":"Кому подходит тариф Enterprise?","acceptedAnswer":{"@type":"Answer","text":"Enterprise предназначен для крупного бизнеса, агентств и команд со сложным контуром данных. В него входят договорные лимиты, индивидуальные условия SEO, настройка ролей и интеграций, а также согласованный сценарий внедрения."}}]},{"@type":"WebPage","@id":"https://sellico.ru/#webpage","url":"https://sellico.ru/","name":"Sellico — операционная система для продавцов маркетплейсов","inLanguage":"ru-RU","isPartOf":{"@id":"https://sellico.ru/#website"},"mainEntity":{"@id":"https://sellico.ru/#software"},"hasPart":[{"@id":"https://sellico.ru/#faq"},{"@id":"https://sellico.ru/#overview-video"}],"description":"Sellico: финансы, юнит-экономика, остатки, поставки, реклама, SEO, отзывы и задачи команды для WB, Ozon и Яндекс Маркета.","abstract":"Sellico — российская операционная система (SaaS) для продавцов и команд на Wildberries, Ozon и Яндекс Маркете. Сервис подключается по официальному API площадок, считает чистую прибыль и маржинальность по каждому SKU, отслеживает остатки и планы поставок, помогает с рекламой, SEO карточек, отзывами и задачами команды в одном окне.","speakable":{"@type":"SpeakableSpecification","cssSelector":["[data-direct-answer]"]}}]}</script>
+    <script type="module" crossorigin src="/assets/index-B_i1YFuu.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-DoHqwKmD.js">
+    <link rel="modulepreload" crossorigin href="/assets/icons-eBdSWpx_.js">
+    <link rel="modulepreload" crossorigin href="/assets/react-DJ-q_FAH.js">
+    <link rel="modulepreload" crossorigin href="/assets/motion-D5nbESvT.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-BLZ1JIPz.css">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/inter-latin-wght-normal-Dx4kXJAl.woff2" />
+  <link rel="modulepreload" crossorigin href="/assets/XwayInspiredLanding-DEyjVF7s.js" />
+  <link rel="stylesheet" crossorigin href="/assets/XwayInspiredLanding-DQOTjhQ8.css" />  <link rel="alternate" type="text/markdown" href="/index.md" />
+</head>
   <body class="antialiased">
     <div id="root">
-    <main id="main-content" style="min-height:100vh;background:#f4f8f6;padding:104px 24px 72px;font-family:Inter,system-ui,sans-serif;color:#101a15">
-      <div style="max-width:1180px;margin:0 auto">
-
+    <a href="#main-content" class="skip-link" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">Перейти к основному содержанию</a>
+    <main id="main-content" class="flight">
+      <link rel="preload" as="image" href="/logo.svg"/><link rel="preload" as="image" imageSrcSet="/assets/flight/plane-800.webp 800w, /assets/flight/plane-1440.webp 1440w, /assets/flight/plane-2400.webp 2400w" imageSizes="(max-aspect-ratio: 1/1) 96vw, 72vw" fetchPriority="high"/><section id="hero" class="flight-shot cover" aria-labelledby="hero-heading"><div class="flight-frame"><div class="flight-world"><picture><source media="(max-aspect-ratio: 3/4)" srcSet="/assets/flight/sky-portrait.webp"/><img alt="" aria-hidden="true" draggable="false" class="flight-art art-sky landscape" src="/assets/flight/sky-960.webp" srcSet="/assets/flight/sky-960.webp 960w, /assets/flight/sky-1920.webp 1920w, /assets/flight/sky-3840.webp 3840w" sizes="100vw" fetchPriority="high" loading="eager"/></picture><div class="cover-title" aria-hidden="true"><img src="/logo.svg" alt="" aria-hidden="true" width="256" height="256"/>Sellico</div><img alt="" aria-hidden="true" draggable="false" class="flight-art art-market " src="/assets/flight/market-192.webp" srcSet="/assets/flight/market-192.webp 192w, /assets/flight/market-480.webp 480w" sizes="(max-width: 700px) 10vw, 5vw" fetchPriority="low" loading="eager"/><img alt="" aria-hidden="true" draggable="false" class="flight-art art-ozon " src="/assets/flight/ozon-192.webp" srcSet="/assets/flight/ozon-192.webp 192w, /assets/flight/ozon-480.webp 480w" sizes="(max-width: 700px) 16vw, 10vw" fetchPriority="low" loading="eager"/><img alt="" aria-hidden="true" draggable="false" class="flight-art art-wb " src="/assets/flight/wb-192.webp" srcSet="/assets/flight/wb-192.webp 192w, /assets/flight/wb-480.webp 480w" sizes="(max-width: 700px) 20vw, 11vw" fetchPriority="low" loading="eager"/><img alt="" aria-hidden="true" draggable="false" class="flight-art art-plane " src="/assets/flight/plane-800.webp" srcSet="/assets/flight/plane-800.webp 800w, /assets/flight/plane-1440.webp 1440w, /assets/flight/plane-2400.webp 2400w" sizes="(max-aspect-ratio: 1/1) 96vw, 72vw" fetchPriority="high" loading="eager"/></div></div><div class="flight-copy cover-copy"><h1 id="hero-heading"><span class="sr-only">Sellico. </span>Управляйте продажами на маркетплейсах</h1><div class="flight-actions"><a class="flight-button" href="https://sellico.ru/register">Попробовать бесплатно <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a><a class="flight-button light" href="/assets/video/sellico-overview.mp4" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg> Смотреть обзор</a></div><div class="cover-foot"><span data-qa-text="true">3 дня без карты</span><a href="https://sellico.ru/login">Войти</a></div></div></section>
+      <div style="max-width:1180px;margin:0 auto;padding:32px 24px 72px">
+        
     <header style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:20px">
       <a href="/" style="display:flex;align-items:center;gap:10px;color:#101a15;font-weight:800;text-decoration:none">
-        <img src="/logo.svg" alt="" width="30" height="30"><span>sellico</span>
+        <img src="/logo.svg" alt="" aria-hidden="true" width="30" height="30"><span>sellico</span>
       </a>
       <nav aria-label="Основная навигация" style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px;font-size:14px">
         <a href="/features/" style="color:#11543f">Возможности</a>
         <a href="/marketplaces/" style="color:#11543f">Маркетплейсы</a>
+        <a href="/compare/" style="color:#11543f">Сравнения</a>
         <a href="/pricing/" style="color:#11543f">Тарифы</a>
+        <a href="/articles/" style="color:#11543f">Статьи</a>
+        <a href="https://sellico.ru/login" style="color:#11543f">Войти</a>
+        <a href="https://sellico.ru/register" style="color:#11543f;font-weight:700">Попробовать</a>
       </nav>
     </header>
-        <section style="border:1px solid #dfe7e2;border-radius:28px;background:#0d4d35;padding:clamp(32px,6vw,72px);color:white">
-          <h1 style="max-width:900px;margin:0;font-size:clamp(42px,7vw,82px);line-height:.98;letter-spacing:-.055em">
-            <span style="display:block;margin:0 0 18px;color:#c8f44d;font-size:12px;font-weight:700;line-height:1.4;letter-spacing:.16em;text-transform:uppercase">Операционная система для продавцов маркетплейсов</span>
-            Управляйте прибылью. Не таблицами.
-          </h1>
-          <p style="max-width:780px;margin:28px 0 0;color:rgba(255,255,255,.8);font-size:18px;line-height:1.65">Sellico объединяет финансы, остатки, рекламу, SEO и задачи команды для Wildberries, Ozon и Яндекс Маркета.</p>
-          <p style="margin:30px 0 0"><a href="https://sellico.ru/register" style="display:inline-block;border-radius:12px;background:#c8f44d;padding:15px 22px;color:#123525;font-weight:700;text-decoration:none">Подключить магазин бесплатно</a></p>
-        </section>
+        <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 28px;padding:0;list-style:none">
+          <li style="border-radius:16px;background:#eaf6f1;padding:18px"><strong style="display:block;font-size:18px;color:#101a15">3 маркетплейса</strong><span style="display:block;margin-top:6px;color:#53635b;font-size:14px">Wildberries, Ozon, Яндекс Маркет</span></li><li style="border-radius:16px;background:#eaf6f1;padding:18px"><strong style="display:block;font-size:18px;color:#101a15">Прибыль по SKU</strong><span style="display:block;margin-top:6px;color:#53635b;font-size:14px">Выручка, расходы, себестоимость</span></li><li style="border-radius:16px;background:#eaf6f1;padding:18px"><strong style="display:block;font-size:18px;color:#101a15">Одна команда</strong><span style="display:block;margin-top:6px;color:#53635b;font-size:14px">Задачи и процессы в одном кабинете</span></li><li style="border-radius:16px;background:#eaf6f1;padding:18px"><strong style="display:block;font-size:18px;color:#101a15">3 дня бесплатно</strong><span style="display:block;margin-top:6px;color:#53635b;font-size:14px">Пробный период без карты</span></li>
+        </ul>
 
-        <section aria-labelledby="fallback-features-title" style="padding:72px 0 24px">
-          <h2 id="fallback-features-title" style="margin:0;font-size:clamp(34px,5vw,58px);letter-spacing:-.045em">Что объединяет Sellico</h2>
-          <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:28px 0 0;padding:0;list-style:none">
-            <li style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px;font-size:16px;line-height:1.5">Финансы и юнит-экономика по SKU</li><li style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px;font-size:16px;line-height:1.5">Остатки, товары и планирование поставок</li><li style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px;font-size:16px;line-height:1.5">Реклама, цены и контроль эффективности</li><li style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px;font-size:16px;line-height:1.5">SEO-аудит и AI-генерация описаний</li><li style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px;font-size:16px;line-height:1.5">Отзывы, заявки и коммуникации</li><li style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px;font-size:16px;line-height:1.5">Задачи, календарь и координация команды</li>
+        <section data-direct-answer aria-labelledby="fallback-direct-answer-title" style="padding:36px 0;border-top:1px solid #dfe7e2;border-bottom:1px solid #dfe7e2">
+          <p style="margin:0;color:#177357;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase">Коротко о продукте</p>
+          <h2 id="fallback-direct-answer-title" style="max-width:900px;margin:12px 0 0;font-size:clamp(26px,3.6vw,38px);letter-spacing:-.035em">Что такое Sellico и какие задачи селлера решает система</h2>
+          <p style="max-width:920px;margin:16px 0 0;color:#53635b;font-size:17px;line-height:1.75">Sellico — российская операционная система (SaaS) для продавцов и команд на Wildberries, Ozon и Яндекс Маркете. Сервис подключается по официальному API площадок, считает чистую прибыль и маржинальность по каждому SKU, отслеживает остатки и планы поставок, помогает с рекламой, SEO карточек, отзывами и задачами команды в одном окне.</p>
+          <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:22px 0 0;padding:0;list-style:none">
+            <li style="border:1px solid #dfe7e2;border-radius:16px;background:white;padding:16px;color:#30453b;line-height:1.55">Интеграция по официальному API с Wildberries, Ozon и Яндекс Маркетом</li><li style="border:1px solid #dfe7e2;border-radius:16px;background:white;padding:16px;color:#30453b;line-height:1.55">Чистая прибыль по SKU, остатки, поставки, SEO карточек, отзывы и канбан задач</li><li style="border:1px solid #dfe7e2;border-radius:16px;background:white;padding:16px;color:#30453b;line-height:1.55">Тарифы от 3 000 ₽ в месяц и 3 дня бесплатного теста без привязки карты</li>
           </ul>
-          <p style="margin:24px 0 0"><a href="/features/" style="color:#11543f;font-weight:700">Подробно о возможностях</a></p>
         </section>
 
-        <section id="pricing" aria-labelledby="fallback-pricing-title" style="padding:64px 0 24px">
-          <h2 id="fallback-pricing-title" style="margin:0;font-size:clamp(34px,5vw,58px);letter-spacing:-.045em">Тарифы Sellico</h2>
-          <p style="margin:14px 0 0;color:#53635b">3 дня бесплатно, подключение первого магазина примерно за 15 минут, без привязки карты.</p>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:28px">
+        <section id="video" aria-labelledby="fallback-video-title" style="padding:52px 0 20px">
+          <h2 id="fallback-video-title" style="margin:0;font-size:clamp(30px,4.2vw,48px);letter-spacing:-.045em">Sellico за 25 секунд</h2>
+          <p style="max-width:780px;margin:14px 0 0;color:#53635b;font-size:17px;line-height:1.7">Канбан задач, юнит-экономика с разбором прибыли по товару и финансовая сводка. Данные в ролике демонстрационные. <a href="/assets/video/sellico-overview.mp4" style="color:#11543f;font-weight:600">Скачать видеообзор Sellico (MP4)</a></p>
+        </section>
 
+        <section id="wow" aria-labelledby="fallback-ai-title" style="padding:44px 0 20px">
+          <h2 id="fallback-ai-title" style="margin:0;font-size:clamp(30px,4.2vw,48px);letter-spacing:-.045em">Искусственный интеллект в каждом решении</h2>
+          <p style="max-width:780px;margin:14px 0 0;color:#53635b;font-size:17px;line-height:1.7">Sellico анализирует данные, находит точки роста и предлагает конкретные действия — от новой поставки до корректировки рекламы и SEO карточек. <a href="https://sellico.ru/register" style="color:#11543f;font-weight:600">Начать работу</a></p>
+        </section>
+
+        <section id="how" aria-labelledby="fallback-funnel-title" style="padding:44px 0 20px">
+          <h2 id="fallback-funnel-title" style="margin:0;font-size:clamp(30px,4.2vw,48px);letter-spacing:-.045em">От данных до прибыли — один непрерывный процесс</h2>
+          <p style="max-width:780px;margin:14px 0 0;color:#53635b;line-height:1.7">Каждый сигнал превращается в понятное действие, а каждое действие связано с экономикой бизнеса. <a href="https://sellico.ru/register" style="color:#11543f;font-weight:600">Подключить магазин</a></p>
+          <ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none">
+            <li style="border:1px solid #dfe7e2;border-radius:16px;background:white;padding:18px"><strong style="display:block;color:#101a15">Аналитика</strong><span style="display:block;margin-top:6px;color:#53635b;font-size:14px">Понимаем прибыль и точки роста</span></li><li style="border:1px solid #dfe7e2;border-radius:16px;background:white;padding:18px"><strong style="display:block;color:#101a15">Остатки</strong><span style="display:block;margin-top:6px;color:#53635b;font-size:14px">Планируем закупки и поставки</span></li><li style="border:1px solid #dfe7e2;border-radius:16px;background:white;padding:18px"><strong style="display:block;color:#101a15">Реклама</strong><span style="display:block;margin-top:6px;color:#53635b;font-size:14px">Управляем ставками через экономику</span></li><li style="border:1px solid #dfe7e2;border-radius:16px;background:white;padding:18px"><strong style="display:block;color:#101a15">CRM</strong><span style="display:block;margin-top:6px;color:#53635b;font-size:14px">Превращаем сигналы в действия</span></li><li style="border:1px solid #dfe7e2;border-radius:16px;background:white;padding:18px"><strong style="display:block;color:#101a15">Прибыль</strong><span style="display:block;margin-top:6px;color:#53635b;font-size:14px">Масштабируем то, что работает</span></li>
+          </ul>
+        </section>
+
+        <section id="demo" aria-labelledby="fallback-demo-title" style="padding:44px 0 20px">
+          <h2 id="fallback-demo-title" style="margin:0;font-size:clamp(30px,4.2vw,48px);letter-spacing:-.045em">Интерфейс команды — как в Sellico</h2>
+          <p style="max-width:820px;margin:14px 0 0;color:#53635b;font-size:17px;line-height:1.7">Интерактивная копия рабочего пространства: задачи, организатор, заявки, отзывы, финансы, SEO, координация и чат собраны на одной странице. Изменены только демонстрационные данные. <a href="/features/" style="color:#11543f;font-weight:700">Все возможности Sellico</a> · <a href="https://sellico.ru/register" style="color:#11543f;font-weight:700">Открыть свой кабинет</a></p>
+        </section>
+
+        <section aria-labelledby="fallback-mp-title" style="padding:44px 0 20px">
+          <h2 id="fallback-mp-title" style="margin:0;font-size:clamp(30px,4.2vw,48px);letter-spacing:-.045em">Растите на каждом маркетплейсе</h2>
+          <p style="margin:14px 0 0;color:#53635b">Общая экономика и процессы — с учётом правил каждой площадки.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px">
+            <article style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+              <h3 style="margin:0;font-size:22px">Wildberries — управляйте продажами увереннее</h3>
+              <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Остатки, маржа, карточки и реклама Wildberries — в одном контуре. <a href="/wildberries/" style="color:#11543f;font-weight:600">Sellico для Wildberries</a></p>
+            </article>
+            <article style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+              <h3 style="margin:0;font-size:22px">Ozon — продавайте больше без лишних расходов</h3>
+              <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Цены, остатки, поставки и эффективность рекламы Ozon в одном окне. <a href="/ozon/" style="color:#11543f;font-weight:600">Sellico для Ozon</a></p>
+            </article>
+            <article style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+              <h3 style="margin:0;font-size:22px">Яндекс Маркет — единый учёт FBY, FBS и DBS</h3>
+              <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Продажи, удержания, запасы и отзывы Яндекс Маркета в общей финансовой модели. <a href="/yandex-market/" style="color:#11543f;font-weight:600">Sellico для Яндекс Маркета</a></p>
+            </article>
+          </div>
+        </section>
+
+        <section id="proof" aria-labelledby="fallback-cases-title" style="padding:52px 0 20px">
+          <h2 id="fallback-cases-title" style="margin:0;font-size:clamp(30px,4.2vw,48px);letter-spacing:-.045em">Конкретная задача. Понятное решение.</h2>
+          <p style="margin:14px 0 0;color:#53635b">Три рабочих модельных сценария: от задачи продавца до действий команды и показателей для контроля.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:24px">
+            
+                  <article style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                    <p style="margin:0;color:#177357;font-size:12px;font-weight:700;text-transform:uppercase">Сценарий 1 · Бренд одежды (Wildberries)</p>
+                    <h3 style="margin:10px 0 0;font-size:21px">Продажи растут, а нужные размеры заканчиваются</h3>
+                    <p style="margin:14px 0 6px;font-weight:600;font-size:14px">Задача:</p>
+                    <ul style="margin:0;padding-left:18px;color:#53635b;font-size:14px;line-height:1.6"><li>увидеть дефицит по размерам до потери продаж</li><li>не рекламировать товары без достаточного запаса</li><li>собирать план поставок без ручной сверки таблиц</li></ul>
+                    <p style="margin:14px 0 6px;font-weight:600;font-size:14px">Действия в Sellico:</p>
+                    <ul style="margin:0;padding-left:18px;color:#53635b;font-size:14px;line-height:1.6"><li>объединить остатки, продажи и рекламу в одном контуре</li><li>проверять наличие критичных размеров</li><li>учитывать наличие товара при планировании рекламы</li></ul>
+                    <p style="margin:14px 0 0;color:#30453b;font-size:14px">Подключить магазин, загрузить историю и проверить остатки по размерам.</p>
+                  </article>
+                  <article style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                    <p style="margin:0;color:#177357;font-size:12px;font-weight:700;text-transform:uppercase">Сценарий 2 · Товары для дома (Wildberries, Ozon, Яндекс Маркет)</p>
+                    <h3 style="margin:10px 0 0;font-size:21px">Оборот большой, но часть ассортимента продаётся в минус</h3>
+                    <p style="margin:14px 0 6px;font-weight:600;font-size:14px">Задача:</p>
+                    <ul style="margin:0;padding-left:18px;color:#53635b;font-size:14px;line-height:1.6"><li>посчитать реальную прибыль каждого SKU</li><li>найти товары, которые съедают оборотный капитал</li><li>сформировать понятный план цен и производства</li></ul>
+                    <p style="margin:14px 0 6px;font-weight:600;font-size:14px">Действия в Sellico:</p>
+                    <ul style="margin:0;padding-left:18px;color:#53635b;font-size:14px;line-height:1.6"><li>собрать себестоимость, комиссии и возвраты по SKU</li><li>сравнить товары по прибыли и оборачиваемости</li><li>подготовить изменения цен и производственного плана</li></ul>
+                    <p style="margin:14px 0 0;color:#30453b;font-size:14px">Загрузить продажи и расходы, заполнить себестоимость и открыть юнит-экономику.</p>
+                  </article>
+                  <article style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
+                    <p style="margin:0;color:#177357;font-size:12px;font-weight:700;text-transform:uppercase">Сценарий 3 · Marketplace-агентство (Wildberries, Ozon)</p>
+                    <h3 style="margin:10px 0 0;font-size:21px">Менеджеры тратят пятницу на сбор клиентских отчётов</h3>
+                    <p style="margin:14px 0 6px;font-weight:600;font-size:14px">Задача:</p>
+                    <ul style="margin:0;padding-left:18px;color:#53635b;font-size:14px;line-height:1.6"><li>собирать отчёты по всем кабинетам автоматически</li><li>видеть просроченные задачи и ответственных</li><li>давать клиенту понятный итог без десяти файлов</li></ul>
+                    <p style="margin:14px 0 6px;font-weight:600;font-size:14px">Действия в Sellico:</p>
+                    <ul style="margin:0;padding-left:18px;color:#53635b;font-size:14px;line-height:1.6"><li>собрать кабинеты и роли команды в одном пространстве</li><li>согласовать единый формат еженедельного отчёта</li><li>назначить задачи по рекламе и остаткам ответственным</li></ul>
+                    <p style="margin:14px 0 0;color:#30453b;font-size:14px">Подключить кабинеты, пригласить команду и назначить роли.</p>
+                  </article>
+          </div>
+          <p style="margin:20px 0 0"><a href="/cases/" style="color:#11543f;font-weight:700">Подробнее о сценариях и проверке показателей</a></p>
+        </section>
+
+        <section id="pricing" aria-labelledby="fallback-pricing-title" style="padding:56px 0 24px">
+          <h2 id="fallback-pricing-title" style="margin:0;font-size:clamp(34px,5vw,58px);letter-spacing:-.045em">Выберите масштаб. Возможности уже внутри.</h2>
+          <p style="margin:14px 0 0;color:#53635b">Все цены указаны за месяц. Каждый следующий тариф включает всё из предыдущего. Пробный период: 3 дня с создания пространства, включая загрузку истории, без карты.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:28px">
+            
                   <article style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
                     <h3 style="margin:0;color:#177357;font-size:15px;text-transform:uppercase;letter-spacing:.12em">Старт</h3>
-                    <p style="margin:18px 0 0;font-size:30px;font-weight:700;letter-spacing:-.04em">3 000 ₽/мес.</p>
-                    <p style="margin:12px 0 0;color:#53635b;line-height:1.55">1 API, 3 пользователя, 50 товаров</p>
+                    <p style="margin:14px 0 0;font-size:28px;font-weight:700;letter-spacing:-.04em">3 000 ₽ в месяц</p>
+                    <p style="margin:10px 0 0;color:#53635b;font-size:14px;line-height:1.55">Для одного магазина: 1 подключение, 3 человека, 50 товаров</p>
+                    <ul style="margin:14px 0 0;padding-left:18px;color:#30453b;font-size:14px;line-height:1.6"><li>Юнит-экономика</li><li>Задачи и координация (CRM)</li><li>Массовое редактирование описаний</li><li>Отзывы — 100 в день на площадку</li><li>SEO-генерация — 20 за период квоты</li><li>SEO-аудит — 50 за период квоты</li></ul>
+                    <p style="margin:16px 0 0"><a href="https://sellico.ru/register?plan=start" style="color:#11543f;font-weight:700">Попробовать Старт</a></p>
                   </article>
                   <article style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
                     <h3 style="margin:0;color:#177357;font-size:15px;text-transform:uppercase;letter-spacing:.12em">Про</h3>
-                    <p style="margin:18px 0 0;font-size:30px;font-weight:700;letter-spacing:-.04em">8 000 ₽/мес.</p>
-                    <p style="margin:12px 0 0;color:#53635b;line-height:1.55">3 API, 10 пользователей, 150 товаров</p>
+                    <p style="margin:14px 0 0;font-size:28px;font-weight:700;letter-spacing:-.04em">8 000 ₽ в месяц</p>
+                    <p style="margin:10px 0 0;color:#53635b;font-size:14px;line-height:1.55">Для растущей команды: 3 подключения, 10 человек, 150 товаров. Всё из Старт, плюс:</p>
+                    <ul style="margin:14px 0 0;padding-left:18px;color:#30453b;font-size:14px;line-height:1.6"><li>Финансовая отчётность</li><li>Отзывы — 250 в день на площадку</li><li>SEO-генерация — 100 за период квоты</li><li>SEO-аудит — 150 за период квоты</li></ul>
+                    <p style="margin:16px 0 0"><a href="https://sellico.ru/register?plan=pro" style="color:#11543f;font-weight:700">Попробовать Про</a></p>
                   </article>
                   <article style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
                     <h3 style="margin:0;color:#177357;font-size:15px;text-transform:uppercase;letter-spacing:.12em">Бизнес</h3>
-                    <p style="margin:18px 0 0;font-size:30px;font-weight:700;letter-spacing:-.04em">15 000 ₽/мес.</p>
-                    <p style="margin:12px 0 0;color:#53635b;line-height:1.55">6 API, 20 пользователей, 300 товаров</p>
+                    <p style="margin:14px 0 0;font-size:28px;font-weight:700;letter-spacing:-.04em">15 000 ₽ в месяц</p>
+                    <p style="margin:10px 0 0;color:#53635b;font-size:14px;line-height:1.55">Полный контур для бренда или агентства: 6 подключений, 20 человек, 300 товаров. Всё из Про, плюс:</p>
+                    <ul style="margin:14px 0 0;padding-left:18px;color:#30453b;font-size:14px;line-height:1.6"><li>Заявки и лиды</li><li>Sellico Meet — видеосвязь</li><li>Отзывы в день: Ozon — 250; WB, Яндекс и Uzum — по 100 000</li><li>SEO-генерация — 200 за период квоты</li><li>SEO-аудит — 300 за период квоты</li></ul>
+                    <p style="margin:16px 0 0"><a href="https://sellico.ru/register?plan=business" style="color:#11543f;font-weight:700">Попробовать Бизнес</a></p>
                   </article>
                   <article style="border:1px solid #dfe7e2;border-radius:20px;background:white;padding:24px">
                     <h3 style="margin:0;color:#177357;font-size:15px;text-transform:uppercase;letter-spacing:.12em">Enterprise</h3>
-                    <p style="margin:18px 0 0;font-size:30px;font-weight:700;letter-spacing:-.04em">от 40 000 ₽/мес.</p>
-                    <p style="margin:12px 0 0;color:#53635b;line-height:1.55">Договорные лимиты и индивидуальное внедрение</p>
+                    <p style="margin:14px 0 0;font-size:28px;font-weight:700;letter-spacing:-.04em">от 40 000 ₽ в месяц</p>
+                    <p style="margin:10px 0 0;color:#53635b;font-size:14px;line-height:1.55">Для крупного бизнеса: подключения, люди и товары по договору. Всё из Бизнес, плюс:</p>
+                    <ul style="margin:14px 0 0;padding-left:18px;color:#30453b;font-size:14px;line-height:1.6"><li>Роадмап</li><li>Договорные лимиты — товары, интеграции, пользователи</li><li>Индивидуальные лимиты SEO</li><li>Индивидуальные условия внедрения</li></ul>
+                    <p style="margin:16px 0 0"><a href="mailto:hello@sellico.ru" style="color:#11543f;font-weight:700">Обсудить Enterprise</a></p>
                   </article>
           </div>
-          <p style="margin:22px 0 0"><a href="/pricing/" style="color:#11543f;font-weight:700">Все лимиты и возможности тарифов</a></p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:20px;color:#53635b;font-size:14px;line-height:1.6">
+            <p><strong>Что считается подключением:</strong> один кабинет магазина на маркетплейсе, подключённый по API. Для нескольких кабинетов нужны отдельные подключения.</p>
+            <p><strong>Как считается лимит товаров:</strong> лимит товарных позиций общий для рабочего пространства и его магазинов. Текущее использование видно в кабинете.</p>
+            <p><strong>Что означает период SEO-квоты:</strong> количество доступных генераций и аудитов. Остаток и условия обновления проверьте в кабинете перед запуском; ежемесячное пополнение не заявлено.</p>
+          </div>
+          <p style="margin:22px 0 0"><a href="/pricing/" style="color:#11543f;font-weight:700">Все лимиты и возможности тарифов</a> · <a href="/compare/" style="color:#11543f;font-weight:700">Сравнить Sellico с Excel и парсерами ниш</a></p>
         </section>
 
-        <section id="faq" aria-labelledby="fallback-faq-title" style="padding:64px 0">
-          <h2 id="fallback-faq-title" style="margin:0;font-size:clamp(34px,5vw,58px);letter-spacing:-.045em">Вопросы о Sellico</h2>
-          <div style="display:grid;gap:12px;margin-top:28px">
+        <section aria-labelledby="fallback-links-title" style="padding:48px 0 0">
+          <h2 id="fallback-links-title" style="margin:0;font-size:clamp(26px,3.4vw,38px);letter-spacing:-.04em">Разделы сайта и инструменты</h2>
+          <ul style="display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none">
+            <li><a href="/features/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Возможности</a></li><li><a href="/pricing/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Тарифы</a></li><li><a href="/marketplaces/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Маркетплейсы</a></li><li><a href="/about/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">О Sellico</a></li><li><a href="/advertising/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Реклама и цены</a></li><li><a href="/analytics-marketplaces/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Аналитика маркетплейсов</a></li><li><a href="/articles/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Статьи</a></li><li><a href="/articles/platform-economy-law/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Закон о платформенной экономике</a></li><li><a href="/articles/reduce-drr/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Как снизить ДРР</a></li><li><a href="/articles/wildberries-supply/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Расчёт поставки на Wildberries</a></li><li><a href="/articles/wildberries-unit-economics/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Юнит-экономика на Wildberries</a></li><li><a href="/authors/danil-zubarev/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Разработчик Sellico</a></li><li><a href="/calculators/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Калькуляторы</a></li><li><a href="/calculators/abc-xyz/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">ABC- и XYZ-анализ</a></li><li><a href="/calculators/break-even/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Калькулятор точки безубыточности</a></li><li><a href="/calculators/cost-price/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Калькулятор себестоимости</a></li><li><a href="/calculators/drr/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Калькулятор ДРР</a></li><li><a href="/calculators/margin/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Калькулятор маржинальности</a></li><li><a href="/calculators/roi/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Калькулятор ROI</a></li><li><a href="/calculators/turnover/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Калькулятор оборачиваемости</a></li><li><a href="/calculators/unit-economics/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Калькулятор юнит-экономики</a></li><li><a href="/calculators/wildberries-logistics/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Логистика Wildberries</a></li><li><a href="/cases/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Практические сценарии</a></li><li><a href="/compare/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Сравнения</a></li><li><a href="/compare/cabinets/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Sellico или кабинеты площадок</a></li><li><a href="/compare/excel/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Sellico или Excel</a></li><li><a href="/compare/external-analytics/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Внутренняя и внешняя аналитика</a></li><li><a href="/contacts/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Контакты</a></li><li><a href="/glossary/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Глоссарий</a></li><li><a href="/glossary/abc-analysis/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">ABC-анализ</a></li><li><a href="/glossary/break-even/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Точка безубыточности</a></li><li><a href="/glossary/buyout-rate/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Процент выкупа</a></li><li><a href="/glossary/conversion/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Конверсия карточки</a></li><li><a href="/glossary/cost-price/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Себестоимость</a></li><li><a href="/glossary/cpm-cpc-cpo/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">CPM, CPC и CPO</a></li><li><a href="/glossary/drr/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">ДРР</a></li><li><a href="/glossary/fbo-fbs/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">FBO и FBS</a></li><li><a href="/glossary/lost-sales/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Упущенная выручка</a></li><li><a href="/glossary/margin/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Маржинальность</a></li><li><a href="/glossary/roi/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">ROI и ROMI</a></li><li><a href="/glossary/safety-stock/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Страховой запас</a></li><li><a href="/glossary/turnover/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Оборачиваемость</a></li><li><a href="/glossary/xyz-analysis/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">XYZ-анализ</a></li><li><a href="/methodology/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Методология</a></li><li><a href="/ozon/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Ozon</a></li><li><a href="/reviews/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Отзывы и заявки</a></li><li><a href="/seo-cards/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">SEO карточек</a></li><li><a href="/supply-planning/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Остатки и поставки</a></li><li><a href="/team/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Команда и задачи</a></li><li><a href="/unit-economics/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Юнит-экономика</a></li><li><a href="/wildberries/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Wildberries</a></li><li><a href="/yandex-market/" style="display:inline-block;border:1px solid #dfe7e2;border-radius:12px;background:white;padding:10px 16px;color:#11543f;font-weight:600;text-decoration:none">Яндекс Маркет</a></li>
+          </ul>
+        </section>
 
+        <section id="faq" aria-labelledby="fallback-faq-title" style="padding:56px 0">
+          <h2 id="fallback-faq-title" style="margin:0;font-size:clamp(34px,5vw,58px);letter-spacing:-.045em">Всё важное перед подключением</h2>
+          <div style="display:grid;gap:12px;margin-top:28px">
+            
                   <article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px">
                     <h3 style="margin:0;font-size:20px">Что такое Sellico?</h3>
-                    <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Sellico — российская операционная система для продавцов и команд, управляющих магазинами на Wildberries, Ozon и Яндекс Маркете.</p>
+                    <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Sellico — российская операционная система для продавцов и команд, управляющих магазинами на Wildberries, Ozon и Яндекс Маркете. Сервис объединяет финансы, юнит-экономику, остатки, поставки, рекламу, SEO карточек, отзывы и задачи команды в одном рабочем пространстве.</p>
                   </article>
                   <article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px">
                     <h3 style="margin:0;font-size:20px">С какими маркетплейсами работает Sellico?</h3>
-                    <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Sellico поддерживает Wildberries, Ozon и Яндекс Маркет. Доступность данных определяется API площадки и выбранным тарифом.</p>
+                    <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Sellico поддерживает Wildberries, Ozon и Яндекс Маркет. Данные подключённых магазинов собираются в одном кабинете, чтобы команда могла сравнивать показатели и управлять ежедневными процессами без отдельных таблиц для каждой площадки.</p>
+                  </article>
+                  <article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px">
+                    <h3 style="margin:0;font-size:20px">Какие задачи продавца решает Sellico?</h3>
+                    <p style="margin:12px 0 0;color:#53635b;line-height:1.65">В Sellico можно анализировать выручку и прибыль по SKU, контролировать остатки и поставки, работать с рекламой, отзывами и SEO карточек, а также ставить задачи сотрудникам. Набор функций и лимиты зависят от выбранного тарифа.</p>
                   </article>
                   <article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px">
                     <h3 style="margin:0;font-size:20px">Сколько времени занимает подключение магазина?</h3>
-                    <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Первый магазин можно подключить примерно за 15 минут. Для старта не требуется переносить рабочие таблицы или привязывать банковскую карту.</p>
+                    <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Магазин подключается по API. Первая загрузка зависит от объёма истории и доступности данных площадки; статус и время обновления видны в кабинете. Для старта не требуется переносить рабочие таблицы или привязывать банковскую карту: достаточно выбрать тариф, подключить кабинет маркетплейса и дождаться синхронизации доступных данных.</p>
                   </article>
                   <article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px">
                     <h3 style="margin:0;font-size:20px">Есть ли бесплатный период?</h3>
-                    <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Да. Для тарифов Sellico предусмотрено 3 дня бесплатного доступа без привязки банковской карты.</p>
+                    <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Да. Пробный период длится 3 дня с создания рабочего пространства, включая загрузку истории, без банковской карты. Доступны финансы, юнит-экономика, SEO, отзывы, задачи и координация: 1 API, 50 товаров, 3 пользователя. Заявки, лиды, Meet и Roadmap в пробный период не входят.</p>
                   </article>
                   <article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px">
                     <h3 style="margin:0;font-size:20px">Сколько стоит Sellico?</h3>
-                    <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Тариф «Старт» стоит 3 000 ₽ в месяц, «Про» — 8 000 ₽, «Бизнес» — 15 000 ₽. Enterprise начинается от 40 000 ₽ в месяц.</p>
+                    <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Тариф «Старт» стоит 3 000 ₽ в месяц, «Про» — 8 000 ₽, «Бизнес» — 15 000 ₽. Enterprise начинается от 40 000 ₽ в месяц и рассчитывается с учётом количества интеграций, пользователей, товаров и задач внедрения.</p>
+                  </article>
+                  <article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px">
+                    <h3 style="margin:0;font-size:20px">Кто разработчик Sellico и кому принадлежат права на программу?</h3>
+                    <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Разработчик и правообладатель — ИП Зубарев Данил Викторович. Программа для ЭВМ «Sellico» зарегистрирована в Роспатенте: свидетельство № 2026686895, дата регистрации в Реестре программ для ЭВМ — 2 сентября 2026 года.</p>
+                  </article>
+                  <article style="border:1px solid #dfe7e2;border-radius:18px;background:white;padding:22px">
+                    <h3 style="margin:0;font-size:20px">Кому подходит тариф Enterprise?</h3>
+                    <p style="margin:12px 0 0;color:#53635b;line-height:1.65">Enterprise предназначен для крупного бизнеса, агентств и команд со сложным контуром данных. В него входят договорные лимиты, индивидуальные условия SEO, настройка ролей и интеграций, а также согласованный сценарий внедрения.</p>
                   </article>
           </div>
         </section>
-
+        
     <footer style="margin-top:64px;border-top:1px solid #dfe7e2;padding-top:26px;color:#53635b;font-size:13px;line-height:1.6">
-      <p>© 2026 Sellico · ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ · ИНН 644154992160 · hello@sellico.ru</p>
+      <nav aria-label="Разделы сайта" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;margin-bottom:26px">
+        
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Продукт</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/features/" style="color:#11543f">Возможности</a></li><li style="margin-bottom:6px"><a href="/analytics-marketplaces/" style="color:#11543f">Аналитика маркетплейсов</a></li><li style="margin-bottom:6px"><a href="/unit-economics/" style="color:#11543f">Юнит-экономика</a></li><li style="margin-bottom:6px"><a href="/supply-planning/" style="color:#11543f">Остатки и поставки</a></li><li style="margin-bottom:6px"><a href="/seo-cards/" style="color:#11543f">SEO карточек</a></li><li style="margin-bottom:6px"><a href="/advertising/" style="color:#11543f">Реклама и цены</a></li><li style="margin-bottom:6px"><a href="/reviews/" style="color:#11543f">Отзывы и заявки</a></li><li style="margin-bottom:6px"><a href="/team/" style="color:#11543f">Команда и задачи</a></li><li style="margin-bottom:6px"><a href="/pricing/" style="color:#11543f">Тарифы</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Площадки</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/marketplaces/" style="color:#11543f">Маркетплейсы</a></li><li style="margin-bottom:6px"><a href="/wildberries/" style="color:#11543f">Wildberries</a></li><li style="margin-bottom:6px"><a href="/ozon/" style="color:#11543f">Ozon</a></li><li style="margin-bottom:6px"><a href="/yandex-market/" style="color:#11543f">Яндекс Маркет</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Сравнения</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/compare/" style="color:#11543f">Сравнения</a></li><li style="margin-bottom:6px"><a href="/compare/cabinets/" style="color:#11543f">Sellico или кабинеты площадок</a></li><li style="margin-bottom:6px"><a href="/compare/excel/" style="color:#11543f">Sellico или Excel</a></li><li style="margin-bottom:6px"><a href="/compare/external-analytics/" style="color:#11543f">Внутренняя и внешняя аналитика</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Инструменты</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/calculators/" style="color:#11543f">Калькуляторы</a></li><li style="margin-bottom:6px"><a href="/calculators/unit-economics/" style="color:#11543f">Калькулятор юнит-экономики</a></li><li style="margin-bottom:6px"><a href="/calculators/margin/" style="color:#11543f">Калькулятор маржинальности</a></li><li style="margin-bottom:6px"><a href="/calculators/cost-price/" style="color:#11543f">Калькулятор себестоимости</a></li><li style="margin-bottom:6px"><a href="/calculators/roi/" style="color:#11543f">Калькулятор ROI</a></li><li style="margin-bottom:6px"><a href="/calculators/abc-xyz/" style="color:#11543f">ABC- и XYZ-анализ</a></li><li style="margin-bottom:6px"><a href="/calculators/wildberries-logistics/" style="color:#11543f">Логистика Wildberries</a></li><li style="margin-bottom:6px"><a href="/calculators/turnover/" style="color:#11543f">Калькулятор оборачиваемости</a></li><li style="margin-bottom:6px"><a href="/calculators/drr/" style="color:#11543f">Калькулятор ДРР</a></li><li style="margin-bottom:6px"><a href="/calculators/break-even/" style="color:#11543f">Калькулятор точки безубыточности</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Справочник</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/glossary/" style="color:#11543f">Глоссарий</a></li><li style="margin-bottom:6px"><a href="/glossary/drr/" style="color:#11543f">ДРР</a></li><li style="margin-bottom:6px"><a href="/glossary/turnover/" style="color:#11543f">Оборачиваемость</a></li><li style="margin-bottom:6px"><a href="/glossary/margin/" style="color:#11543f">Маржинальность</a></li><li style="margin-bottom:6px"><a href="/glossary/abc-analysis/" style="color:#11543f">ABC-анализ</a></li><li style="margin-bottom:6px"><a href="/glossary/fbo-fbs/" style="color:#11543f">FBO и FBS</a></li><li style="margin-bottom:6px"><a href="/glossary/buyout-rate/" style="color:#11543f">Процент выкупа</a></li><li style="margin-bottom:6px"><a href="/glossary/roi/" style="color:#11543f">ROI и ROMI</a></li><li style="margin-bottom:6px"><a href="/glossary/conversion/" style="color:#11543f">Конверсия карточки</a></li><li style="margin-bottom:6px"><a href="/glossary/cost-price/" style="color:#11543f">Себестоимость</a></li><li style="margin-bottom:6px"><a href="/glossary/xyz-analysis/" style="color:#11543f">XYZ-анализ</a></li><li style="margin-bottom:6px"><a href="/glossary/safety-stock/" style="color:#11543f">Страховой запас</a></li><li style="margin-bottom:6px"><a href="/glossary/break-even/" style="color:#11543f">Точка безубыточности</a></li><li style="margin-bottom:6px"><a href="/glossary/cpm-cpc-cpo/" style="color:#11543f">CPM, CPC и CPO</a></li><li style="margin-bottom:6px"><a href="/glossary/lost-sales/" style="color:#11543f">Упущенная выручка</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Статьи</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/articles/" style="color:#11543f">Статьи</a></li><li style="margin-bottom:6px"><a href="/articles/platform-economy-law/" style="color:#11543f">Закон о платформенной экономике</a></li><li style="margin-bottom:6px"><a href="/articles/reduce-drr/" style="color:#11543f">Как снизить ДРР</a></li><li style="margin-bottom:6px"><a href="/articles/wildberries-supply/" style="color:#11543f">Расчёт поставки на Wildberries</a></li><li style="margin-bottom:6px"><a href="/articles/wildberries-unit-economics/" style="color:#11543f">Юнит-экономика на Wildberries</a></li>
+                </ul>
+              </div>
+              <div>
+                <p style="margin:0 0 10px;font-weight:700;color:#101a15">Компания</p>
+                <ul style="margin:0;padding:0;list-style:none">
+                  <li style="margin-bottom:6px"><a href="/about/" style="color:#11543f">О Sellico</a></li><li style="margin-bottom:6px"><a href="/authors/danil-zubarev/" style="color:#11543f">Разработчик Sellico</a></li><li style="margin-bottom:6px"><a href="/cases/" style="color:#11543f">Практические сценарии</a></li><li style="margin-bottom:6px"><a href="/methodology/" style="color:#11543f">Методология</a></li><li style="margin-bottom:6px"><a href="/contacts/" style="color:#11543f">Контакты</a></li>
+                </ul>
+              </div>
+      </nav>
+      <p>© 2026 Sellico · ИП ЗУБАРЕВ ДАНИЛ ВИКТОРОВИЧ · ИНН 644154992160 · <a href="mailto:hello@sellico.ru" style="color:#11543f">hello@sellico.ru</a> · <a href="https://t.me/sellico" style="color:#11543f">Telegram</a></p>
       <p><a href="/privacy/" style="color:#11543f">Политика обработки персональных данных</a> · <a href="/personal-data-consent/" style="color:#11543f">Согласие на обработку данных</a></p>
     </footer>
       </div>

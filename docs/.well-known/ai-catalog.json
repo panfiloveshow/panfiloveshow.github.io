@@ -1,0 +1,40 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Sellico",
+    "identifier": "https://sellico.ru/"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:sellico.ru:mcp:public-tools",
+      "displayName": "Публичный MCP-сервер Sellico (поиск страниц, тарифы и калькуляторы)",
+      "type": "application/mcp-server-card+json",
+      "url": "https://sellico.ru/.well-known/mcp/server-card.json",
+      "representativeQueries": [
+        "Посчитай юнит-экономику и маржинальность товара для Wildberries и Ozon",
+        "Сравни Sellico с Excel, внешними парсерами и кабинетами маркетплейсов",
+        "Какие тарифы и лимиты действуют в Sellico?"
+      ]
+    },
+    {
+      "identifier": "urn:air:sellico.ru:a2a:public-agent",
+      "displayName": "Публичный A2A-агент Sellico",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://sellico.ru/.well-known/agent-card.json",
+      "representativeQueries": [
+        "Сколько стоит Sellico и какие условия пробного периода?",
+        "Где найти калькуляторы и руководства для селлеров маркетплейсов?"
+      ]
+    },
+    {
+      "identifier": "urn:air:sellico.ru:skill:public-information",
+      "displayName": "Навык чтения публичной информации Sellico",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://sellico.ru/.well-known/agent-skills/sellico-public/SKILL.md",
+      "representativeQueries": [
+        "Какие маркетплейсы поддерживает Sellico?",
+        "Как рассчитать маржу товара?"
+      ]
+    }
+  ]
+}

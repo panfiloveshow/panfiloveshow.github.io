@@ -1,0 +1,34 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://sellico.ru/api/public/billing-plans",
+      "service-desc": [
+        {
+          "href": "https://sellico.ru/openapi.json",
+          "type": "application/vnd.oai.openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://sellico.ru/agents.md",
+          "type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "anchor": "https://sellico.ru/mcp",
+      "service-desc": [
+        {
+          "href": "https://sellico.ru/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://sellico.ru/agents.md",
+          "type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}
