@@ -45,7 +45,7 @@ export function FlightStory({ onOverview }: { onOverview: () => void }) {
                   '(max-aspect-ratio: 6/5) min(80vw, 48svh), min(46vw, 80svh)'} lazy />
               {subject === 'van'
                 ? <FlightArt name="market" sizes="8vw" lazy />
-                : <FlightArt name="cloud" className="cloud-edge" sizes="100vw" lazy />}
+                : <div className="flight-art cloud-edge" />}
             </div>
           </div>
           <div className="flight-copy chapter-copy">
@@ -57,7 +57,7 @@ export function FlightStory({ onOverview }: { onOverview: () => void }) {
           </div>
         </section>
       ))}
-      <FlightArt name="cloud" className="flight-passage" sizes="100vw" />
+      <div className="flight-art flight-passage" aria-hidden="true" />
     </div>
   );
 }

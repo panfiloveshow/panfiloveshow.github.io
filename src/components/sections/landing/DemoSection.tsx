@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from 'react';
+import { lazy, startTransition, Suspense, useEffect, useRef, useState } from 'react';
 import { useInView } from 'framer-motion';
 import { Play } from 'lucide-react';
 import { SECTION_IDS } from '@/lib/anchors';
@@ -11,8 +11,32 @@ const OperationalWorkspaceDemo = lazy(() =>
 
 export function DemoSection({ onOverview }: { onOverview: () => void }) {
   const demo = useRef<HTMLDivElement>(null);
-  const visible = useInView(demo, { once: true, margin: '800px 0px' });
+  const [visible, setVisible] = useState(false);
+  const near = useInView(demo, { once: visible, margin: '800px 0px' });
 
+  // The first render builds a dashboard with charts and a table. Wait for
+  // a pause in a swipe before mounting it; the canvas already reserves space.
+  useEffect(() => {
+    if (!near || visible) return;
+    const show = () => startTransition(() => setVisible(true));
+    if (window.matchMedia('(min-width: 1025px) and (pointer: fine)').matches) {
+      show();
+      return;
+    }
+    let timer: number;
+    const defer = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(show, 120);
+    };
+    defer();
+    window.addEventListener('scroll', defer, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', defer);
+      window.clearTimeout(timer);
+    };
+  }, [near, visible]);
+
+  const loading = <div role="status">Загружаем интерфейс…</div>;
   return (
     <section id={SECTION_IDS.demo} className="product-section demo-section">
       <div className="product-inner demo-layout">
@@ -24,11 +48,11 @@ export function DemoSection({ onOverview }: { onOverview: () => void }) {
           </button>
         </div>
         <div className="demo-canvas" ref={demo}>
-          {visible && (
-            <Suspense fallback={<div role="status">Загружаем интерфейс…</div>}>
+          {visible ? (
+            <Suspense fallback={loading}>
               <OperationalWorkspaceDemo />
             </Suspense>
-          )}
+          ) : near && loading}
         </div>
       </div>
     </section>

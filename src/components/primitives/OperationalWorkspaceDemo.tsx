@@ -26,7 +26,7 @@ export function OperationalWorkspaceDemo() {
   const [selectedTask, setSelectedTask] = useState<DemoTask | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches);
   const [mobileColumn, setMobileColumn] = useState(0);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const taskTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -98,7 +98,7 @@ export function OperationalWorkspaceDemo() {
           <Toolbar onOpenChat={() => setChatOpen(true)} />
           <MobileAreaNav activeArea={activeArea} onSelect={selectArea} />
 
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-color:#cbd5e1_transparent]">
+          <div className="demo-scrollport min-h-0 flex-1 overflow-y-auto [scrollbar-color:#cbd5e1_transparent]">
             {activeArea === 'tasks' ? (
               <TasksArea
                 tasks={tasks}

@@ -5,7 +5,7 @@ const layers = {
   sky: landscape, alps: landscape, valley: landscape, dawn: landscape, airfield: landscape,
   plane: [800, 1440, 2400], wb: parachute, ozon: parachute, market: parachute,
   profit: subject, van: subject, assistant: subject,
-  departure: [320, 640], cloud: [960, 1920],
+  departure: [320, 640],
 };
 
 type Layer = keyof typeof layers;
@@ -30,6 +30,16 @@ export function FlightArt({ name, sizes, className = '', priority = false, lazy 
       loading={lazy ? 'lazy' : 'eager'}
     />
   );
+  // High-density phones otherwise decode a 1440px texture even for a
+  // 300px cutout. The small source still supplies about two pixels per CSS px.
+  if (widths === subject) {
+    return (
+      <picture>
+        <source media="(max-width: 480px)" srcSet={file(widths[0])} />
+        {image}
+      </picture>
+    );
+  }
   if (name !== 'sky' && name !== 'valley') return image;
   return (
     <picture>

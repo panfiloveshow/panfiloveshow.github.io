@@ -12,7 +12,7 @@
   left: 0;
   right: 0;
   pointer-events: none;
-  background: url('/assets/flight/cloud-1920.webp') center / 100% 100% no-repeat;
+  background: var(--cloud) center / 100% 100% no-repeat;
   mask-image: linear-gradient(transparent, black 34%, transparent 80%);
   opacity: .46;
 }
@@ -284,4 +284,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .fare-options, .fare-options * { transition-property: none; }
+}
+
+/* Keep the ticket shadow off the full-size alpha-filter path on phones. */
+@media (max-width: 720px) {
+  .fare-ticket { filter: none; border-radius: 30px; box-shadow: 0 12px 26px #21476a15; }
+  .fare-icon { filter: none; }
 }
