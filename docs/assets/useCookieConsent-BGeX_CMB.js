@@ -1,1 +1,0 @@
-import{a as e}from"./rolldown-runtime-DoHqwKmD.js";import{Tt as t}from"./icons-eBdSWpx_.js";import{d as n,f as r,u as i}from"./index-rGwf0JVY.js";var a=e(t(),1);function o(e){let[t,o]=(0,a.useState)(!1);return(0,a.useLayoutEffect)(()=>{let t=setTimeout(()=>{i()&&o(!0)},e),n=r(()=>o(!0));return()=>{clearTimeout(t),n()}},[e]),{visible:t,saveChoice:e=>{o(!1),n(e)}}}export{o as t};

@@ -5,7 +5,7 @@ const subject = [640, 1440];
 const parachute = [192, 480];
 const layers = {
   sky: landscape, alps: landscape, valley: landscape, dawn: landscape, airfield: landscape,
-  plane: [800, 1440, 2400], wb: parachute, uzum: parachute, ozon: parachute, market: parachute,
+  plane: [800, 1440, 2160], wb: parachute, uzum: parachute, ozon: parachute, market: parachute,
   profit: subject, van: subject, assistant: subject,
   departure: [320, 640],
 };
@@ -37,15 +37,42 @@ export function FlightShot({ id, className, scenery, children }: {
   );
 }
 
-export function FlightArt({ name, sizes, className = '', priority = false, lazy = false }: {
+type ArtProps = {
   name: Layer;
   sizes: string;
   className?: string;
   priority?: boolean;
   lazy?: boolean;
-}) {
+};
+
+export function FlightArt(props: ArtProps) {
+  const { name, className = '' } = props;
+  const art = `flight-art art-${name} ${className}`;
+  if (name !== 'plane' && name !== 'assistant') return <FlightImage {...props} className={art} />;
+
+  // Bank, hover and scroll move the whole assembly. Engine clocks run in
+  // local coordinates, independent of the camera and the scroll timeline.
+  return (
+    <span className={art} aria-hidden="true">
+      <FlightImage {...props} className="flight-hull" />
+      {name === 'plane' ? (
+        <>
+          <span className="propeller propeller-far" />
+          <span className="propeller propeller-near" />
+        </>
+      ) : (
+        <span className="turbine">
+          <img src="/assets/flight/exhaust.webp" alt="" loading="lazy" fetchPriority="low" draggable="false" />
+        </span>
+      )}
+    </span>
+  );
+}
+
+function FlightImage({ name, sizes, className, priority = false, lazy = false }: ArtProps) {
   const widths = layers[name];
-  const file = (w: number) => `/assets/flight/${name}-${w}.webp`;
+  const asset = name === 'plane' ? 'airframe' : name;
+  const file = (w: number) => `/assets/flight/${asset}-${w}.webp`;
   // The static cover starts fetching immediately. During the client render,
   // wait until <picture> is attached so WebKit does not fetch a desktop
   // fallback first. useFlight arms the cover before the first paint.
@@ -53,7 +80,7 @@ export function FlightArt({ name, sizes, className = '', priority = false, lazy 
   const image = (
     <img
       alt="" aria-hidden="true" draggable="false"
-      className={`flight-art art-${name} ${className}`}
+      className={className}
       loading={loading}
       fetchPriority={priority ? 'high' : 'low'}
       sizes={sizes}

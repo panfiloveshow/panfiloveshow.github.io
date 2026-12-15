@@ -74,6 +74,7 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
   transform: translateX(-50%);
 }
 .art-plane {
+  aspect-ratio: 2400 / 594;
   width: min(72vw, 119svh);
   top: calc(50% - 17.2svh);
   left: 50%;
@@ -204,11 +205,67 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
 .scene-van .chapter-copy h2 { font-size: clamp(34px, min(4.85vw, 7.9svh), 130px); }
 .scene-van .chapter-copy p { max-width: 24em; }
 .art-assistant {
+  aspect-ratio: 1440 / 1300;
   width: min(46vw, 80svh);
   left: 50%;
   top: calc(50% + 1svh);
   translate: 0 -50%;
 }
+.flight-hull { display: block; width: 100%; height: 100%; }
+
+/* The hubs stay fixed. Project the swept blade disc into the plane of
+   each engine AFTER rotation so the ellipse never changes its angle. */
+.propeller {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(9deg) scaleX(.79);
+}
+.propeller-far { left: 16.78%; top: 60.6%; width: 18.4%; }
+.propeller-near {
+  left: 50.99%;
+  top: 63.4%;
+  width: 19.9%;
+  transform: translate(-50%, -50%) rotate(7deg) scaleX(.83);
+}
+.propeller::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('/assets/flight/rotor.webp') center / contain no-repeat;
+  rotate: -32deg;
+}
+.propeller-near::before { rotate: 31deg; }
+
+/* One strip of 32 pre-rendered frames. Move the texture behind the
+   nozzle-sized window without repainting a canvas or a CSS background. */
+.turbine {
+  position: absolute;
+  left: 73.55%;
+  top: 81.9%;
+  width: 24%;
+  aspect-ratio: 96 / 150;
+  overflow: hidden;
+  transform-origin: 50% 0;
+  transform: translateX(-50%) rotate(-34deg);
+}
+.turbine img { display: block; width: 3200%; max-width: none; height: 100%; }
+@media (max-aspect-ratio: 6/5) {
+  .turbine { aspect-ratio: 96 / 122; }
+}
+@keyframes rotor-spin { to { transform: rotate(1turn); } }
+@keyframes jet-flow { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: no-preference) {
+  .flight:not(.still) [data-running=""] .cover:not([data-far]) .propeller::before {
+    animation: rotor-spin 274ms linear infinite;
+  }
+  .flight:not(.still) [data-running=""] .cover:not([data-far]) .propeller-near::before {
+    animation-duration: 283ms;
+  }
+  .flight:not(.still) [data-running=""] .scene-assistant:not([data-far]) .turbine img {
+    animation: jet-flow 800ms steps(32) infinite;
+  }
+}
+
 /* The apron, hangar and shadows share a single stationary ground plane. */
 .finale .flight-frame { overflow: clip; }
 .finale {
@@ -596,21 +653,23 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
   position: relative;
   background: linear-gradient(#eaf6ff, #f8fbff min(90svh, 900px));
 }
-.flight-content::before, .flight-clouds {
+/* Above the last landscape, below the robot and its exhaust. */
+.flight-horizon {
   position: absolute;
-  bottom: calc(100% - 1px);
-  width: 100%;
+  inset: auto 0 0;
+  z-index: 1;
   height: 18svh;
   pointer-events: none;
 }
-.flight-content::before {
+.flight-horizon::after {
+  position: absolute;
+  inset: 0;
   content: "";
   background: linear-gradient(transparent 20%, #eaf6ff 89%);
-  z-index: 3;
 }
-.flight-clouds { z-index: 2; object-fit: fill; }
+.flight-clouds { display: block; width: 100%; height: 100%; object-fit: fill; }
 @media (max-aspect-ratio: 3/4) {
-  .flight-content::before, .flight-clouds { height: 13svh; }
+  .flight-horizon { height: 13svh; }
   .flight-clouds { object-fit: cover; }
 }
 .product-section { padding: clamp(76px, 8vw, 148px) var(--edge); }

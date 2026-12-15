@@ -2,7 +2,7 @@
 
 ![](<https://sellico.ru/logo.svg>)Sellico
 
-![](<https://sellico.ru/assets/flight/market-192.webp>)![](<https://sellico.ru/assets/flight/uzum-192.webp>)![](<https://sellico.ru/assets/flight/ozon-192.webp>)![](<https://sellico.ru/assets/flight/wb-192.webp>)![](<https://sellico.ru/assets/flight/plane-800.webp>)
+![](<https://sellico.ru/assets/flight/market-192.webp>)![](<https://sellico.ru/assets/flight/uzum-192.webp>)![](<https://sellico.ru/assets/flight/ozon-192.webp>)![](<https://sellico.ru/assets/flight/wb-192.webp>)![](<https://sellico.ru/assets/flight/airframe-800.webp>)
 
 # Sellico. Управляйте продажами на маркетплейсах
 
