@@ -1,36 +1,51 @@
-import { lazy, startTransition, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, startTransition, Suspense, useEffect, useRef, useState, type ComponentType } from 'react';
 import { useNearViewport } from '@/hooks/useNearViewport';
 import { Play } from 'lucide-react';
 import { SECTION_IDS } from '@/lib/anchors';
 
-const OperationalWorkspaceDemo = lazy(() =>
+const loadDemo = () =>
   import('@/components/primitives/OperationalWorkspaceDemo').then(module => ({
     default: module.OperationalWorkspaceDemo,
-  })),
-);
+  }));
+
+const LazyDemo = lazy(loadDemo);
 
 export function DemoSection({ onOverview }: { onOverview: () => void }) {
   const demo = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  // Warming up a screen ahead would lay out the dashboard during the robot's flight.
+  const prepared = useRef<ComponentType>(LazyDemo);
+  const [Dashboard, setDashboard] = useState<ComponentType | null>(null);
+  const visible = Dashboard !== null;
+  const approaching = useNearViewport(demo);
   const near = useNearViewport(demo, visible, '0px');
 
-  // The first render builds a dashboard with charts and a table. Wait for
-  // a pause in a swipe before mounting it; the canvas already reserves space.
+  // Fetch the module on approach. React still builds the charts only at rest.
+  useEffect(() => {
+    if (!approaching) return;
+    const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
+    if (connection?.saveData) return;
+    void loadDemo().then(module => {
+      prepared.current = module.default;
+    }).catch(() => {
+      // Keep the lazy fallback for a cold visit or failed preload.
+    });
+  }, [approaching]);
+
   useEffect(() => {
     if (!near || visible) return;
-    let position = window.scrollY;
-    const mountWhenSettled = () => {
-      const y = window.scrollY;
-      if (y === position) {
-        startTransition(() => setVisible(true));
-        return;
-      }
-      position = y;
-      timer = window.setTimeout(mountWhenSettled, 120);
+    let timer: number;
+    const waitForPause = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const Component = prepared.current;
+        startTransition(() => setDashboard(() => Component));
+      }, 80);
     };
-    let timer = window.setTimeout(mountWhenSettled, 120);
-    return () => window.clearTimeout(timer);
+    waitForPause();
+    window.addEventListener('scroll', waitForPause, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', waitForPause);
+      window.clearTimeout(timer);
+    };
   }, [near, visible]);
 
   const loading = <div role="status">Загружаем интерфейс…</div>;
@@ -45,9 +60,9 @@ export function DemoSection({ onOverview }: { onOverview: () => void }) {
           </button>
         </div>
         <div className="demo-canvas" ref={demo}>
-          {visible ? (
+          {Dashboard ? (
             <Suspense fallback={loading}>
-              <OperationalWorkspaceDemo />
+              <Dashboard />
             </Suspense>
           ) : near && loading}
         </div>
