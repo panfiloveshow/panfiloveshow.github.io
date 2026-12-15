@@ -55,7 +55,9 @@ export function FlightStory({ onOverview }: { onOverview: () => void }) {
         </FlightShot>
       ))}
       <picture className="flight-horizon">
+        <source type="image/avif" media="(max-width: 1024px), (pointer: coarse)" srcSet="/assets/flight/cloud-960.avif" />
         <source media="(max-width: 1024px), (pointer: coarse)" srcSet="/assets/flight/cloud-960.webp" />
+        <source type="image/avif" srcSet="/assets/flight/cloud-1920.avif" />
         <img className="flight-clouds" src="/assets/flight/cloud-1920.webp" loading="lazy" alt="" />
       </picture>
     </div>

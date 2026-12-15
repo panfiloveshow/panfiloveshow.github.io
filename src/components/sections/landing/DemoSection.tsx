@@ -12,7 +12,8 @@ const OperationalWorkspaceDemo = lazy(() =>
 export function DemoSection({ onOverview }: { onOverview: () => void }) {
   const demo = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
-  const near = useNearViewport(demo, visible);
+  // Warming up a screen ahead would lay out the dashboard during the robot's flight.
+  const near = useNearViewport(demo, visible, '0px');
 
   // The first render builds a dashboard with charts and a table. Wait for
   // a pause in a swipe before mounting it; the canvas already reserves space.

@@ -313,6 +313,15 @@ for (const name of ['llms.txt', 'llms-full.txt']) {
 }
 
 const landingHtml = await readFile(join('dist', 'index.html'), 'utf8');
+// The first frame must offer both formats before the application loads.
+for (const width of [800, 1440, 2160]) {
+  for (const format of ['avif', 'webp']) {
+    const src = `/assets/flight/airframe-${width}.${format}`;
+    if (!landingHtml.includes(`${src} ${width}w`) || !existsSync(join('dist', src))) {
+      fail(`index.html: отсутствует изображение первого экрана ${src}`);
+    }
+  }
+}
 if (!landingHtml.includes('https://sellico.ru/og-image-v2.jpg')) fail('index.html: не подключено исправленное OG-изображение');
 if (landingHtml.includes('https://sellico.ru/og-image.png')) fail('index.html: осталось повреждённое OG-изображение');
 

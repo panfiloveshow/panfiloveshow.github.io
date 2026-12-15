@@ -12,6 +12,12 @@ const layers = {
 
 type Layer = keyof typeof layers;
 
+// Reuse the prerendered selection while React attaches <picture>. Otherwise
+// WebKit requests the same AVIF twice. The sources still handle resizing.
+const coverPlane = typeof document !== 'undefined'
+  ? document.querySelector<HTMLImageElement>('.art-plane .flight-hull')?.currentSrc
+  : undefined;
+
 // Separate the camera from the props so a change of landscape never cuts
 // across the plane, the truck or the lettering. The section remains an anchor.
 export function FlightShot({ id, className, scenery, children }: {
@@ -62,7 +68,10 @@ export function FlightArt(props: ArtProps) {
         </>
       ) : (
         <span className="turbine">
-          <img src="/assets/flight/exhaust.webp" alt="" loading="lazy" fetchPriority="low" draggable="false" />
+          <img
+            src="/assets/flight/exhaust.webp" data-loop="/assets/flight/exhaust-loop.webp"
+            alt="" loading="lazy" fetchPriority="low" draggable="false"
+          />
         </span>
       )}
     </span>
@@ -72,7 +81,8 @@ export function FlightArt(props: ArtProps) {
 function FlightImage({ name, sizes, className, priority = false, lazy = false }: ArtProps) {
   const widths = layers[name];
   const asset = name === 'plane' ? 'airframe' : name;
-  const file = (w: number) => `/assets/flight/${asset}-${w}.webp`;
+  const file = (w: number, format = 'webp') => `/assets/flight/${asset}-${w}.${format}`;
+  const candidates = (format: string) => widths.map(w => `${file(w, format)} ${w}w`).join(', ');
   // The static cover starts fetching immediately. During the client render,
   // wait until <picture> is attached so WebKit does not fetch a desktop
   // fallback first. useFlight arms the cover before the first paint.
@@ -84,27 +94,26 @@ function FlightImage({ name, sizes, className, priority = false, lazy = false }:
       loading={loading}
       fetchPriority={priority ? 'high' : 'low'}
       sizes={sizes}
-      srcSet={widths.map(w => `${file(w)} ${w}w`).join(', ')}
+      srcSet={name === 'plane' && coverPlane?.endsWith('.avif') ? coverPlane : candidates('webp')}
       src={file(widths[0])}
     />
   );
-  // High-density phones otherwise decode a 1440px texture even for a
-  // 300px cutout. The small source still supplies about two pixels per CSS px.
-  if (widths === subject || widths === parachute) {
-    return (
-      <picture>
-        <source media="(max-width: 480px), (max-height: 480px) and (pointer: coarse)" srcSet={file(widths[0])} />
-        {image}
-      </picture>
-    );
-  }
-  if (widths !== landscape && name !== 'plane') return image;
+  if (name === 'departure') return image;
+  // Keep the phone texture limits identical for both formats.
+  const small = widths === subject || widths === parachute;
+  const media = small
+    ? '(max-width: 480px), (max-height: 480px) and (pointer: coarse)'
+    : '(max-height: 540px) and (pointer: coarse)';
+  const fixedWidth = widths[small ? 0 : 1];
+  const avif = name === 'plane' || name === 'profit';
   return (
     <picture>
       {(widths === landscape && name !== 'airfield') && (
         <source media="(max-aspect-ratio: 3/4)" srcSet={`/assets/flight/${name}-portrait.webp`} />
       )}
-      <source media="(max-height: 540px) and (pointer: coarse)" srcSet={file(widths[1])} />
+      {avif && <source type="image/avif" media={media} srcSet={file(fixedWidth, 'avif')} />}
+      <source media={media} srcSet={file(fixedWidth)} />
+      {avif && <source type="image/avif" sizes={sizes} srcSet={candidates('avif')} />}
       {image}
     </picture>
   );

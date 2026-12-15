@@ -236,8 +236,8 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
 }
 .propeller-near::before { rotate: 31deg; }
 
-/* One strip of 32 pre-rendered frames. Move the texture behind the
-   nozzle-sized window without repainting a canvas or a CSS background. */
+/* The loop keeps all 32 frames at 25ms each without sweeping a 32x-wide
+   texture back across the screen every time the animation restarts. */
 .turbine {
   position: absolute;
   left: 73.55%;
@@ -248,21 +248,18 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
   transform-origin: 50% 0;
   transform: translateX(-50%) rotate(-34deg);
 }
-.turbine img { display: block; width: 3200%; max-width: none; height: 100%; }
+.turbine img { display: block; width: 100%; height: 100%; }
+.turbine img:not([srcset]) { width: 3200%; max-width: none; }
 @media (max-aspect-ratio: 6/5) {
   .turbine { aspect-ratio: 96 / 122; }
 }
 @keyframes rotor-spin { to { transform: rotate(1turn); } }
-@keyframes jet-flow { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: no-preference) {
   .flight:not(.still) [data-running=""] .cover:not([data-far]) .propeller::before {
     animation: rotor-spin 274ms linear infinite;
   }
   .flight:not(.still) [data-running=""] .cover:not([data-far]) .propeller-near::before {
     animation-duration: 283ms;
-  }
-  .flight:not(.still) [data-running=""] .scene-assistant:not([data-far]) .turbine img {
-    animation: jet-flow 800ms steps(32) infinite;
   }
 }
 
@@ -342,10 +339,7 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
   top: 0;
 }
 .flight:not(.still) [data-flow] .scene-assistant .flight-rail { bottom: 0; }
-/* Native timelines resume at the current scroll offset. Older WebKit
-   keeps paused animation handles, so keep those nodes in the render tree. */
-.flight:not(.still) [data-flow="scroll"] [data-far] :is(.flight-camera, .flight-frame) { display: none; }
-.flight:not(.still) [data-flow="manual"] [data-far] :is(.flight-camera, .flight-frame) { visibility: hidden; }
+.flight:not(.still) [data-flow] [data-far] :is(.flight-camera, .flight-frame) { display: none; }
 .flight:not(.still) [data-far] .flight-copy { opacity: 0; transform: translateZ(0); }
 .flight:not(.still) [data-flow] .flight-shot:not([data-reading]) { --hit: none; }
 
@@ -356,14 +350,12 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
 
 /* The landscape itself moves and fades. A single image per scene keeps
    both horizons independent of the foreground without an offscreen mask. */
-.flight:not(.still) [data-flow] .flight-shot {
+.flight:not(.still) [data-flow="scroll"] .flight-shot {
   view-timeline: --chapter block;
   --cue: auto linear both;
-  --clock: --chapter;
 }
 .flight:not(.still) [data-flow="manual"] .flight-shot {
   --cue: 1s linear both paused;
-  --clock: auto;
 }
 .scene-van { --start: -64vw; --finish: 158vw; }
 .art-sky { --effect: takeoff; }
@@ -466,12 +458,14 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
 }
 .cover :is(.art-ozon, .art-wb, .art-uzum, .art-market) { --effect: parcels; }
 
-/* One timeline per anchor. For older WebKit useFlight seeks these same
-   keyframes on a paused one-second clock. No tween follows the finger. */
-.flight:not(.still) :is([data-flow="scroll"] .flight-shot:not([data-far]), [data-flow="manual"])
+/* Touch and older browsers seek the same keyframes on a paused clock. */
+.flight:not(.still) [data-flow] .flight-shot:not([data-far])
   :is(.flight-art, .flight-copy, .cover-title) {
   animation: var(--idle, none), var(--effect, none) var(--cue);
-  animation-timeline: auto, var(--clock);
+}
+.flight:not(.still) [data-flow="scroll"] .flight-shot:not([data-far])
+  :is(.flight-art, .flight-copy, .cover-title) {
+  animation-timeline: auto, --chapter;
   animation-range: normal, exit-crossing -100% exit-crossing 100%;
 }
 .flight :is([data-running="screenshot"], [data-far]) .flight-art { --idle: none; }

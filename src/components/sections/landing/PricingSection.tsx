@@ -43,7 +43,10 @@ export function PricingSection() {
               <label key={plan.id} className="fare-option">
                 <input className="sr-only" type="radio" name="sellico-plan" value={plan.id}
                   checked={selected.id === plan.id} onChange={() => setSelected(plan)} aria-controls="fare-details" />
-                <img className="fare-icon" src={`/assets/flight/fare-${plan.id}-600.webp`} alt="" aria-hidden="true" loading="lazy" />
+                <img className="fare-icon" alt="" aria-hidden="true" loading="lazy"
+                  sizes="(max-width: 365px) 24vw, (max-width: 510px) 20vw, (max-width: 800px) min(22vw, 130px), 11vw"
+                  srcSet={`/assets/flight/fare-${plan.id}-288.webp 288w, /assets/flight/fare-${plan.id}-600.webp 600w`}
+                  src={`/assets/flight/fare-${plan.id}-600.webp`} />
                 <span className="fare-name">
                   <strong>{plan.name}</strong>
                   <span>{plan.description}</span>
@@ -73,6 +76,7 @@ export function PricingSection() {
           <div className="ticket-sky">
             <img className="ticket-background" src="/assets/flight/alps-960.webp" loading="lazy" alt="" />
             <img className="ticket-aircraft" key={selected.id} alt="" aria-hidden="true" loading="lazy"
+              onLoad={event => event.currentTarget.classList.add('loaded')}
               src={selected.id === 'business' ? '/assets/flight/plane-800.webp' : `/assets/flight/fare-${selected.id}-600.webp`} />
             <h3 id="fare-title">{selected.name}</h3>
             <p>{priceFor(selected.name, selected.price)}</p>

@@ -229,7 +229,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .enterprise-dialog { animation: enterprise-arrival .24s cubic-bezier(.22, 1, .36, 1); }
-  .flight:not(.still) .ticket-aircraft { animation: ticket-arrival .32s ease-out both; }
+  .flight:not(.still) .ticket-aircraft.loaded { animation: ticket-arrival .32s ease-out both; }
 }
 @keyframes ticket-arrival {
   from { opacity: .3; translate: 8% -46%; }

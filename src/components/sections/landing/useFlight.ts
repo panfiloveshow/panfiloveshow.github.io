@@ -1,4 +1,5 @@
 import { useLayoutEffect, type RefObject } from 'react';
+import { nextFlightY } from './flightMotion';
 
 const clamp = (value: number, low = 0, high = 1) => Math.min(high, Math.max(low, value));
 
@@ -23,6 +24,7 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     const page = track.closest('main')!;
     const shots = Array.from(track.querySelectorAll<HTMLElement>('.flight-shot'));
     const worlds = shots.map(shot => shot.querySelector<HTMLElement>('.flight-world')!);
+    const exhaust = track.querySelector<HTMLImageElement>('.turbine img')!;
     const header = page.querySelector<HTMLElement>('.flight-nav')!;
     const last = document.getElementById('cta')!;
     const params = new URLSearchParams(location.search);
@@ -30,9 +32,12 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const fine = matchMedia('(pointer: fine) and (hover: hover)');
     const flow = matchMedia('(max-width: 1024px), (pointer: coarse) and (hover: none)');
-    const timelines = CSS.supports('animation-timeline: view()') &&
+    const smoothTouch = !screenshot && matchMedia('(pointer: coarse)').matches;
+    // Keep one clock for the whole gesture. Switching between a live view
+    // timeline and a paused animation can show two different scroll offsets.
+    const timelines = !smoothTouch && CSS.supports('animation-timeline: view()') &&
       CSS.supports('animation-range: exit-crossing -100% exit-crossing 100%');
-    // Only the points where controls or the active pair change require JS.
+    // On desktop only the points where controls or the active pair change require JS.
     // A positive bottom margin lets us observe the top edge alone.
     const scrollEnd = Reflect.has(window, 'onscrollend');
     const readAhead = .4;
@@ -43,7 +48,7 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     const footerOffset = .2;
     const exits = shots.map((_, i) => i === 0 ? .21 : i === shots.length - 1 ? .09 : .28);
     let boundaries: IntersectionObserver | undefined;
-    let manual: { animations: Animation[]; time: number }[] = [];
+    const manual: ({ animations: Animation[]; time: number } | undefined)[] = [];
     let still = false;
     let compact = false;
     let layoutWidth = 0;
@@ -61,6 +66,45 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     let layoutChanged = true;
     let pointerOffset = '';
     let pointerFrame = 0;
+    let flightFrame = 0;
+    let lastFrame = 0;
+    let sampledY = 0;
+    let flightY = 0;
+
+    function resetFlight(y: number) {
+      cancelAnimationFrame(flightFrame);
+      lastFrame = flightFrame = 0;
+      flightY = sampledY = y;
+      renderFlight();
+    }
+
+    function renderFlight() {
+      shots.forEach((shot, i) => {
+        if (isFar(lastY / step - i)) return;
+        // Hidden scenes release their CSS animations. Rebind on re-entry.
+        const clock = manual[i] ??= {
+          animations: shot.getAnimations({ subtree: true }).filter(a => a.playState === 'paused'),
+          time: -1,
+        };
+        const time = clamp((flightY / step - i + 1) / 2) * 1000;
+        if (time === clock.time) return;
+        clock.time = time;
+        for (const animation of clock.animations) animation.currentTime = time;
+      });
+    }
+
+    function advanceFlight(now: number) {
+      // Momentum scrolling can update the offset before its scroll event.
+      if (Math.max(0, window.scrollY) !== lastY) paint();
+      if (!flightFrame) return;
+      const elapsed = lastFrame ? now - lastFrame : 1000 / 60;
+      flightY = nextFlightY(flightY, sampledY, lastY, step, elapsed);
+      sampledY = lastY;
+      renderFlight();
+      const moving = flightY !== lastY;
+      lastFrame = moving ? now : 0;
+      flightFrame = moving ? requestAnimationFrame(advanceFlight) : 0;
+    }
 
     function measureFinale() {
       const { top, height } = last.getBoundingClientRect();
@@ -70,7 +114,6 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
 
     function paint() {
       const y = Math.max(0, window.scrollY);
-      if (lastY === y && !layoutChanged) return;
       const previous = lastY;
       const changed = layoutChanged;
       layoutChanged = false;
@@ -94,7 +137,7 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
         onSky = at <= skyEnd;
         header.classList.toggle('on-sky', onSky);
       }
-      if (still || (!changed && Math.min(previous, y) >= step * shots.length)) return;
+      if (still || (!changed && (previous === y || Math.min(previous, y) >= step * shots.length))) return;
       shots.forEach((shot, i) => {
         const d = at - i;
         const was = previousAt - i;
@@ -106,14 +149,15 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
         const far = isFar(d);
         if (changed || far !== isFar(was)) {
           shot.toggleAttribute('data-far', far);
+          if (far) manual[i] = undefined;
         }
-        const clock = manual[i];
-        if (!clock || far) return;
-        const time = clamp((d + 1) / 2) * 1000;
-        if (time === clock.time) return;
-        clock.time = time;
-        for (const animation of clock.animations) animation.currentTime = time;
       });
+      if (timelines) return;
+      if (smoothTouch && !changed && Math.abs(y - previous) < step && at < shots.length) {
+        if (!flightFrame) flightFrame = requestAnimationFrame(advanceFlight);
+      } else {
+        resetFlight(y);
+      }
     }
 
     function observeBoundaries() {
@@ -136,7 +180,13 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       const modeChanged = !track.hasAttribute('data-flow') || nextStill !== still;
       compact = nextCompact;
       still = nextStill;
-      if (modeChanged) track.dataset.flow = timelines ? 'scroll' : 'manual';
+      if (modeChanged) {
+        track.dataset.flow = timelines ? 'scroll' : 'manual';
+        // The original strip supplies a still first frame. Let the browser
+        // decode the small animated image only when motion is enabled.
+        if (still || screenshot) exhaust.removeAttribute('srcset');
+        else exhaust.srcset = exhaust.dataset.loop!;
+      }
       page.classList.toggle('still', still);
       // Only restore the old chapter on a real change of width. On phones
       // the address bar resizes the viewport throughout a momentum scroll.
@@ -156,18 +206,14 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       step = nextStep;
       navStart = nextNavStart;
       if (modeChanged || updateObserver) observeBoundaries();
-      layoutChanged = true;
+      layoutChanged = modeChanged || rotated || updateObserver;
       resetPointer();
       if (modeChanged) {
-        // Native scroll timelines follow the gesture without a JS scroll loop.
+        cancelAnimationFrame(flightFrame);
+        lastFrame = flightFrame = 0;
         if (!timelines && !still) window.addEventListener('scroll', paint, { passive: true });
         else window.removeEventListener('scroll', paint);
-        manual = !still && !timelines
-          ? shots.map(shot => ({
-              animations: shot.getAnimations({ subtree: true }).filter(a => a.playState === 'paused'),
-              time: -1,
-            }))
-          : [];
+        manual.length = 0;
       }
       paint();
     }
@@ -233,7 +279,8 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     const layout = new ResizeObserver(entries => {
       if (entries.some(entry => entry.target === track)) resize();
       measureFinale();
-      layoutChanged = true;
+      // A change below the flight (e.g. the demo mounting) only moves the
+      // footer. It must not rewind or fast-forward the current gesture.
       paint();
     });
     layout.observe(track);
@@ -290,6 +337,7 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       window.removeEventListener('resize', checkWidth);
       window.removeEventListener('scrollend', paint);
       preload.disconnect();
+      cancelAnimationFrame(flightFrame);
       resetPointer();
       window.removeEventListener('scroll', paint);
       fine.removeEventListener('change', bindPointer);
