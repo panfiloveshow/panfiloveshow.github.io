@@ -621,14 +621,9 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
 .demo-layout, .overview-layout, .faq-layout { display: grid; align-items: center; gap: 5%; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
 .demo-layout { grid-template-columns: 29% minmax(0, 1fr); align-items: start; gap: 4%; }
 .demo-layout h2 { font-size: clamp(44px, 4.25vw, 74px); }
-.demo-canvas {
-  min-height: 720px;
-  width: 100%;
-  min-width: 0;
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 720px;
-  overflow-clip-margin: 68px;
-}
+/* The demo mounts after the swipe. Keep its charts laid out once mounted
+   so returning from pricing does not rebuild the dashboard during a frame. */
+.demo-canvas { min-height: 720px; width: 100%; min-width: 0; }
 .demo-canvas > [role=status] { display: grid; place-items: center; min-height: inherit; background: #f7fafc; border-radius: 24px; }
 .overview-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr); gap: 8%; }
 .overview-layout h2 { font-size: clamp(36px, 4.05vw, 78px); }
