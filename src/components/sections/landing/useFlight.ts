@@ -33,7 +33,9 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     const flow = matchMedia('(max-width: 1024px), (pointer: coarse) and (hover: none)');
     const copy = shots.map(shot => shot.querySelector<HTMLElement>('.flight-copy')!);
     const worlds = frames.map(frame => frame.querySelector<HTMLElement>('.flight-world')!);
-    const warmed = new Set(shots.slice(0, 2));
+    const timelines = CSS.supports('animation-timeline: view()') &&
+      CSS.supports('animation-range: exit-crossing -100% exit-crossing 100%');
+    let manual: Animation[][] = [];
     let still = false;
     let native = false;
     let layoutWidth = 0;
@@ -62,14 +64,27 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       if (lastY === y && !layoutChanged) return;
       layoutChanged = false;
       lastY = y;
-      // Mobile artwork moves with the page. Only update the corner controls
-      // at their section boundaries, without reading layout during a swipe.
+      // No layout reads or frame-by-frame inline styles during a touch swipe.
       const hideNav = y < (native ? step * .34 : 16);
       if (header.hidden !== hideNav) header.hidden = hideNav;
       header.classList.toggle('on-content', y >= (shots.length - .05) * step && y < finaleStart - 2);
       header.classList.toggle('at-footer', y > footerStart);
       header.classList.toggle('on-sky', !native && y < step * .6);
-      if (native || still) return;
+      if (still) return;
+      if (native) {
+        const at = y / step;
+        shots.forEach((shot, i) => {
+          const d = at - i;
+          shot.toggleAttribute('data-reading', d >= -.1 && d < (i === 0 ? .1 : .42));
+          // Older WebKit has no scroll timeline. Seek the same paused CSS
+          // animations directly without easing or a second animation loop.
+          if (manual[i] && Math.abs(d) <= 1) {
+            const time = (d + 1) * 500;
+            for (const animation of manual[i]) animation.currentTime = time;
+          }
+        });
+        return;
+      }
 
       const current = Math.floor(y / step);
       const offset = y - current * step;
@@ -121,7 +136,8 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       const modeChanged = nextStill !== still || nextNative !== native;
       native = nextNative;
       still = nextStill;
-      track.toggleAttribute('data-flow', native);
+      if (native) track.dataset.flow = timelines ? 'scroll' : 'manual';
+      else delete track.dataset.flow;
       page.classList.toggle('still', still);
       // Only restore the old chapter on a real change of width. On phones
       // the address bar resizes the viewport throughout a momentum scroll.
@@ -143,12 +159,17 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
         shots.forEach((shot, i) => {
           shot.removeAttribute('style');
           copy[i].removeAttribute('style');
-          frames[i].hidden = native && !still && !screenshot && !warmed.has(shot);
+          frames[i].hidden = false;
           frames[i].classList.remove('revealing');
           frames[i].style.transform = '';
           worlds[i].style.translate = '';
         });
         passage.hidden = true;
+      }
+      if (modeChanged) {
+        manual = native && !still && !timelines
+          ? shots.map(shot => shot.getAnimations({ subtree: true }).filter(a => a.playState === 'paused'))
+          : [];
       }
       schedule();
     }
@@ -180,15 +201,15 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     }
 
     function focus(event: FocusEvent) {
-      if (native || still || !(event.target instanceof HTMLElement) || !event.target.matches(':focus-visible')) return;
+      if (still || !(event.target instanceof HTMLElement) || !event.target.matches(':focus-visible')) return;
       const shot = event.target.closest('.flight-shot');
       if (shot && Math.abs(shot.getBoundingClientRect().top) > 2) {
         shot.scrollIntoView({ block: 'start', behavior: 'instant' });
       }
     }
 
-    resize();
     track.setAttribute('data-running', screenshot ? 'screenshot' : '');
+    resize();
     function seek() {
       if (!params.has('p')) return;
       const p = clamp(Number(params.get('p')));
@@ -220,22 +241,27 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     track.addEventListener('focusin', focus);
     reduced.addEventListener('change', resize);
 
-    // A fixed, hidden frame has no useful intersection. Watch its in-flow
-    // section instead. Stay under one screen so opening the page preloads only
-    // the next scene, even when the device has a high pixel density.
+    // Watch the real anchors, not the sticky pictures. Keep the next scene
+    // decoded before its edge reaches the viewport, including on fast flicks.
+    function warm(shot: Element) {
+      shot.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach(img => {
+        img.loading = 'eager';
+        void img.decode().catch(() => {});
+      });
+    }
     const preload = new IntersectionObserver(entries => {
       for (const { isIntersecting, target } of entries) {
-        if (!isIntersecting || !(target instanceof HTMLElement)) continue;
-        warmed.add(target);
-        if (native) frames[shots.indexOf(target)].hidden = false;
-        target.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach(img => {
-          img.loading = 'eager';
-          void img.decode().catch(() => {});
-        });
+        if (!isIntersecting) continue;
+        warm(target);
         preload.unobserve(target);
       }
     }, { rootMargin: `${Math.round(step * .8)}px 0px` });
     shots.slice(1).forEach(shot => preload.observe(shot));
+    if (native && !screenshot) {
+      void Promise.all(Array.from(shots[0].querySelectorAll('img'), waitForImage)).then(() => {
+        if (!disposed && native) shots.slice(1).forEach(warm);
+      });
+    }
 
     async function prepareScreenshot() {
       await document.fonts.ready;

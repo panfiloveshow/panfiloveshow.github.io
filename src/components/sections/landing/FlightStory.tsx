@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SECTION_IDS } from '@/lib/anchors';
 import { track } from '@/lib/analytics';
-import { FlightArt } from './FlightArt';
+import { FlightArt, FlightShot } from './FlightArt';
 import { Hero } from './Hero';
 import { useFlight } from './useFlight';
 
@@ -35,7 +35,7 @@ export function FlightStory({ onOverview }: { onOverview: () => void }) {
     <div ref={trackRef} className="flight-track">
       <Hero onOverview={onOverview} />
       {chapters.map(({ id, subject, backdrop, title, text, action, link }) => (
-        <section key={id} id={id} className={`flight-shot scene-${subject}`} aria-labelledby={id + '-heading'}>
+        <FlightShot key={id} id={id} className={`scene-${subject}`}>
           <div className="flight-frame" aria-hidden="true">
             <div className="flight-world">
               <FlightArt name={backdrop} className="landscape" sizes="100vw" lazy />
@@ -55,7 +55,7 @@ export function FlightStory({ onOverview }: { onOverview: () => void }) {
               {action} <ArrowRight aria-hidden="true" />
             </a>
           </div>
-        </section>
+        </FlightShot>
       ))}
       <div className="flight-art flight-passage" aria-hidden="true" />
     </div>

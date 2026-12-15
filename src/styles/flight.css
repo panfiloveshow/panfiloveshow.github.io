@@ -343,8 +343,35 @@ html:has(.flight-dialog[open]) { overflow: hidden; }
    overflow-x: hidden on a wrapper would create a second scrolling box. */
 body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: clip; }
 
-/* Touch devices use normal page movement. No fixed scenes, moving masks
-   or counter-scrolling text when the browser toolbar changes height. */
+/* The anchor still takes exactly one screen in document flow. Each window
+   reveals its own scene from below. Both scenes are held by the browser,
+   so the cloud and the clipping edge travel together through momentum scroll. */
+.flight-window, .flight-rail, .flight-layer { display: contents; }
+.flight:not(.still) [data-flow] .flight-window {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.flight:not(.still) [data-flow] .flight-rail {
+  display: block;
+  position: absolute;
+  inset: -100% 0;
+}
+.flight:not(.still) [data-flow] .flight-rail::before {
+  content: "";
+  display: block;
+  height: var(--h);
+}
+.flight:not(.still) [data-flow] .flight-layer {
+  display: block;
+  position: sticky;
+  top: 0;
+  bottom: calc(100lvh - 100svh);
+  height: var(--h);
+}
+/* The last scene scrolls out with the start of the interactive demo. */
+.flight:not(.still) [data-flow] .scene-assistant .flight-rail { bottom: 0; }
 .flight-track[data-flow] .flight-shot { --hit: auto; --copy: 1; }
 .flight-track[data-flow] .flight-frame,
 .flight-track[data-flow] .flight-world {
@@ -358,11 +385,11 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
 .flight-track[data-flow] .flight-shot + .flight-shot::before {
   content: "";
   position: absolute;
-  z-index: 1;
-  inset: -9% 0 auto;
-  height: 18%;
+  z-index: 3;
+  inset: -10.5% 0 auto;
+  height: 21%;
   background:
-    var(--cloud) center / max(100%, 64svh) 100% no-repeat,
+    var(--cloud) center / max(110%, 80svh) 100% no-repeat,
     linear-gradient(transparent, #edf6ff 48% 52%, transparent);
   pointer-events: none;
 }
@@ -378,44 +405,65 @@ body:has(.flight), #root:has(.flight), #root > div:has(> .flight) { overflow-x: 
 .flight-track[data-flow] .art-plane { transform: translateX(-50%) rotate(-1deg); }
 .flight-track[data-flow] .cover-title { transform: translateX(-50%); }
 
-/* Only the artwork gets a little extra travel. Browsers without scroll
-   timelines keep native scrolling and the independent flight animations. */
-@supports (animation-timeline: view()) and (animation-range: exit-crossing -100% exit-crossing 100%) {
-  @media (prefers-reduced-motion: no-preference) {
-    .flight:not(.still) .flight-track[data-flow] .flight-shot { view-timeline: --chapter block; }
-    .flight:not(.still) .flight-track[data-flow] .landscape {
-      animation: landscape-pan auto linear both;
-      animation-timeline: --chapter;
-      animation-range: exit-crossing -100% exit-crossing 100%;
-    }
-    .flight:not(.still) .flight-track[data-flow] .art-plane {
-      animation: plane-lift auto linear both;
-      animation-timeline: --chapter;
-      animation-range: exit-crossing 0% exit-crossing 58%;
-    }
-    .flight:not(.still) .flight-track[data-running=""][data-flow] .art-plane {
-      animation: plane-cruise 5.8s ease-in-out -.8s infinite alternate, plane-lift auto linear both;
-      animation-timeline: auto, --chapter;
-      animation-range: normal, exit-crossing 0% exit-crossing 58%;
-    }
-    .flight:not(.still) .flight-track[data-flow] .art-profit {
-      animation: profit-rise auto linear both;
-      animation-timeline: --chapter;
-      animation-range: exit-crossing -100% exit-crossing 100%;
-    }
-  }
+.flight:not(.still) [data-flow] .flight-shot:not([data-reading]) { --hit: none; }
+.flight-track[data-flow] .art-plane { --out: translate3d(-85%, -24svh, 0) rotate(-15deg) scale(1.4); }
+.flight-track[data-flow] .art-profit {
+  --in: translate3d(9%, 27%, 0) rotate(16deg) scale(.76);
+  --out: translate3d(-8%, -22%, 0) rotate(-12deg) scale(1.1);
 }
-@keyframes landscape-pan {
-  from { transform: translateY(-3%); }
-  to { transform: translateY(3%); }
+.flight-track[data-flow] .art-van {
+  --in: translate3d(-66%, 0, 0);
+  --out: translate3d(36%, 0, 0);
+}
+.flight-track[data-flow] .art-assistant {
+  --in: translate3d(28%, 30%, 0) rotate(12deg) scale(.72);
+  --out: translate3d(-17%, -8%, 0) rotate(-8deg);
+}
+
+/* The same keyframes serve both paths. The halfway point is when the
+   section's top edge is at the top of the screen. Only small elements
+   change transform or opacity. The backgrounds never need resampling. */
+.flight:not(.still) [data-flow] .flight-shot {
+  view-timeline: --chapter block;
+  --cue: auto linear both;
+  --clock: --chapter;
+}
+.flight:not(.still) [data-flow="manual"] .flight-shot {
+  --cue: 1s linear both paused;
+  --clock: auto;
+}
+.flight:not(.still) [data-flow] .subject { --effect: subject-pass; }
+.flight:not(.still) [data-flow] .art-plane { --effect: plane-lift; }
+.flight:not(.still) [data-flow] .chapter-copy { --effect: chapter-caption; }
+.flight:not(.still) [data-flow] :is(.cover-copy, .cover-title) { --effect: cover-caption; }
+.flight:not(.still) [data-flow] :is(.subject, .art-plane, .flight-copy, .cover-title) {
+  animation: var(--effect) var(--cue);
+  animation-timeline: var(--clock);
+  animation-range: exit-crossing -100% exit-crossing 100%;
+}
+.flight:not(.still) [data-flow][data-running=""] .art-plane { --idle: plane-cruise 5.8s ease-in-out -.8s infinite alternate; }
+.flight:not(.still) [data-flow][data-running=""] .art-assistant { --idle: hover-flight 3.6s ease-in-out infinite alternate; }
+.flight:not(.still) [data-flow][data-running=""] :is(.art-plane, .art-assistant) {
+  animation: var(--idle), var(--effect) var(--cue);
+  animation-timeline: auto, var(--clock);
+  animation-range: normal, exit-crossing -100% exit-crossing 100%;
 }
 @keyframes plane-lift {
-  from { transform: translateX(-50%) rotate(-1deg); }
-  to { transform: translate(-62%, -10svh) rotate(-9deg) scale(1.16); }
+  0%, 50% { transform: translateX(-50%) rotate(-1deg); }
+  84%, 100% { transform: var(--out); }
 }
-@keyframes profit-rise {
-  from { transform: translateY(12%) rotate(7deg); }
-  to { transform: translateY(-12%) rotate(-7deg); }
+@keyframes subject-pass {
+  0% { transform: var(--in); }
+  45%, 54% { transform: none; }
+  100% { transform: var(--out); }
+}
+@keyframes cover-caption {
+  0%, 52% { opacity: 1; }
+  58%, 100% { opacity: 0; }
+}
+@keyframes chapter-caption {
+  0%, 43%, 75%, 100% { opacity: 0; }
+  48%, 67% { opacity: 1; }
 }
 
 /* Transparent corner controls and native dialogs */

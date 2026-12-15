@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 const landscape = [960, 1920, 3840];
 const subject = [640, 1440];
 const parachute = [192, 480];
@@ -9,6 +11,20 @@ const layers = {
 };
 
 type Layer = keyof typeof layers;
+
+// The section owns its anchor in normal document flow. On touch screens
+// the window clips a sticky layer shared by the artwork and its controls.
+export function FlightShot({ id, className, children }: { id: string; className: string; children: ReactNode }) {
+  return (
+    <section id={id} className={`flight-shot ${className}`} aria-labelledby={id + '-heading'}>
+      <div className="flight-window">
+        <div className="flight-rail">
+          <div className="flight-layer">{children}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function FlightArt({ name, sizes, className = '', priority = false, lazy = false }: {
   name: Layer;
@@ -32,18 +48,21 @@ export function FlightArt({ name, sizes, className = '', priority = false, lazy 
   );
   // High-density phones otherwise decode a 1440px texture even for a
   // 300px cutout. The small source still supplies about two pixels per CSS px.
-  if (widths === subject) {
+  if (widths === subject || widths === parachute) {
     return (
       <picture>
-        <source media="(max-width: 480px)" srcSet={file(widths[0])} />
+        <source media="(max-width: 480px), (max-height: 480px) and (pointer: coarse)" srcSet={file(widths[0])} />
         {image}
       </picture>
     );
   }
-  if (name !== 'sky' && name !== 'valley') return image;
+  if (widths !== landscape && name !== 'plane') return image;
   return (
     <picture>
-      <source media="(max-aspect-ratio: 3/4)" srcSet={`/assets/flight/${name}-portrait.webp`} />
+      {(name === 'sky' || name === 'valley') && (
+        <source media="(max-aspect-ratio: 3/4)" srcSet={`/assets/flight/${name}-portrait.webp`} />
+      )}
+      <source media="(max-height: 540px) and (pointer: coarse)" srcSet={file(widths[1])} />
       {image}
     </picture>
   );

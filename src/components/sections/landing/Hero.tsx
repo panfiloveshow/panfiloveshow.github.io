@@ -1,11 +1,11 @@
 import { ArrowRight, Play } from 'lucide-react';
 import { LOGIN_URL, REGISTER_URL, SECTION_IDS } from '@/lib/anchors';
 import { track } from '@/lib/analytics';
-import { FlightArt } from './FlightArt';
+import { FlightArt, FlightShot } from './FlightArt';
 
 export function Hero({ onOverview }: { onOverview?: () => void }) {
   return (
-    <section id={SECTION_IDS.hero} className="flight-shot cover" aria-labelledby="hero-heading">
+    <FlightShot id={SECTION_IDS.hero} className="cover">
       <div className="flight-frame">
         <div className="flight-world">
           <FlightArt name="sky" sizes="100vw" className="landscape" priority />
@@ -38,6 +38,6 @@ export function Hero({ onOverview }: { onOverview?: () => void }) {
           <a href={LOGIN_URL} onClick={() => track('cta_click_header_login')}>Войти</a>
         </div>
       </div>
-    </section>
+    </FlightShot>
   );
 }
