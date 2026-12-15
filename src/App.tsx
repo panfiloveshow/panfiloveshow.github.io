@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, type ErrorInfo, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useLayoutEffect, type ErrorInfo, type ReactNode } from 'react';
 import type { DetailPageType, SeoPageType } from '@/components/seo/SeoContentPage';
 import pagesIndex from '@/content/pages-index.json';
 import { Header } from '@/components/layout/Header';
@@ -124,7 +124,7 @@ export default function App() {
   const seoPage = SEO_ROUTES[path] ?? null;
   const notFound = path !== '/' && !legalPage && !seoPage;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!legalPage && !seoPage && !notFound) return scrollToHashOnReady();
     return undefined;
   }, [legalPage, notFound, seoPage]);

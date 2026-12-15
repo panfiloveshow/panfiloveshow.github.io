@@ -16,8 +16,10 @@ export function XwayInspiredLanding() {
   function openOverview() {
     const dialog = overview.current;
     if (!dialog || dialog.open) return;
+    const video = dialog.querySelector('video');
+    if (video?.dataset.poster && !video.poster) video.poster = video.dataset.poster;
     dialog.showModal();
-    void dialog.querySelector('video')?.play().catch(() => {
+    void video?.play().catch(() => {
       // Native controls remain available if the browser blocks playback.
     });
   }

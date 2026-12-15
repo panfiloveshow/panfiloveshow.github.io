@@ -4,6 +4,15 @@ import App from './App';
 import './styles/globals.css';
 import { track } from './lib/analytics';
 import { registerAgentTools } from './lib/agent-tools';
+import { SECTION_IDS } from './lib/anchors';
+
+// On a direct visit, fetch the demo alongside the landing page. DemoSection
+// still waits for the viewport to settle before rendering the dashboard.
+if (location.pathname === '/' && location.hash === `#${SECTION_IDS.demo}`) {
+  void import('@/components/primitives/OperationalWorkspaceDemo').catch(() => {
+    // Keep the normal lazy loading path if the early request fails.
+  });
+}
 
 const unregisterAgentTools = registerAgentTools();
 if (import.meta.hot) import.meta.hot.dispose(unregisterAgentTools);

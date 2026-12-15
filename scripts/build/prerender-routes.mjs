@@ -893,8 +893,7 @@ async function chunkPreload(prefix) {
   return chunk ? `<link rel="modulepreload" crossorigin href="/assets/${chunk}" />\n  ` : '';
 }
 
-const [landingPreload, seoPreload, legalPreload] = await Promise.all([
-  chunkPreload('XwayInspiredLanding'),
+const [seoPreload, legalPreload] = await Promise.all([
   chunkPreload('SeoContentPage'),
   chunkPreload('LegalPage'),
 ]);
@@ -916,7 +915,16 @@ const cover = renderToStaticMarkup(createElement(Hero));
 const manifestPath = join('dist', '.vite', 'manifest.json');
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 
-const landingStyles = (manifest['src/components/sections/XwayInspiredLanding.tsx']?.css ?? [])
+// Vite already preloads the entry's imports. Include the remaining static
+// dependencies of the landing page without pulling in the demo on every visit.
+const landingId = 'src/components/sections/XwayInspiredLanding.tsx';
+const landing = manifest[landingId];
+const entryModules = new Set(['index.html', ...(manifest['index.html'].imports ?? [])]);
+const landingPreload = [landingId, ...(landing.imports ?? [])]
+  .filter(id => !entryModules.has(id))
+  .map(id => `<link rel="modulepreload" crossorigin href="/${manifest[id].file}" />\n  `)
+  .join('');
+const landingStyles = (landing.css ?? [])
   .map(file => `<link rel="stylesheet" crossorigin href="/${file}" />`)
   .join('\n  ');
 

@@ -25,7 +25,8 @@ export function scrollToSection(id: string): void {
 
 export function scrollToHashOnReady(): () => void {
   const hash = window.location.hash.replace('#', '');
-  if (!hash) return () => undefined;
+  // The video fragment opens a dialog and has no scroll target.
+  if (!hash || hash === 'video') return () => undefined;
   return scrollToStableSection(hash, 'instant');
 }
 
@@ -83,7 +84,10 @@ function scrollToStableSection(hash: string, behavior: ScrollBehavior): () => vo
     if (attempts < 120) frame = window.requestAnimationFrame(findAndScroll);
   };
 
-  frame = window.requestAnimationFrame(findAndScroll);
+  // Align deep links before the first paint triggers image requests for
+  // intermediate scenes. Missing targets still retry on the next frame.
+  if (behavior === 'instant') findAndScroll();
+  else frame = window.requestAnimationFrame(findAndScroll);
   stopActiveScroll = stop;
   return stop;
 }

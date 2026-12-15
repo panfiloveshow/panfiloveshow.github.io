@@ -12,7 +12,7 @@ export function VideoSection({ dialogRef }: { dialogRef: RefObject<HTMLDialogEle
         <button type="button" className="dialog-close" aria-label="Закрыть обзор" onClick={close}><X /></button>
         <h2 id="overview-heading">Sellico за 25 секунд</h2>
         <video ref={video} controls playsInline preload="none" width={1920} height={1080}
-          aria-label="Видеообзор Sellico, задачи и финансы" poster="/assets/video/sellico-overview-poster.jpg">
+          aria-label="Видеообзор Sellico, задачи и финансы" data-poster="/assets/video/sellico-overview-poster.jpg">
           <source src="/assets/video/sellico-overview.mp4" type="video/mp4" />
           <a href="/assets/video/sellico-overview.mp4">Скачать видеообзор Sellico (MP4)</a>
         </video>
