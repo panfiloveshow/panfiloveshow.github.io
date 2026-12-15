@@ -32,6 +32,17 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     const flow = matchMedia('(max-width: 1024px), (pointer: coarse) and (hover: none)');
     const timelines = CSS.supports('animation-timeline: view()') &&
       CSS.supports('animation-range: exit-crossing -100% exit-crossing 100%');
+    // Only the points where controls or the active pair change require JS.
+    // A positive bottom margin lets us observe the top edge alone.
+    const scrollEnd = Reflect.has(window, 'onscrollend');
+    const readAhead = .4;
+    const prepareAhead = .18;
+    const retire = .97;
+    const skyEnd = .45;
+    const contentStart = .95;
+    const footerOffset = .2;
+    const exits = shots.map((_, i) => i === 0 ? .21 : i === shots.length - 1 ? .09 : .28);
+    let boundaries: IntersectionObserver | undefined;
     let manual: { animations: Animation[]; time: number }[] = [];
     let still = false;
     let compact = false;
@@ -40,6 +51,12 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     let footerStart = Infinity;
     let disposed = false;
     let step = 1;
+    let navStart = 0;
+    let onContent = false;
+    let atFooter = false;
+    let onSky = false;
+    const isReading = (distance: number, i: number) => distance > -readAhead && distance <= exits[i];
+    const isFar = (distance: number) => distance <= -1 - prepareAhead || distance > retire;
     let lastY = -1;
     let layoutChanged = true;
     let pointerOffset = '';
@@ -48,7 +65,7 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     function measureFinale() {
       const { top, height } = last.getBoundingClientRect();
       finaleStart = top + window.scrollY;
-      footerStart = finaleStart + height * .2;
+      footerStart = finaleStart + height * footerOffset;
     }
 
     function paint() {
@@ -58,29 +75,58 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       const changed = layoutChanged;
       layoutChanged = false;
       lastY = y;
-      // Update visibility before the timeline is sampled on reverse swipes.
-      // Use cached geometry so a scroll never needs to measure a section.
-      const hideNav = y < (compact ? step * .27 : 16);
-      if (header.hidden !== hideNav) header.hidden = hideNav;
-      header.classList.toggle('on-content', y >= (shots.length - .05) * step && y < finaleStart - 2);
-      header.classList.toggle('at-footer', y > footerStart);
-      header.classList.toggle('on-sky', y < step * .45);
-      if (still || (!changed && Math.min(previous, y) >= step * shots.length)) return;
+      // On older WebKit, touch the DOM only when a control changes state.
       const at = y / step;
+      const previousAt = previous / step;
+      const content = shots.length - 1 + contentStart;
+      const hideNav = at <= navStart;
+      if (header.hidden !== hideNav) header.hidden = hideNav;
+      const contentVisible = at > content && y < finaleStart - 2;
+      if (contentVisible !== onContent) {
+        onContent = contentVisible;
+        header.classList.toggle('on-content', onContent);
+      }
+      if ((y > footerStart) !== atFooter) {
+        atFooter = y > footerStart;
+        header.classList.toggle('at-footer', atFooter);
+      }
+      if ((at <= skyEnd) !== onSky) {
+        onSky = at <= skyEnd;
+        header.classList.toggle('on-sky', onSky);
+      }
+      if (still || (!changed && Math.min(previous, y) >= step * shots.length)) return;
       shots.forEach((shot, i) => {
         const d = at - i;
-        const exit = i === 0 ? .21 : i === shots.length - 1 ? .09 : .28;
-        shot.toggleAttribute('data-reading', d >= -.4 && d <= exit);
-        // Only retire the pictures once a neighbouring landscape has covered
-        // the entire frame. Links remain in the document's tab order.
-        shot.toggleAttribute('data-far', Math.abs(d) > .97);
+        const was = previousAt - i;
+        const reading = isReading(d, i);
+        if (changed || reading !== isReading(was, i)) {
+          shot.toggleAttribute('data-reading', reading);
+        }
+        // Never create a new scene on the first pixel of a swipe.
+        const far = isFar(d);
+        if (changed || far !== isFar(was)) {
+          shot.toggleAttribute('data-far', far);
+        }
         const clock = manual[i];
-        if (!clock) return;
+        if (!clock || far) return;
         const time = clamp((d + 1) / 2) * 1000;
         if (time === clock.time) return;
         clock.time = time;
         for (const animation of clock.animations) animation.currentTime = time;
       });
+    }
+
+    function observeBoundaries() {
+      boundaries?.disconnect();
+      if (!timelines && !still) return;
+      const positions = [0, navStart, skyEnd, contentStart, footerOffset, ...exits,
+        1 - readAhead, 1 - prepareAhead, retire];
+      boundaries = new IntersectionObserver(paint, {
+        rootMargin: `0px 0px ${Math.ceil(step * 2)}px 0px`,
+        threshold: positions.map(pos => 1 - pos),
+      });
+      for (const shot of shots) boundaries.observe(shot);
+      boundaries.observe(last);
     }
 
     function resize() {
@@ -95,19 +141,27 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       // Only restore the old chapter on a real change of width. On phones
       // the address bar resizes the viewport throughout a momentum scroll.
       const rotated = width !== layoutWidth;
+      const position = timelines && layoutWidth > 0 && !scrollEnd ? window.scrollY : lastY;
       layoutWidth = width;
       // Every chapter has the same CSS height. Keep subpixels at noninteger zoom.
       const nextStep = Math.max(1, track.getBoundingClientRect().height / shots.length);
       // WebKit keeps the old pixel offset on rotation. Preserve the chapter
       // and progress instead, without moving the reader in the product sections.
-      if ((!compact || rotated) && lastY > 0 && lastY < shots.length * step && Math.abs(nextStep - step) > 1) {
-        const top = lastY / step * nextStep;
+      if ((!compact || rotated) && position > 0 && position < shots.length * step && Math.abs(nextStep - step) > 1) {
+        const top = position / step * nextStep;
         if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: 'instant' });
       }
+      const nextNavStart = compact ? .27 : 16 / nextStep;
+      const updateObserver = nextStep !== step || nextNavStart !== navStart;
       step = nextStep;
+      navStart = nextNavStart;
+      if (modeChanged || updateObserver) observeBoundaries();
       layoutChanged = true;
       resetPointer();
       if (modeChanged) {
+        // Native scroll timelines follow the gesture without a JS scroll loop.
+        if (!timelines && !still) window.addEventListener('scroll', paint, { passive: true });
+        else window.removeEventListener('scroll', paint);
         manual = !still && !timelines
           ? shots.map(shot => ({
               animations: shot.getAnimations({ subtree: true }).filter(a => a.playState === 'paused'),
@@ -186,7 +240,9 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
     layout.observe(page);
     flow.addEventListener('change', resize);
     window.addEventListener('resize', checkWidth);
-    window.addEventListener('scroll', paint, { passive: true });
+    // Record the exact resting point. Some browsers re-anchor to the new
+    // viewport before resize, so reading scrollY during rotation is too late.
+    window.addEventListener('scrollend', paint, { passive: true });
     bindPointer();
     fine.addEventListener('change', bindPointer);
     document.documentElement.addEventListener('pointerleave', resetPointer);
@@ -229,8 +285,10 @@ export function useFlight(ref: RefObject<HTMLDivElement | null>) {
       track.removeAttribute('data-running');
       track.removeAttribute('data-flow');
       layout.disconnect();
+      boundaries?.disconnect();
       flow.removeEventListener('change', resize);
       window.removeEventListener('resize', checkWidth);
+      window.removeEventListener('scrollend', paint);
       preload.disconnect();
       resetPointer();
       window.removeEventListener('scroll', paint);

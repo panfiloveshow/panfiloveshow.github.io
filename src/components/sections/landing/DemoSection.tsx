@@ -18,18 +18,18 @@ export function DemoSection({ onOverview }: { onOverview: () => void }) {
   // a pause in a swipe before mounting it; the canvas already reserves space.
   useEffect(() => {
     if (!near || visible) return;
-    const show = () => startTransition(() => setVisible(true));
-    let timer: number;
-    const defer = () => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(show, 120);
+    let position = window.scrollY;
+    const mountWhenSettled = () => {
+      const y = window.scrollY;
+      if (y === position) {
+        startTransition(() => setVisible(true));
+        return;
+      }
+      position = y;
+      timer = window.setTimeout(mountWhenSettled, 120);
     };
-    defer();
-    window.addEventListener('scroll', defer, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', defer);
-      window.clearTimeout(timer);
-    };
+    let timer = window.setTimeout(mountWhenSettled, 120);
+    return () => window.clearTimeout(timer);
   }, [near, visible]);
 
   const loading = <div role="status">Загружаем интерфейс…</div>;
